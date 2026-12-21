@@ -189,9 +189,10 @@
 
     const PAYMENT_CONFIG = {
       binancePayId: "557567826",
-      skrillEmail: "takieddmous@gmail.com",
-      holdMinutes: 15
+      skrillEmail: "takieddmous@gmail.com"
     };
+
+    const NOTIFY_WORKER_URL = "https://notify.cardvaulted.shop";
 
     const CATALOG = [
       { id: "CV-073", name: "The Iron Archivist", tier: "Rare", supply: 100, priceUsdt: 25, previewUrl: "assets/iron.jpg" },
@@ -220,12 +221,10 @@
     }
 
     function getSoldOrHeldSet(cardId) {
-      const now = Date.now();
       const map = editionsState[cardId] || {};
       const taken = new Set();
       Object.entries(map).forEach(([serial, info]) => {
-        if (info.status === "sold") taken.add(Number(serial));
-        if ((info.status === "reserved" || info.status === "verifying") && (info.expiresAt || 0) > now) {
+        if (info && (info.status === "sold" || info.status === "reserved" || info.status === "verifying")) {
           taken.add(Number(serial));
         }
       });
@@ -320,7 +319,6 @@
 
       let assignedSerial = null;
       let editionRef = null;
-      const expiresAt = Date.now() + PAYMENT_CONFIG.holdMinutes * 60 * 1000;
 
       for (let attempt = 0; attempt < 5; attempt++) {
         const candidate = findNextAvailableSerial(activeCard.id, activeCard.supply);
@@ -328,11 +326,10 @@
 
         const ref = db.ref(`editions/${activeCard.id}/${candidate}`);
         const txResult = await ref.transaction(curr => {
-          const now = Date.now();
-          if (curr && (curr.status === "sold" || ((curr.status === "reserved" || curr.status === "verifying") && (curr.expiresAt || 0) > now))) {
+          if (curr && (curr.status === "sold" || curr.status === "reserved" || curr.status === "verifying")) {
             return;
           }
-          return { status: "verifying", orderId: activeOrderId, buyerName, expiresAt };
+          return { status: "verifying", orderId: activeOrderId, buyerName };
         });
 
         if (txResult.committed) {
@@ -361,9 +358,26 @@
           buyerName,
           txId,
           status: "verifying",
-          expiresAt,
           createdAt: Date.now()
         });
+
+        try {
+          const resp = await fetch(NOTIFY_WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              cardName: `${activeCard.id} — ${activeCard.name} (#${assignedSerial}/${activeCard.supply})`,
+              serial: `${assignedSerial}/${activeCard.supply}`,
+              buyerEmail: buyerName,
+              paymentRef: `${method} | ${activeOrderId} | ${txId}`
+            })
+          });
+          if (!resp.ok) {
+            console.warn("Notify worker response:", await resp.text());
+          }
+        } catch (notifyErr) {
+          console.warn("Notify worker failed:", notifyErr);
+        }
       } catch (err) {
         await editionRef.remove().catch(() => {});
         msg.textContent = "Order could not be submitted. Check your input and try again.";
