@@ -1,1 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardVerse — Premium Editions</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #141822;
+      --border: #2a3142;
+      --gold: #d4af37;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --rare: #22d3ee;
+      --leg: #f59e0b;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,13,18,.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); padding: 12px 16px;
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 800; letter-spacing: 1.5px; color: var(--gold); font-size: 1.1rem; }
+    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    button, input, select {
+      border-radius: 10px; border: 1px solid var(--border);
+      background: #1b2130; color: var(--text); padding: 9px 12px; font-size: .9rem;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: var(--gold); color: #111; border-color: var(--gold); }
+    button.active { outline: 2px solid var(--gold); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .75rem; font-weight: 700; width: fit-content; }
+    .badge.Rare { background: rgba(34,211,238,.15); color: var(--rare); border: 1px solid rgba(34,211,238,.4); }
+    .badge.Legendary { background: rgba(245,158,11,.15); color: var(--leg); border: 1px solid rgba(245,158,11,.4); }
+    .meta { color: var(--muted); font-size: .85rem; }
+    .price { font-weight: 800; color: var(--gold); font-size: 1rem; }
+    .row { display: flex; gap: 8px; margin-top: auto; }
+    .section { margin-top: 28px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,.75);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 480px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; max-height: 90vh; overflow: auto;
+    }
+    .box { background: #0e1118; border: 1px dashed var(--gold); border-radius: 12px; padding: 10px; font-size: .85rem; line-height: 1.6; }
+    .hidden { display: none; }
+    .ok { color: var(--ok); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">CARDVERSE</div>
+    <div class="nav-btns">
+      <button onclick="openVerifyModal()">Verify / Download</button>
+      <button onclick="toggleAdmin()">Admin Console</button>
+    </div>
+  </header>
 
+  <main class="wrap">
+    <div class="filters">
+      <button class="active" data-filter="ALL" onclick="setFilter('ALL', this)">All</button>
+      <button data-filter="Rare" onclick="setFilter('Rare', this)">Rare</button>
+      <button data-filter="Legendary" onclick="setFilter('Legendary', this)">Legendary</button>
+    </div>
+
+    <div id="cardsGrid" class="grid"></div>
+
+    <section class="section">
+      <h3 style="margin-top:0">Public Ownership Registry</h3>
+      <div style="overflow:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Edition</th>
+              <th>Owner</th>
+              <th>Order</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="registryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="adminSection" class="section hidden">
+      <h3 style="margin-top:0">Admin Console (USDT / Skrill Approvals)</h3>
+      <div id="adminAuthBox" class="row" style="flex-wrap:wrap">
+        <input id="adminEmail" type="email" placeholder="Admin email" />
+        <input id="adminPass" type="password" placeholder="Password" />
+        <button class="primary" onclick="adminLogin()">Sign In</button>
+      </div>
+      <div id="adminPanel" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+          <span class="ok">Authenticated as Admin</span>
+          <button onclick="adminLogout()">Sign Out</button>
+        </div>
+        <div style="overflow:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Card / Edition</th>
+                <th>Method</th>
+                <th>TxID</th>
+                <th>Owner</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Auto-Assigned One-Step Checkout Modal -->
+  <div id="buyModal" class="modal-bg">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h3 id="buyTitle" style="margin:0">Buy Edition</h3>
+        <button onclick="closeModal('buyModal')">✕</button>
+      </div>
+
+      <div id="autoSerialNote" class="meta"></div>
+
+      <label>Payment Method</label>
+      <select id="methodSelect" onchange="renderPayInstructions()">
+        <option value="BINANCE_PAY">Binance Pay (USDT)</option>
+        <option value="SKRILL">Skrill</option>
+      </select>
+
+      <div id="payBox" class="box"></div>
+
+      <input id="buyerName" maxlength="80" placeholder="Owner name or handle (for public registry)" />
+      <input id="txIdInput" maxlength="120" placeholder="Paste TxID / Transaction ID after transfer" />
+
+      <button id="submitOrderBtn" class="primary" onclick="completeOrder()">Submit Order (Auto-Assign Serial)</button>
+      <div id="orderMsg" class="meta"></div>
+    </div>
+  </div>
+
+  <!-- Verification & Download Modal -->
+  <div id="verifyModal" class="modal-bg">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h3 style="margin:0">Verify Order & Download HD Card</h3>
+        <button onclick="closeModal('verifyModal')">✕</button>
+      </div>
+      <input id="verifyOrderId" placeholder="Enter order ID (e.g. ORD-123456)" />
+      <button class="primary" onclick="checkOrder()">Check Status</button>
+      <div id="verifyResult" class="box">Enter your order ID to verify ownership after approval.</div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBpAiSQWRVwzQM0e0XCXPFCNizCNpqwkXI",
+      authDomain: "cardvaulted-112e6.firebaseapp.com",
+      databaseURL: "https://cardvaulted-112e6-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "cardvaulted-112e6",
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const auth = firebase.auth();
+
+    const PAYMENT_CONFIG = {
+      binancePayId: "557567826",
+      skrillEmail: "takieddmous@gmail.com",
+      holdMinutes: 15
+    };
+
+    const CATALOG = [
+      { id: "CV-073", name: "The Iron Archivist", tier: "Rare", supply: 100, priceUsdt: 25, previewUrl: "assets/iron.jpg" },
+      { id: "CV-092", name: "The Glass Alchemist", tier: "Legendary", supply: 10, priceUsdt: 90, previewUrl: "assets/glass.jpg" }
+    ];
+
+    let currentFilter = "ALL";
+    let activeCard = null;
+    let activeOrderId = null;
+    let editionsState = {};
+    let ordersState = {};
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = old, 1200);
+      });
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCards();
+    }
+
+    function getSoldOrHeldSet(cardId) {
+      const now = Date.now();
+      const map = editionsState[cardId] || {};
+      const taken = new Set();
+      Object.entries(map).forEach(([serial, info]) => {
+        if (info.status === "sold") taken.add(Number(serial));
+        if ((info.status === "reserved" || info.status === "verifying") && (info.expiresAt || 0) > now) {
+          taken.add(Number(serial));
+        }
+      });
+      return taken;
+    }
+
+    function findNextAvailableSerial(cardId, supply) {
+      const taken = getSoldOrHeldSet(cardId);
+      for (let i = 1; i <= supply; i++) {
+        if (!taken.has(i)) return i;
+      }
+      return null;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      const list = CATALOG.filter(c => currentFilter === "ALL" || c.tier === currentFilter);
+      grid.innerHTML = list.map(card => {
+        const taken = getSoldOrHeldSet(card.id);
+        const remaining = Math.max(0, card.supply - taken.size);
+        return `
+          <article class="card">
+            <img src="${card.previewUrl}" alt="${card.name}" />
+            <div class="card-body">
+              <span class="badge ${card.tier}">${card.tier}</span>
+              <strong>${card.id} — ${card.name}</strong>
+              <div class="meta">Remaining: ${remaining} / ${card.supply}</div>
+              <div class="price">${card.priceUsdt} USDT</div>
+              <div class="row">
+                <button class="primary" style="flex:1" ${remaining === 0 ? "disabled" : ""} onclick="openBuyModal('${card.id}')">
+                  ${remaining === 0 ? "Sold Out" : "Buy Direct"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openBuyModal(cardId) {
+      activeCard = CATALOG.find(c => c.id === cardId);
+      activeOrderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+
+      const taken = getSoldOrHeldSet(activeCard.id);
+      const remaining = Math.max(0, activeCard.supply - taken.size);
+
+      document.getElementById("buyTitle").textContent = `Buy ${activeCard.id} — ${activeCard.name}`;
+      document.getElementById("autoSerialNote").textContent =
+        `Remaining: ${remaining} / ${activeCard.supply} — Serial number is assigned automatically upon submission.`;
+      document.getElementById("buyerName").value = "";
+      document.getElementById("txIdInput").value = "";
+      document.getElementById("orderMsg").textContent = "";
+      document.getElementById("submitOrderBtn").disabled = remaining === 0;
+
+      renderPayInstructions();
+      document.getElementById("buyModal").classList.add("open");
+    }
+
+    function renderPayInstructions() {
+      const method = document.getElementById("methodSelect").value;
+      const box = document.getElementById("payBox");
+      const payDest = method === "BINANCE_PAY" ? PAYMENT_CONFIG.binancePayId : PAYMENT_CONFIG.skrillEmail;
+      const label = method === "BINANCE_PAY" ? "Pay ID" : "Skrill Email";
+      const amount = method === "BINANCE_PAY" ? `${activeCard.priceUsdt} USDT` : `${activeCard.priceUsdt} USD`;
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
+          <span>Amount: <b>${amount}</b></span>
+          <button type="button" onclick="copyText('${activeOrderId}', this)" style="padding:4px 8px; font-size:.75rem">Copy Order ID</button>
+        </div>
+        <div style="margin-bottom:6px">Order ID (put in note): <b>${activeOrderId}</b></div>
+        <div style="display:flex; justify-content:space-between; align-items:center">
+          <span>${label}: <b>${payDest}</b></span>
+          <button type="button" onclick="copyText('${payDest}', this)" style="padding:4px 8px; font-size:.75rem">Copy</button>
+        </div>
+      `;
+    }
+
+    async function completeOrder() {
+      const method = document.getElementById("methodSelect").value;
+      const buyerName = document.getElementById("buyerName").value.trim();
+      const txId = document.getElementById("txIdInput").value.trim();
+      const msg = document.getElementById("orderMsg");
+
+      if (!buyerName || txId.length < 4) {
+        msg.textContent = "Please enter your owner name and a valid TxID.";
+        return;
+      }
+
+      const btn = document.getElementById("submitOrderBtn");
+      btn.disabled = true;
+
+      let assignedSerial = null;
+      let editionRef = null;
+      const expiresAt = Date.now() + PAYMENT_CONFIG.holdMinutes * 60 * 1000;
+
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const candidate = findNextAvailableSerial(activeCard.id, activeCard.supply);
+        if (!candidate) break;
+
+        const ref = db.ref(`editions/${activeCard.id}/${candidate}`);
+        const txResult = await ref.transaction(curr => {
+          const now = Date.now();
+          if (curr && (curr.status === "sold" || ((curr.status === "reserved" || curr.status === "verifying") && (curr.expiresAt || 0) > now))) {
+            return;
+          }
+          return { status: "verifying", orderId: activeOrderId, buyerName, expiresAt };
+        });
+
+        if (txResult.committed) {
+          assignedSerial = candidate;
+          editionRef = ref;
+          break;
+        }
+      }
+
+      if (!assignedSerial || !editionRef) {
+        msg.textContent = "No available serials left at the moment.";
+        btn.disabled = false;
+        renderCards();
+        return;
+      }
+
+      try {
+        await db.ref(`orders/${activeOrderId}`).set({
+          orderId: activeOrderId,
+          cardId: activeCard.id,
+          cardName: activeCard.name,
+          serial: assignedSerial,
+          supply: activeCard.supply,
+          amountUsdt: Number(activeCard.priceUsdt),
+          method,
+          buyerName,
+          txId,
+          status: "verifying",
+          expiresAt,
+          createdAt: Date.now()
+        });
+      } catch (err) {
+        await editionRef.remove().catch(() => {});
+        msg.textContent = "Order could not be submitted. Check your input and try again.";
+        btn.disabled = false;
+        return;
+      }
+
+      alert(`Order submitted! Assigned edition #${assignedSerial}/${activeCard.supply}. Order ID: ${activeOrderId}`);
+      closeModal("buyModal");
+    }
+
+    function openVerifyModal() {
+      document.getElementById("verifyModal").classList.add("open");
+    }
+
+    async function checkOrder() {
+      const orderId = document.getElementById("verifyOrderId").value.trim().toUpperCase();
+      const snap = await db.ref(`registry/${orderId}`).get();
+      const res = document.getElementById("verifyResult");
+      if (!snap.exists()) {
+        res.innerHTML = "Not approved or not found yet. If you just paid, wait for admin approval.";
+        return;
+      }
+      const r = snap.val();
+      res.innerHTML = `Status: <span class="ok">Verified & Registered</span><br>Owner: <b>${r.buyerName}</b><br>Edition: ${r.cardId} #${r.serial}<br>Date: ${r.date}`;
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function toggleAdmin() {
+      document.getElementById("adminSection").classList.toggle("hidden");
+    }
+
+    async function adminLogin() {
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPass").value;
+      await auth.signInWithEmailAndPassword(email, pass);
+    }
+
+    function adminLogout() {
+      auth.signOut();
+    }
+
+    async function approveOrder(orderId) {
+      const o = ordersState[orderId];
+      if (!o) return;
+      await db.ref(`orders/${orderId}`).update({ status: "sold", approvedAt: Date.now() });
+      await db.ref(`editions/${o.cardId}/${o.serial}`).update({
+        status: "sold",
+        orderId,
+        buyerName: o.buyerName || "Verified Collector"
+      });
+      await db.ref(`registry/${orderId}`).set({
+        orderId,
+        cardId: o.cardId,
+        serial: `${o.serial} / ${o.supply}`,
+        buyerName: o.buyerName || "Verified Collector",
+        date: new Date().toISOString().slice(0, 10),
+        verified: true
+      });
+    }
+
+    function renderRegistry(regObj) {
+      const tbody = document.getElementById("registryBody");
+      const rows = Object.values(regObj || {}).reverse();
+      tbody.innerHTML = rows.length ? rows.map(r => `
+        <tr>
+          <td>${r.cardId}</td>
+          <td>${r.serial}</td>
+          <td>${r.buyerName}</td>
+          <td>${r.orderId}</td>
+          <td>${r.date}</td>
+        </tr>
+      `).join("") : `<tr><td colspan="5" class="meta">No verified owners yet.</td></tr>`;
+    }
+
+    function renderOrders() {
+      const tbody = document.getElementById("ordersBody");
+      const rows = Object.values(ordersState).reverse();
+      tbody.innerHTML = rows.map(o => `
+        <tr>
+          <td>${o.orderId}</td>
+          <td>${o.cardId} #${o.serial}/${o.supply}</td>
+          <td>${o.method}</td>
+          <td>${o.txId || "-"}</td>
+          <td>${o.buyerName || "-"}</td>
+          <td>${o.status}</td>
+          <td>${o.status !== "sold" ? `<button class="primary" onclick="approveOrder('${o.orderId}')">Approve</button>` : "Approved"}</td>
+        </tr>
+      `).join("");
+    }
+
+    db.ref("editions").on("value", snap => {
+      editionsState = snap.val() || {};
+      renderCards();
+    });
+
+    db.ref("registry").on("value", snap => renderRegistry(snap.val() || {}));
+
+    auth.onAuthStateChanged(user => {
+      const isAdmin = !!user;
+      document.getElementById("adminAuthBox").classList.toggle("hidden", isAdmin);
+      document.getElementById("adminPanel").classList.toggle("hidden", !isAdmin);
+      if (isAdmin) {
+        db.ref("orders").on("value", snap => {
+          ordersState = snap.val() || {};
+          renderOrders();
+        });
+      }
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
