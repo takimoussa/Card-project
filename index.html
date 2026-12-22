@@ -185,6 +185,30 @@
       .brand-name { letter-spacing: 0.07em; }
       .brand-subtitle { letter-spacing: 0.13em; }
     }
+    .site-footer {
+  margin-top: 40px;
+  padding: 24px 16px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  background: rgba(11, 13, 18, 0.85);
+}
+
+.footer-brand {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
   </style>
 </head>
 <body>
@@ -309,6 +333,12 @@
       </div>
     </section>
   </main>
+   <footer class="site-footer">
+  <div class="footer-brand">CARDVAULTED</div>
+  <p class="footer-copy">
+    &copy; <span id="footerYear">2026</span> CARDVAULTED. All rights reserved.
+  </p>
+</footer>
 
   <!-- Hidden Admin Sign-In Modal -->
   <div id="adminAuthModal" class="modal-bg" onclick="if(event.target===this) closeModal('adminAuthModal')">
@@ -892,6 +922,7 @@
 
     renderCards();
     restoreCheckoutDraft();
+    document.getElementById("footerYear").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
