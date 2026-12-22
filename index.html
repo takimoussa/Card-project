@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CardVerse — Premium Editions</title>
+  <title>CARDVAULTED — Premium Editions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0b0d12;
@@ -15,26 +18,71 @@
       --rare: #22d3ee;
       --leg: #f59e0b;
       --ok: #10b981;
+      --red: #ef4444;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
+
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(11,13,18,.92); backdrop-filter: blur(8px);
+      background: rgba(11,13,18,.94); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border); padding: 12px 16px;
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      display: flex; flex-direction: column; gap: 10px; justify-content: center; align-items: center;
     }
-    .brand { font-weight: 800; letter-spacing: 1.5px; color: var(--gold); font-size: 1.1rem; }
-    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* شريط إعلاني متحرك ببطء أسفل الهيدر */
+    .ticker-bar {
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(90deg, rgba(212,175,55,0.08), rgba(212,175,55,0.18), rgba(212,175,55,0.08));
+      border-bottom: 1px solid rgba(212,175,55,0.28);
+      padding: 7px 0;
+      position: relative;
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: slowMarquee 28s linear infinite;
+      will-change: transform;
+    }
+    .ticker-bar:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    .ticker-item {
+      white-space: nowrap;
+      padding: 0 28px;
+      font-size: .82rem;
+      letter-spacing: .06em;
+      color: #fff4b8;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ticker-dot {
+      color: var(--gold);
+      font-size: .9rem;
+    }
+    @keyframes slowMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .nav-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
     button, input, select {
       border-radius: 10px; border: 1px solid var(--border);
-      background: #1b2130; color: var(--text); padding: 9px 12px; font-size: .9rem;
+      background: #1b2130; color: var(--text); padding: 9px 14px; font-size: .9rem;
     }
-    button { cursor: pointer; font-weight: 600; }
+    button { cursor: pointer; font-weight: 600; transition: border-color .15s ease, transform .12s ease; }
+    button:hover { border-color: rgba(212,175,55,.6); }
     button.primary { background: var(--gold); color: #111; border-color: var(--gold); }
-    button.active { outline: 2px solid var(--gold); }
+    button.active { outline: 2px solid var(--gold); border-color: var(--gold); color: #fff4b8; }
+    .q-red { color: var(--red); font-weight: 800; }
+
     .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filters-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
@@ -42,9 +90,11 @@
     }
     .card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
     .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .badges-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .75rem; font-weight: 700; width: fit-content; }
     .badge.Rare { background: rgba(34,211,238,.15); color: var(--rare); border: 1px solid rgba(34,211,238,.4); }
     .badge.Legendary { background: rgba(245,158,11,.15); color: var(--leg); border: 1px solid rgba(245,158,11,.4); }
+    .badge.Cat { background: rgba(212,175,55,.12); color: #f2cb68; border: 1px solid rgba(212,175,55,.3); }
     .meta { color: var(--muted); font-size: .85rem; }
     .price { font-weight: 800; color: var(--gold); font-size: 1rem; }
     .row { display: flex; gap: 8px; margin-top: auto; }
@@ -52,33 +102,164 @@
     table { width: 100%; border-collapse: collapse; font-size: .85rem; }
     th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,.75);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
+      position: fixed; inset: 0; background: rgba(0,0,0,.8);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 1050;
+      backdrop-filter: blur(4px);
     }
     .modal-bg.open { display: flex; }
     .modal {
       width: 100%; max-width: 480px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; max-height: 90vh; overflow: auto;
+      border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 90vh; overflow: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,.65);
     }
-    .box { background: #0e1118; border: 1px dashed var(--gold); border-radius: 12px; padding: 10px; font-size: .85rem; line-height: 1.6; }
+    .box { background: #0e1118; border: 1px dashed var(--gold); border-radius: 12px; padding: 12px; font-size: .88rem; line-height: 1.6; }
     .hidden { display: none; }
     .ok { color: var(--ok); font-weight: 700; }
+
+    .short-steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: .9rem; line-height: 1.5; }
+    .short-steps b { color: #fff4b8; }
+
+    .brand-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      margin: 4px 0 6px;
+      user-select: none;
+    }
+    .brand-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .brand-title-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 2.6vw, 16px);
+      max-width: 100%;
+    }
+    .brand-name {
+      margin: 0;
+      font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+      font-size: clamp(1.25rem, 4.8vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      line-height: 1.12;
+      text-transform: uppercase;
+      font-kerning: normal;
+      background: linear-gradient(
+        180deg,
+        #fff7cc 0%,
+        #f2cb68 32%,
+        #cf9428 68%,
+        #8d5a10 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(212, 155, 47, 0.42));
+      cursor: default;
+    }
+    .brand-star {
+      width: clamp(20px, 5vw, 30px);
+      height: clamp(20px, 5vw, 30px);
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 6px rgba(240, 199, 94, 0.45));
+    }
+    .brand-subtitle {
+      margin: 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(0.52rem, 1.75vw, 0.76rem);
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 480px) {
+      .brand-name { letter-spacing: 0.07em; }
+      .brand-subtitle { letter-spacing: 0.13em; }
+    }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="brand">CARDVERSE</div>
+    <div class="brand-wrapper">
+      <div class="brand-stack">
+        <div class="brand-title-row">
+          <!-- Left Star -->
+          <svg class="brand-star" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldStarL" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fff4b8"/>
+                <stop offset="50%" stop-color="#e5b84b"/>
+                <stop offset="100%" stop-color="#9c6c18"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#goldStarL)" d="M32 2 L38 25 L62 32 L38 39 L32 62 L26 39 L2 32 L26 25 Z"/>
+            <circle cx="32" cy="32" r="3" fill="#fff7d1"/>
+          </svg>
+
+          <!-- Tap 5 times quickly on the title to open the hidden Admin Login modal -->
+          <h1 id="brandTitleSecret" class="brand-name">CARDVAULTED</h1>
+
+          <!-- Right Star -->
+          <svg class="brand-star" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldStarR" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fff4b8"/>
+                <stop offset="50%" stop-color="#e5b84b"/>
+                <stop offset="100%" stop-color="#9c6c18"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#goldStarR)" d="M32 2 L38 25 L62 32 L38 39 L32 62 L26 39 L2 32 L26 25 Z"/>
+            <circle cx="32" cy="32" r="3" fill="#fff7d1"/>
+          </svg>
+        </div>
+        <p class="brand-subtitle">THE ART OF THE UNORDINARY</p>
+      </div>
+    </div>
+
     <div class="nav-btns">
       <button onclick="openVerifyModal()">Verify / Download</button>
-      <button onclick="toggleAdmin()">Admin Console</button>
+      <button onclick="openHowItWorksModal()">How It Works<span class="q-red">?</span></button>
     </div>
   </header>
 
+  <!-- الشريط المتحرك البطيء مباشرة تحت الهيدر -->
+  <div class="ticker-bar" aria-label="Limited edition announcement">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Be among the few to own these cards — Strict limited supply.</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Numbered editions only — Once claimed, they are gone forever.</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Be among the few to own these cards — Strict limited supply.</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Numbered editions only — Once claimed, they are gone forever.</span>
+    </div>
+  </div>
+
   <main class="wrap">
-    <div class="filters">
-      <button class="active" data-filter="ALL" onclick="setFilter('ALL', this)">All</button>
-      <button data-filter="Rare" onclick="setFilter('Rare', this)">Rare</button>
-      <button data-filter="Legendary" onclick="setFilter('Legendary', this)">Legendary</button>
+    <div class="filters-group">
+      <!-- Auto-detected Category Filters -->
+      <div class="filters" id="categoryFilters">
+        <button class="active" data-cat="ALL" onclick="setCategory('ALL', this)">All</button>
+        <button data-cat="Nature" onclick="setCategory('Nature', this)">Nature</button>
+        <button data-cat="Mystery" onclick="setCategory('Mystery', this)">Mystery</button>
+        <button data-cat="Machines" onclick="setCategory('Machines', this)">Machines</button>
+        <button data-cat="Characters" onclick="setCategory('Characters', this)">Characters</button>
+        <button data-cat="Weapons & Relics" onclick="setCategory('Weapons & Relics', this)">Weapons & Relics</button>
+      </div>
+
+      <!-- Tier Filters -->
+      <div class="filters" id="tierFilters">
+        <button class="active" data-filter="ALL" onclick="setFilter('ALL', this)">All Tiers</button>
+        <button data-filter="Rare" onclick="setFilter('Rare', this)">Rare</button>
+        <button data-filter="Legendary" onclick="setFilter('Legendary', this)">Legendary</button>
+      </div>
     </div>
 
     <div id="cardsGrid" class="grid"></div>
@@ -101,40 +282,68 @@
       </div>
     </section>
 
+    <!-- Shown only after successful Admin authentication -->
     <section id="adminSection" class="section hidden">
-      <h3 style="margin-top:0">Admin Console (USDT / Skrill Approvals)</h3>
-      <div id="adminAuthBox" class="row" style="flex-wrap:wrap">
-        <input id="adminEmail" type="email" placeholder="Admin email" />
-        <input id="adminPass" type="password" placeholder="Password" />
-        <button class="primary" onclick="adminLogin()">Sign In</button>
-      </div>
-      <div id="adminPanel" class="hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+        <h3 style="margin:0">Admin Console (USDT / Skrill Approvals)</h3>
+        <div style="display:flex; gap:8px;">
           <span class="ok">Authenticated as Admin</span>
           <button onclick="adminLogout()">Sign Out</button>
         </div>
-        <div style="overflow:auto">
-          <table>
-            <thead>
-              <tr>
-                <th>Order</th>
-                <th>Card / Edition</th>
-                <th>Method</th>
-                <th>TxID</th>
-                <th>Owner</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="ordersBody"></tbody>
-          </table>
-        </div>
+      </div>
+      <div style="overflow:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Card / Edition</th>
+              <th>Method</th>
+              <th>TxID</th>
+              <th>Owner</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
       </div>
     </section>
   </main>
 
+  <!-- Hidden Admin Sign-In Modal -->
+  <div id="adminAuthModal" class="modal-bg" onclick="if(event.target===this) closeModal('adminAuthModal')">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h3 style="margin:0; color:#fff4b8;">Admin Sign In</h3>
+        <button onclick="closeModal('adminAuthModal')">✕</button>
+      </div>
+      <input id="adminEmail" type="email" placeholder="Admin email" />
+      <input id="adminPass" type="password" placeholder="Password" />
+      <button class="primary" onclick="adminLogin()">Sign In</button>
+      <div id="adminAuthMsg" class="meta"></div>
+    </div>
+  </div>
+
+  <!-- Short How It Works Modal -->
+  <div id="howModal" class="modal-bg" onclick="if(event.target===this) closeModal('howModal')">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h3 style="margin:0; color:#fff4b8;">How It Works<span class="q-red">?</span></h3>
+        <button onclick="closeModal('howModal')">✕</button>
+      </div>
+      <div class="box">
+        <ol class="short-steps">
+          <li><b>Pick & Pay:</b> Choose a card, tap <b>Buy Direct</b>, copy our payment details, and send USDT/Skrill.</li>
+          <li><b>Claim Serial:</b> Enter your name & TxID / Transaction ID to auto-reserve your edition number.</li>
+          <li><b>Own & Verify:</b> After approval, your name appears in the Public Ownership Registry and you can verify anytime.</li>
+        </ol>
+      </div>
+      <button class="primary" onclick="closeModal('howModal')">Close</button>
+    </div>
+  </div>
+
   <!-- Auto-Assigned One-Step Checkout Modal -->
-  <div id="buyModal" class="modal-bg">
+  <div id="buyModal" class="modal-bg" onclick="if(event.target===this) closeModal('buyModal')">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center">
         <h3 id="buyTitle" style="margin:0">Buy Edition</h3>
@@ -144,23 +353,23 @@
       <div id="autoSerialNote" class="meta"></div>
 
       <label>Payment Method</label>
-      <select id="methodSelect" onchange="renderPayInstructions()">
+      <select id="methodSelect" onchange="renderPayInstructions(); persistCheckoutDraft();">
         <option value="BINANCE_PAY">Binance Pay (USDT)</option>
         <option value="SKRILL">Skrill</option>
       </select>
 
       <div id="payBox" class="box"></div>
 
-      <input id="buyerName" maxlength="80" placeholder="Owner name or handle (for public registry)" />
-      <input id="txIdInput" maxlength="120" placeholder="Paste TxID / Transaction ID after transfer" />
+      <input id="buyerName" maxlength="80" placeholder="Owner name or handle (for public registry)" oninput="persistCheckoutDraft()" />
+      <input id="txIdInput" maxlength="120" placeholder="Paste TxID / Transaction ID after transfer" oninput="persistCheckoutDraft()" />
 
-      <button id="submitOrderBtn" class="primary" onclick="completeOrder()">Submit Order (Auto-Assign Serial)</button>
+      <button id="submitOrderBtn" class="primary" onclick="completeOrder()">Submit & Verify</button>
       <div id="orderMsg" class="meta"></div>
     </div>
   </div>
 
   <!-- Verification & Download Modal -->
-  <div id="verifyModal" class="modal-bg">
+  <div id="verifyModal" class="modal-bg" onclick="if(event.target===this) closeModal('verifyModal')">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center">
         <h3 style="margin:0">Verify Order & Download HD Card</h3>
@@ -169,6 +378,21 @@
       <input id="verifyOrderId" placeholder="Enter order ID (e.g. ORD-123456)" />
       <button class="primary" onclick="checkOrder()">Check Status</button>
       <div id="verifyResult" class="box">Enter your order ID to verify ownership after approval.</div>
+    </div>
+  </div>
+
+  <!-- Styled Dark Gold Confirmation Modal (replaces native white alert) -->
+  <div id="confirmModal" class="modal-bg" onclick="if(event.target===this) closeConfirmModal()">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h3 id="confirmTitle" style="margin:0; color:#fff4b8;">Order Reserved</h3>
+        <button onclick="closeConfirmModal()">✕</button>
+      </div>
+      <div id="confirmBody" class="box"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" onclick="copyLastOrderId(this)">Copy Order ID</button>
+        <button type="button" class="primary" onclick="goToVerifyFromConfirm()">Continue to Verify</button>
+      </div>
     </div>
   </div>
 
@@ -193,17 +417,91 @@
     };
 
     const NOTIFY_WORKER_URL = "https://notify.cardvaulted.shop";
+    const DRAFT_STORAGE_KEY = "cv_checkout_draft_v1";
 
     const CATALOG = [
       { id: "CV-073", name: "The Iron Archivist", tier: "Rare", supply: 100, priceUsdt: 25, previewUrl: "assets/iron.jpg" },
       { id: "CV-092", name: "The Glass Alchemist", tier: "Legendary", supply: 10, priceUsdt: 90, previewUrl: "assets/glass.jpg" }
     ];
 
+    const CATEGORY_KEYWORDS = {
+      "Nature": ["nature", "forest", "tree", "waterfall", "mountain", "ocean", "plant", "garden"],
+      "Mystery": ["mystery", "shadow", "void", "dream", "echo", "cursed", "ghost", "glass", "alchemist"],
+      "Machines": ["iron", "mech", "robot", "cyber", "engine", "gear", "clockwork", "machine"],
+      "Characters": ["archivist", "character", "knight", "mage", "king", "queen", "warrior", "assassin"],
+      "Weapons & Relics": ["sword", "blade", "relic", "artifact", "crown", "ring", "amulet", "weapon"]
+    };
+
+    function detectCategory(card) {
+      if (card.category && card.category !== "ALL") return card.category;
+      const text = `${card.name || ""} ${card.id || ""} ${card.previewUrl || ""}`.toLowerCase();
+      for (const [cat, keywords] of Object.entries(CATEGORY_KEYWORDS)) {
+        if (keywords.some(kw => text.includes(kw))) return cat;
+      }
+      return "Mystery";
+    }
+
     let currentFilter = "ALL";
+    let currentCategory = "ALL";
     let activeCard = null;
     let activeOrderId = null;
+    let lastSubmittedOrderId = null;
     let editionsState = {};
     let ordersState = {};
+
+    function persistCheckoutDraft(isOpen = null) {
+      try {
+        const prev = JSON.parse(sessionStorage.getItem(DRAFT_STORAGE_KEY) || "null") || {};
+        const openState = isOpen !== null
+          ? isOpen
+          : document.getElementById("buyModal").classList.contains("open");
+        const draft = {
+          open: openState,
+          cardId: activeCard ? activeCard.id : prev.cardId || null,
+          orderId: activeOrderId || prev.orderId || null,
+          method: document.getElementById("methodSelect").value || prev.method || "BINANCE_PAY",
+          buyerName: document.getElementById("buyerName").value,
+          txId: document.getElementById("txIdInput").value
+        };
+        sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+      } catch (_) {}
+    }
+
+    function clearCheckoutDraft() {
+      try {
+        sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+      } catch (_) {}
+    }
+
+    function restoreCheckoutDraft() {
+      try {
+        const raw = sessionStorage.getItem(DRAFT_STORAGE_KEY);
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+        if (!draft || !draft.open || !draft.cardId) return;
+
+        const card = CATALOG.find(c => c.id === draft.cardId);
+        if (!card) return;
+
+        activeCard = card;
+        activeOrderId = draft.orderId || ("ORD-" + Math.floor(100000 + Math.random() * 900000));
+
+        const taken = getSoldOrHeldSet(activeCard.id);
+        const remaining = Math.max(0, activeCard.supply - taken.size);
+
+        document.getElementById("buyTitle").textContent = `Buy ${activeCard.id} — ${activeCard.name}`;
+        document.getElementById("autoSerialNote").textContent =
+          `Remaining: ${remaining} / ${activeCard.supply} — Serial number is assigned automatically upon submission.`;
+        if (draft.method) document.getElementById("methodSelect").value = draft.method;
+        document.getElementById("buyerName").value = draft.buyerName || "";
+        document.getElementById("txIdInput").value = draft.txId || "";
+        document.getElementById("orderMsg").textContent = "";
+        document.getElementById("submitOrderBtn").disabled = remaining === 0;
+
+        renderPayInstructions();
+        document.getElementById("buyModal").classList.add("open");
+      } catch (_) {}
+    }
 
     function copyText(text, btn) {
       navigator.clipboard.writeText(text).then(() => {
@@ -215,7 +513,14 @@
 
     function setFilter(filter, btn) {
       currentFilter = filter;
-      document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#tierFilters button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCards();
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll("#categoryFilters button").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       renderCards();
     }
@@ -241,15 +546,30 @@
 
     function renderCards() {
       const grid = document.getElementById("cardsGrid");
-      const list = CATALOG.filter(c => currentFilter === "ALL" || c.tier === currentFilter);
+      const list = CATALOG.filter(c => {
+        const matchTier = currentFilter === "ALL" || c.tier === currentFilter;
+        const cardCat = detectCategory(c);
+        const matchCat = currentCategory === "ALL" || cardCat === currentCategory;
+        return matchTier && matchCat;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="meta" style="grid-column:1/-1; text-align:center; padding:24px;">No cards found in this category yet.</div>`;
+        return;
+      }
+
       grid.innerHTML = list.map(card => {
         const taken = getSoldOrHeldSet(card.id);
         const remaining = Math.max(0, card.supply - taken.size);
+        const cardCat = detectCategory(card);
         return `
           <article class="card">
             <img src="${card.previewUrl}" alt="${card.name}" />
             <div class="card-body">
-              <span class="badge ${card.tier}">${card.tier}</span>
+              <div class="badges-row">
+                <span class="badge ${card.tier}">${card.tier}</span>
+                <span class="badge Cat">${cardCat}</span>
+              </div>
               <strong>${card.id} — ${card.name}</strong>
               <div class="meta">Remaining: ${remaining} / ${card.supply}</div>
               <div class="price">${card.priceUsdt} USDT</div>
@@ -262,6 +582,10 @@
           </article>
         `;
       }).join("");
+    }
+
+    function openHowItWorksModal() {
+      document.getElementById("howModal").classList.add("open");
     }
 
     function openBuyModal(cardId) {
@@ -281,6 +605,7 @@
 
       renderPayInstructions();
       document.getElementById("buyModal").classList.add("open");
+      persistCheckoutDraft(true);
     }
 
     function renderPayInstructions() {
@@ -295,12 +620,37 @@
           <span>Amount: <b>${amount}</b></span>
           <button type="button" onclick="copyText('${activeOrderId}', this)" style="padding:4px 8px; font-size:.75rem">Copy Order ID</button>
         </div>
-        <div style="margin-bottom:6px">Order ID (put in note): <b>${activeOrderId}</b></div>
+        <div style="margin-bottom:6px">Order ID: <b>${activeOrderId}</b></div>
         <div style="display:flex; justify-content:space-between; align-items:center">
           <span>${label}: <b>${payDest}</b></span>
           <button type="button" onclick="copyText('${payDest}', this)" style="padding:4px 8px; font-size:.75rem">Copy</button>
         </div>
       `;
+    }
+
+    function openConfirmModal(orderId, cardId, serial, supply) {
+      lastSubmittedOrderId = orderId;
+      document.getElementById("confirmTitle").textContent = "Order Submitted";
+      document.getElementById("confirmBody").innerHTML = `
+        Assigned edition: <b style="color:#fff4b8;">${cardId} #${serial}/${supply}</b><br>
+        Order ID: <b style="color:#fff4b8;">${orderId}</b><br>
+        <span class="meta">Redirecting to Verify / Download to track approval.</span>
+      `;
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.remove("open");
+    }
+
+    function copyLastOrderId(btn) {
+      if (!lastSubmittedOrderId) return;
+      copyText(lastSubmittedOrderId, btn);
+    }
+
+    function goToVerifyFromConfirm() {
+      closeConfirmModal();
+      openVerifyModal(lastSubmittedOrderId);
     }
 
     async function completeOrder() {
@@ -310,7 +660,7 @@
       const msg = document.getElementById("orderMsg");
 
       if (!buyerName || txId.length < 4) {
-        msg.textContent = "Please enter your owner name and a valid TxID.";
+        msg.textContent = "Please enter your owner name and a valid TxID / Transaction ID.";
         return;
       }
 
@@ -362,18 +712,18 @@
         });
 
         try {
-  const resp = await fetch(NOTIFY_WORKER_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      orderId: activeOrderId,
-      cardId: activeCard.id,
-      serial: Number(assignedSerial),
-      cardName: `${activeCard.id} — ${activeCard.name}`,
-      buyerEmail: buyerName,
-      paymentRef: `${method} | ${activeOrderId} | ${txId}`
-    })
-  });
+          const resp = await fetch(NOTIFY_WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              orderId: activeOrderId,
+              cardId: activeCard.id,
+              serial: Number(assignedSerial),
+              cardName: `${activeCard.id} — ${activeCard.name}`,
+              buyerEmail: buyerName,
+              paymentRef: `${method} | ${activeOrderId} | ${txId}`
+            })
+          });
 
           if (!resp.ok) {
             console.warn("Notify worker response:", await resp.text());
@@ -388,20 +738,35 @@
         return;
       }
 
-      alert(`Order submitted! Assigned edition #${assignedSerial}/${activeCard.supply}. Order ID: ${activeOrderId}`);
+      const submittedId = activeOrderId;
+      const submittedCardId = activeCard.id;
+      const submittedSupply = activeCard.supply;
+
+      clearCheckoutDraft();
       closeModal("buyModal");
+      openVerifyModal(submittedId);
+      openConfirmModal(submittedId, submittedCardId, assignedSerial, submittedSupply);
     }
 
-    function openVerifyModal() {
+    function openVerifyModal(prefillOrderId = "") {
+      const input = document.getElementById("verifyOrderId");
+      if (prefillOrderId) {
+        input.value = prefillOrderId;
+        checkOrder();
+      }
       document.getElementById("verifyModal").classList.add("open");
     }
 
     async function checkOrder() {
       const orderId = document.getElementById("verifyOrderId").value.trim().toUpperCase();
-      const snap = await db.ref(`registry/${orderId}`).get();
       const res = document.getElementById("verifyResult");
+      if (!orderId) {
+        res.innerHTML = "Enter your order ID to verify ownership after approval.";
+        return;
+      }
+      const snap = await db.ref(`registry/${orderId}`).get();
       if (!snap.exists()) {
-        res.innerHTML = "Not approved or not found yet. If you just paid, wait for admin approval.";
+        res.innerHTML = `Order <b>${orderId}</b> is currently pending admin verification. Once approved, your ownership and download details will appear here.`;
         return;
       }
       const r = snap.val();
@@ -410,20 +775,52 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
+      if (id === "buyModal") persistCheckoutDraft(false);
     }
 
-    function toggleAdmin() {
-      document.getElementById("adminSection").classList.toggle("hidden");
-    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        persistCheckoutDraft();
+      }
+    });
+    window.addEventListener("pagehide", () => persistCheckoutDraft());
+
+    /* Hidden Admin Access (5 quick taps on CARDVAULTED only) */
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+    document.getElementById("brandTitleSecret").addEventListener("click", () => {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1600);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        if (auth.currentUser) {
+          const sec = document.getElementById("adminSection");
+          sec.classList.remove("hidden");
+          sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          document.getElementById("adminAuthMsg").textContent = "";
+          document.getElementById("adminAuthModal").classList.add("open");
+        }
+      }
+    });
 
     async function adminLogin() {
       const email = document.getElementById("adminEmail").value.trim();
       const pass = document.getElementById("adminPass").value;
-      await auth.signInWithEmailAndPassword(email, pass);
+      const msg = document.getElementById("adminAuthMsg");
+      msg.textContent = "";
+      try {
+        await auth.signInWithEmailAndPassword(email, pass);
+        closeModal("adminAuthModal");
+      } catch (err) {
+        msg.textContent = err?.message || "Sign in failed.";
+      }
     }
 
     function adminLogout() {
       auth.signOut();
+      document.getElementById("adminSection").classList.add("hidden");
     }
 
     async function approveOrder(orderId) {
@@ -484,8 +881,7 @@
 
     auth.onAuthStateChanged(user => {
       const isAdmin = !!user;
-      document.getElementById("adminAuthBox").classList.toggle("hidden", isAdmin);
-      document.getElementById("adminPanel").classList.toggle("hidden", !isAdmin);
+      document.getElementById("adminSection").classList.toggle("hidden", !isAdmin);
       if (isAdmin) {
         db.ref("orders").on("value", snap => {
           ordersState = snap.val() || {};
@@ -495,6 +891,7 @@
     });
 
     renderCards();
+    restoreCheckoutDraft();
   </script>
 </body>
 </html>
