@@ -362,16 +362,19 @@
         });
 
         try {
-          const resp = await fetch(NOTIFY_WORKER_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              cardName: `${activeCard.id} — ${activeCard.name} (#${assignedSerial}/${activeCard.supply})`,
-              serial: `${assignedSerial}/${activeCard.supply}`,
-              buyerEmail: buyerName,
-              paymentRef: `${method} | ${activeOrderId} | ${txId}`
-            })
-          });
+  const resp = await fetch(NOTIFY_WORKER_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      orderId: activeOrderId,
+      cardId: activeCard.id,
+      serial: Number(assignedSerial),
+      cardName: `${activeCard.id} — ${activeCard.name}`,
+      buyerEmail: buyerName,
+      paymentRef: `${method} | ${activeOrderId} | ${txId}`
+    })
+  });
+
           if (!resp.ok) {
             console.warn("Notify worker response:", await resp.text());
           }
