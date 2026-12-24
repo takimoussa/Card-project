@@ -95,7 +95,7 @@
       border-radius: 10px; border: 1px solid var(--border);
       background: #1b2130; color: var(--text); padding: 9px 14px; font-size: .9rem;
     }
-    textarea { resize: vertical; min-height: 70px; font-family: inherit; }
+    textarea { resize: vertical; min-height: 54px; font-family: inherit; }
     button { cursor: pointer; font-weight: 600; transition: border-color .15s ease, transform .12s ease; }
     button:hover:not(:disabled) { border-color: rgba(212,175,55,.6); }
     button:disabled { opacity: .5; cursor: not-allowed; }
@@ -112,7 +112,19 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       overflow: hidden; display: flex; flex-direction: column;
     }
+    .card-media { position: relative; overflow: hidden; }
     .card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+    .holo-chip {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(11, 13, 18, 0.82);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      color: #fff4b8;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
     .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .badges-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .75rem; font-weight: 700; width: fit-content; }
@@ -134,19 +146,114 @@
     #refundModal.modal-bg { z-index: 1120; }
     .modal {
       width: 100%; max-width: 480px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 90vh; overflow: auto;
+      border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+      max-height: 92dvh; overflow: hidden;
       box-shadow: 0 20px 50px rgba(0,0,0,.65);
     }
     .modal.modal-wide { max-width: 860px; }
-    .box { background: #0e1118; border: 1px dashed var(--gold); border-radius: 12px; padding: 12px; font-size: .88rem; line-height: 1.6; }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      flex-shrink: 0;
+    }
+    .modal-body {
+      display: flex; flex-direction: column; gap: 9px;
+      overflow-y: auto; flex: 1; min-height: 0; padding-right: 2px;
+    }
+    .modal-footer {
+      display: flex; flex-direction: column; gap: 6px;
+      flex-shrink: 0; padding-top: 6px; border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+    .box { background: #0e1118; border: 1px dashed var(--gold); border-radius: 12px; padding: 10px 12px; font-size: .86rem; line-height: 1.5; }
     .hidden { display: none; }
     .ok { color: var(--ok); font-weight: 700; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+    /* 3D Hologram Pop-Out Stage */
+    .holo-stage-wrap {
+      perspective: 1100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px 8px;
+      background: radial-gradient(circle at 50% 45%, rgba(212,175,55,.16), rgba(34,211,238,.06) 45%, rgba(11,13,18,.95) 80%);
+      border: 1px solid rgba(212,175,55,.3);
+      border-radius: 16px;
+      touch-action: none;
+    }
+    .holo-card {
+      position: relative;
+      width: min(290px, 78vw);
+      aspect-ratio: 3/4;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform .14s ease-out;
+    }
+    .holo-layer-frame {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(212,175,55,.65);
+      box-shadow: 0 22px 45px rgba(0,0,0,.7);
+      transform: translateZ(0px);
+    }
+    .holo-layer-frame img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: contrast(1.06) saturate(1.12);
+    }
+    .holo-layer-foil {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      pointer-events: none;
+      mix-blend-mode: color-dodge;
+      opacity: .52;
+      background: linear-gradient(
+        calc(115deg + var(--ry, 0deg) * 2.2),
+        rgba(34,211,238,.0) 15%,
+        rgba(34,211,238,.45) 35%,
+        rgba(255,244,184,.65) 50%,
+        rgba(245,158,11,.45) 65%,
+        rgba(168,85,247,.0) 85%
+      );
+      transform: translateZ(18px);
+    }
+    .holo-layer-pop {
+      position: absolute;
+      inset: -6%;
+      pointer-events: none;
+      transform: translateZ(26px) scale(1);
+      transition: transform .35s cubic-bezier(.22,1,.36,1), filter .35s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .holo-layer-pop img {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+      border-radius: 14px;
+      filter: drop-shadow(0 18px 28px rgba(0,0,0,.75)) drop-shadow(0 0 18px rgba(212,175,55,.45));
+      mask-image: radial-gradient(ellipse 76% 84% at 50% 48%, #000 58%, transparent 96%);
+      -webkit-mask-image: radial-gradient(ellipse 76% 84% at 50% 48%, #000 58%, transparent 96%);
+    }
+    .holo-card.popped .holo-layer-pop {
+      transform: translateZ(78px) translateY(-10px) scale(1.09);
+    }
+    .holo-card.popped .holo-layer-frame {
+      transform: translateZ(-12px) scale(.96);
+      opacity: .72;
+    }
+    .holo-controls {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    }
 
     .short-steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: .9rem; line-height: 1.5; }
     .short-steps b { color: #fff4b8; }
     .policy-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.55; }
     .policy-list b { color: #fff4b8; }
-    .policy-note { font-size: .78rem; color: var(--muted); line-height: 1.45; }
+    .policy-note { font-size: .75rem; color: var(--muted); line-height: 1.35; }
     .policy-link {
       background: none; border: none; padding: 0; color: #fff4b8;
       text-decoration: underline; text-underline-offset: 2px; font-size: inherit; font-weight: 600;
@@ -185,8 +292,8 @@
       background: #0e1118;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 1.05rem;
+      padding: 5px 9px;
+      font-size: 1rem;
       color: #6b7280;
     }
     .star-pick-btn.active {
@@ -255,10 +362,10 @@
       background: #0e1118;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .collector-card-item {
       background: #0e1118;
@@ -366,7 +473,6 @@
     <div class="brand-wrapper">
       <div class="brand-stack">
         <div class="brand-title-row">
-          <!-- Left Star -->
           <svg class="brand-star" viewBox="0 0 64 64" aria-hidden="true">
             <defs>
               <linearGradient id="goldStarL" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -379,10 +485,8 @@
             <circle cx="32" cy="32" r="3" fill="#fff7d1"/>
           </svg>
 
-          <!-- Tap 5 times quickly on the title to open the hidden Admin Login modal -->
           <h1 id="brandTitleSecret" class="brand-name">CARDVAULTED</h1>
 
-          <!-- Right Star -->
           <svg class="brand-star" viewBox="0 0 64 64" aria-hidden="true">
             <defs>
               <linearGradient id="goldStarR" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -407,7 +511,6 @@
     </div>
   </header>
 
-  <!-- الشريط المتحرك البطيء مباشرة تحت الهيدر -->
   <div class="ticker-bar" aria-label="Limited edition announcement">
     <div class="ticker-track">
       <span class="ticker-item"><span class="ticker-dot">✦</span> Be among the few to own these cards — Strict limited supply.</span>
@@ -419,7 +522,6 @@
 
   <main class="wrap">
     <div class="filters-group">
-      <!-- Auto-detected Category Filters -->
       <div class="filters" id="categoryFilters">
         <button class="active" data-cat="ALL" onclick="setCategory('ALL', this)">All</button>
         <button data-cat="Nature" onclick="setCategory('Nature', this)">Nature</button>
@@ -429,7 +531,6 @@
         <button data-cat="Weapons & Relics" onclick="setCategory('Weapons & Relics', this)">Weapons & Relics</button>
       </div>
 
-      <!-- Tier Filters -->
       <div class="filters" id="tierFilters">
         <button class="active" data-filter="ALL" onclick="setFilter('ALL', this)">All Tiers</button>
         <button data-filter="Rare" onclick="setFilter('Rare', this)">Rare</button>
@@ -477,24 +578,59 @@
     </p>
   </footer>
 
-  <!-- Hidden Admin Sign-In Modal -->
-  <div id="adminAuthModal" class="modal-bg" onclick="if(event.target===this) closeModal('adminAuthModal')">
+  <!-- 3D Hologram Pop-Out Modal -->
+  <div id="holoModal" class="modal-bg" onclick="if(event.target===this) closeHoloModal()">
     <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center">
-        <h3 style="margin:0; color:#fff4b8;">Admin Sign In</h3>
-        <button onclick="closeModal('adminAuthModal')">✕</button>
+      <div class="modal-header">
+        <h3 id="holoTitle" style="margin:0; color:#fff4b8;">3D Hologram Preview</h3>
+        <button onclick="closeHoloModal()">✕</button>
       </div>
-      <input id="adminEmail" type="email" placeholder="Admin email" />
-      <input id="adminPass" type="password" placeholder="Password" />
-      <button class="primary" onclick="adminLogin()">Sign In</button>
-      <div id="adminAuthMsg" class="meta"></div>
+      <div class="modal-body">
+        <div id="holoStatusNote" class="meta">Tap the card to release the hologram layer; drag or tilt your phone for 3D depth.</div>
+        <div id="holoStageWrap" class="holo-stage-wrap">
+          <div id="holoCard" class="holo-card" onclick="toggleHoloPop()">
+            <div class="holo-layer-frame">
+              <img id="holoFrameImg" src="" alt="Card Frame" />
+            </div>
+            <div class="holo-layer-foil"></div>
+            <div class="holo-layer-pop">
+              <img id="holoPopImg" src="" alt="Pop-Out Hologram Layer" />
+            </div>
+          </div>
+        </div>
+        <div class="holo-controls">
+          <button id="holoPopBtn" type="button" class="primary" onclick="toggleHoloPop()">Release Hologram</button>
+          <button id="holoGyroBtn" type="button" onclick="enableGyroTilt()">Enable Gyro Tilt</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="policy-note">Interactive 3D layered hologram simulation. Full vault pack & certificate ownership are verified in the Public Registry.</div>
+      </div>
     </div>
   </div>
 
-  <!-- Admin Console Modal (USDT / Skrill Approvals) -->
+  <!-- Hidden Admin Sign-In Modal -->
+  <div id="adminAuthModal" class="modal-bg" onclick="if(event.target===this) closeModal('adminAuthModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="margin:0; color:#fff4b8;">Admin Sign In</h3>
+        <button onclick="closeModal('adminAuthModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input id="adminEmail" type="email" placeholder="Admin email" />
+        <input id="adminPass" type="password" placeholder="Password" />
+        <div id="adminAuthMsg" class="meta"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="primary" onclick="adminLogin()">Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Console Modal -->
   <div id="adminConsoleModal" class="modal-bg" onclick="if(event.target===this) closeModal('adminConsoleModal')">
     <div class="modal modal-wide">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div class="modal-header" style="flex-wrap:wrap;">
         <h3 style="margin:0; color:#fff4b8;">Admin Console (USDT / Skrill Approvals)</h3>
         <div style="display:flex; gap:8px; align-items:center;">
           <span class="ok">Authenticated as Admin</span>
@@ -502,7 +638,7 @@
           <button type="button" onclick="closeModal('adminConsoleModal')">✕</button>
         </div>
       </div>
-      <div style="overflow:auto">
+      <div class="modal-body" style="overflow:auto">
         <table>
           <thead>
             <tr>
@@ -524,139 +660,159 @@
   <!-- Short How It Works Modal -->
   <div id="howModal" class="modal-bg" onclick="if(event.target===this) closeModal('howModal')">
     <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center">
+      <div class="modal-header">
         <h3 style="margin:0; color:#fff4b8;">How It Works<span class="q-red">?</span></h3>
         <button onclick="closeModal('howModal')">✕</button>
       </div>
-      <div class="box">
-        <ol class="short-steps">
-          <li><b>Pick & Pay:</b> Choose a card, tap <b>Buy Direct</b>, copy our payment details, and send USDT/Skrill.</li>
-          <li><b>Claim Serial:</b> Enter your name, TxID, and optional rating/comment to auto-reserve your edition number.</li>
-          <li><b>Own & Verify:</b> After approval (max 24h review), your certificate is publicly previewable, while PNG download is restricted to the verified owner.</li>
-        </ol>
+      <div class="modal-body">
+        <div class="box">
+          <ol class="short-steps">
+            <li><b>Pick & Pay:</b> Choose a card, tap <b>Buy Direct</b>, copy our payment details, and send USDT/Skrill.</li>
+            <li><b>Claim Serial:</b> Enter your name, TxID / Transaction ID, and optional rating/comment to auto-reserve your edition number.</li>
+            <li><b>Own & Verify:</b> After approval (max 24h review), your certificate is publicly previewable, while PNG download is restricted to the verified owner.</li>
+          </ol>
+        </div>
       </div>
-      <button class="primary" onclick="closeModal('howModal')">Close</button>
+      <div class="modal-footer">
+        <button class="primary" onclick="closeModal('howModal')">Close</button>
+      </div>
     </div>
   </div>
 
-  <!-- Refund & Chargeback Policy Modal (above Buy Modal) -->
+  <!-- Refund & Chargeback Policy Modal -->
   <div id="refundModal" class="modal-bg" onclick="if(event.target===this) closeModal('refundModal')">
     <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center">
+      <div class="modal-header">
         <h3 style="margin:0; color:#fff4b8;">Refund & Chargeback Policy</h3>
         <button onclick="closeModal('refundModal')">✕</button>
       </div>
-      <div class="box">
-        <ol class="policy-list">
-          <li><b>Final After Approval:</b> All editions are numbered and registered upon approval. Sales are final once an order is marked <b>Verified & Registered</b> in the Public Ownership Registry.</li>
-          <li><b>Eligible Full Refunds:</b> A full refund is available if (a) your order remains unapproved past <b>24 hours</b> after submission, (b) no serial remained available due to a concurrency conflict, or (c) a verified platform error prevents certificate generation and cannot be resolved.</li>
-          <li><b>Non-Refundable Cases:</b> Change of mind after approval, incorrect <b>TxID</b> or underpayment submitted by the buyer, or disputes raised solely to bypass registry records.</li>
-          <li><b>Free Corrections:</b> Minor owner-name or handle typos before final lock can be reviewed for a free reissue upon proof of the original <b>Order ID</b>.</li>
-          <li><b>Refund Rail & Fees:</b> Approved refunds are returned via the original payment method (<b>Binance Pay</b> or <b>Skrill</b>) where supported; network or transfer fees may apply.</li>
-        </ol>
+      <div class="modal-body">
+        <div class="box">
+          <ol class="policy-list">
+            <li><b>Final After Approval:</b> All editions are numbered and registered upon approval. Sales are final once an order is marked <b>Verified & Registered</b> in the Public Ownership Registry.</li>
+            <li><b>Eligible Full Refunds:</b> A full refund is available if (a) your order remains unapproved past <b>24 hours</b> after submission, (b) no serial remained available due to a concurrency conflict, or (c) a verified platform error prevents certificate generation and cannot be resolved.</li>
+            <li><b>Non-Refundable Cases:</b> Change of mind after approval, incorrect <b>TxID / Transaction ID</b> or underpayment submitted by the buyer, or disputes raised solely to bypass registry records.</li>
+            <li><b>Free Corrections:</b> Minor owner-name or handle typos before final lock can be reviewed for a free reissue upon proof of the original <b>Order ID</b>.</li>
+            <li><b>Refund Rail & Fees:</b> Approved refunds are returned via the original payment method (<b>Binance Pay</b> or <b>Skrill</b>) where supported; network or transfer fees may apply.</li>
+          </ol>
+        </div>
       </div>
-      <button class="primary" onclick="closeModal('refundModal')">I Understand</button>
+      <div class="modal-footer">
+        <button class="primary" onclick="closeModal('refundModal')">I Understand</button>
+      </div>
     </div>
   </div>
 
   <!-- Site Rating Modal -->
   <div id="siteRatingModal" class="modal-bg" onclick="if(event.target===this) closeModal('siteRatingModal')">
     <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center">
+      <div class="modal-header">
         <h3 style="margin:0; color:#fff4b8;">Rate CARDVAULTED</h3>
         <button onclick="closeModal('siteRatingModal')">✕</button>
       </div>
-      <div class="meta">Share your buying experience publicly (5 stars + optional comment).</div>
-      <input id="siteReviewerName" maxlength="60" placeholder="Your name or handle (optional)" />
-      <div class="star-picker" id="siteStarPicker">
-        <button type="button" class="star-pick-btn active" data-star="1" onclick="setSiteRatingStar(1)">★</button>
-        <button type="button" class="star-pick-btn active" data-star="2" onclick="setSiteRatingStar(2)">★</button>
-        <button type="button" class="star-pick-btn active" data-star="3" onclick="setSiteRatingStar(3)">★</button>
-        <button type="button" class="star-pick-btn active" data-star="4" onclick="setSiteRatingStar(4)">★</button>
-        <button type="button" class="star-pick-btn active" data-star="5" onclick="setSiteRatingStar(5)">★</button>
-        <span id="siteStarLabel" class="meta">5 / 5</span>
+      <div class="modal-body">
+        <div class="meta">Share your buying experience publicly (5 stars + optional comment).</div>
+        <input id="siteReviewerName" maxlength="50" placeholder="Your name or handle (optional)" />
+        <input id="siteReviewHp" class="hp-field" type="text" tabindex="-1" autocomplete="off" />
+        <div class="star-picker" id="siteStarPicker">
+          <button type="button" class="star-pick-btn active" data-star="1" onclick="setSiteRatingStar(1)">★</button>
+          <button type="button" class="star-pick-btn active" data-star="2" onclick="setSiteRatingStar(2)">★</button>
+          <button type="button" class="star-pick-btn active" data-star="3" onclick="setSiteRatingStar(3)">★</button>
+          <button type="button" class="star-pick-btn active" data-star="4" onclick="setSiteRatingStar(4)">★</button>
+          <button type="button" class="star-pick-btn active" data-star="5" onclick="setSiteRatingStar(5)">★</button>
+          <span id="siteStarLabel" class="meta">5 / 5</span>
+        </div>
+        <textarea id="siteReviewComment" maxlength="240" placeholder="Optional comment about your experience..."></textarea>
+        <div id="siteReviewMsg" class="meta"></div>
       </div>
-      <textarea id="siteReviewComment" maxlength="280" placeholder="Optional comment about your experience..."></textarea>
-      <button type="button" class="primary" onclick="submitSiteReview()">Publish Public Review</button>
-      <div id="siteReviewMsg" class="meta"></div>
+      <div class="modal-footer">
+        <button type="button" class="primary" onclick="submitSiteReview()">Publish Public Review</button>
+      </div>
     </div>
   </div>
 
   <!-- Card Reviews Modal -->
   <div id="cardReviewsModal" class="modal-bg" onclick="if(event.target===this) closeModal('cardReviewsModal')">
     <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center">
+      <div class="modal-header">
         <h3 id="cardReviewsTitle" style="margin:0; color:#fff4b8;">Card Reviews</h3>
         <button onclick="closeModal('cardReviewsModal')">✕</button>
       </div>
       <div id="cardReviewsSummary" class="meta"></div>
-      <div id="cardReviewsList" class="reviews-list"></div>
+      <div class="modal-body">
+        <div id="cardReviewsList" class="reviews-list"></div>
+      </div>
     </div>
   </div>
 
   <!-- Auto-Assigned One-Step Checkout Modal -->
   <div id="buyModal" class="modal-bg" onclick="if(event.target===this) closeModal('buyModal')">
     <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center">
+      <div class="modal-header">
         <h3 id="buyTitle" style="margin:0">Buy Edition</h3>
         <button onclick="closeModal('buyModal')">✕</button>
       </div>
 
-      <div id="autoSerialNote" class="meta"></div>
+      <div class="modal-body">
+        <div id="autoSerialNote" class="meta"></div>
 
-      <label>Payment Method</label>
-      <select id="methodSelect" onchange="renderPayInstructions(); persistCheckoutDraft();">
-        <option value="BINANCE_PAY">Binance Pay ($)</option>
-        <option value="SKRILL">Skrill</option>
-      </select>
+        <label class="meta">Payment Method</label>
+        <select id="methodSelect" onchange="renderPayInstructions(); persistCheckoutDraft();">
+          <option value="BINANCE_PAY">Binance Pay ($)</option>
+          <option value="SKRILL">Skrill</option>
+        </select>
 
-      <div id="payBox" class="box"></div>
+        <div id="payBox" class="box"></div>
 
-      <input id="buyerName" maxlength="80" placeholder="Owner name or handle (for public registry)" oninput="persistCheckoutDraft()" />
-      <input id="txIdInput" maxlength="120" placeholder="Paste TxID / Transaction ID after transfer" oninput="persistCheckoutDraft()" />
+        <input id="buyerName" maxlength="60" placeholder="Owner name or handle (for public registry)" oninput="persistCheckoutDraft()" />
+        <input id="txIdInput" maxlength="120" placeholder="Paste TxID / Transaction ID after transfer" oninput="persistCheckoutDraft()" />
 
-      <div class="owner-claim-box">
-        <div class="meta">Public Card Rating (optional, shown publicly with your order)</div>
-        <div class="star-picker" id="buyStarPicker">
-          <button type="button" class="star-pick-btn active" data-star="1" onclick="setBuyRatingStar(1)">★</button>
-          <button type="button" class="star-pick-btn active" data-star="2" onclick="setBuyRatingStar(2)">★</button>
-          <button type="button" class="star-pick-btn active" data-star="3" onclick="setBuyRatingStar(3)">★</button>
-          <button type="button" class="star-pick-btn active" data-star="4" onclick="setBuyRatingStar(4)">★</button>
-          <button type="button" class="star-pick-btn active" data-star="5" onclick="setBuyRatingStar(5)">★</button>
-          <span id="buyStarLabel" class="meta">5 / 5</span>
+        <div class="owner-claim-box">
+          <div class="meta">Public Card Rating (optional)</div>
+          <div class="star-picker" id="buyStarPicker">
+            <button type="button" class="star-pick-btn active" data-star="1" onclick="setBuyRatingStar(1)">★</button>
+            <button type="button" class="star-pick-btn active" data-star="2" onclick="setBuyRatingStar(2)">★</button>
+            <button type="button" class="star-pick-btn active" data-star="3" onclick="setBuyRatingStar(3)">★</button>
+            <button type="button" class="star-pick-btn active" data-star="4" onclick="setBuyRatingStar(4)">★</button>
+            <button type="button" class="star-pick-btn active" data-star="5" onclick="setBuyRatingStar(5)">★</button>
+            <span id="buyStarLabel" class="meta">5 / 5</span>
+          </div>
+          <textarea id="buyReviewComment" maxlength="240" placeholder="Optional comment on this card..." oninput="persistCheckoutDraft()"></textarea>
         </div>
-        <textarea id="buyReviewComment" maxlength="240" placeholder="Optional comment on this card..." oninput="persistCheckoutDraft()"></textarea>
       </div>
 
-      <div class="policy-note">
-        By submitting, you agree to our <button type="button" class="policy-link" onclick="openRefundPolicyModal()">Refund Policy</button> (max 24h review; final once approved & registered).
+      <div class="modal-footer">
+        <div class="policy-note">
+          By submitting, you agree to our <button type="button" class="policy-link" onclick="openRefundPolicyModal()">Refund Policy</button> (max 24h review; final once approved & registered).
+        </div>
+        <button id="submitOrderBtn" class="primary" onclick="completeOrder()">Submit & Verify</button>
+        <div id="orderMsg" class="meta"></div>
       </div>
-
-      <button id="submitOrderBtn" class="primary" onclick="completeOrder()">Submit & Verify</button>
-      <div id="orderMsg" class="meta"></div>
     </div>
   </div>
 
   <!-- Verification & Download Modal -->
   <div id="verifyModal" class="modal-bg" onclick="if(event.target===this) closeModal('verifyModal')">
     <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center">
+      <div class="modal-header">
         <h3 style="margin:0">Verify Order & Certificate</h3>
         <button onclick="closeModal('verifyModal')">✕</button>
       </div>
-      <input id="verifyOrderId" placeholder="Enter order ID (e.g. ORD-123456)" />
-      <button class="primary" onclick="checkOrder()">Check Status</button>
-      <div id="verifyResult" class="box">Enter your order ID to preview ownership after approval.</div>
+      <div class="modal-body">
+        <input id="verifyOrderId" placeholder="Enter order ID (e.g. ORD-123456)" />
+        <button class="primary" onclick="checkOrder()">Check Status</button>
+        <div id="verifyResult" class="box">Enter your order ID to preview ownership after approval.</div>
 
-      <div id="certArea" class="cert-preview-wrap hidden">
-        <canvas id="certCanvas" class="cert-canvas" width="1200" height="720"></canvas>
-        <div id="ownerClaimBox" class="owner-claim-box">
-          <div id="certAccessStatus" class="meta">Public Preview Mode — Only the verified owner can download the PNG certificate.</div>
-          <div style="display:flex; gap:8px;">
-            <input id="ownerVerifyInput" type="text" placeholder="Confirm owner name/handle to unlock download" style="flex:1;" oninput="refreshCertificateDownloadAccess()" />
+        <div id="certArea" class="cert-preview-wrap hidden">
+          <canvas id="certCanvas" class="cert-canvas" width="1200" height="720"></canvas>
+          <div id="ownerClaimBox" class="owner-claim-box">
+            <div id="certAccessStatus" class="meta">Public Preview Mode — Only the verified owner can download the PNG certificate.</div>
+            <div style="display:flex; gap:8px;">
+              <input id="ownerVerifyInput" type="text" placeholder="Confirm owner name/handle to unlock download" style="flex:1;" oninput="refreshCertificateDownloadAccess()" />
+            </div>
           </div>
+          <button id="downloadCertBtn" type="button" class="primary" onclick="downloadCertificate()" disabled>Download Certificate (Owner Only)</button>
         </div>
-        <button id="downloadCertBtn" type="button" class="primary" onclick="downloadCertificate()" disabled>Download Certificate (Owner Only)</button>
       </div>
     </div>
   </div>
@@ -664,24 +820,28 @@
   <!-- Public Collector Vault Modal -->
   <div id="collectorModal" class="modal-bg" onclick="if(event.target===this) closeModal('collectorModal')">
     <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center">
+      <div class="modal-header">
         <h3 id="collectorTitle" style="margin:0; color:#fff4b8;">Collector Vault</h3>
         <button onclick="closeModal('collectorModal')">✕</button>
       </div>
       <div id="collectorSummary" class="meta"></div>
-      <div id="collectorList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      <div class="modal-body">
+        <div id="collectorList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
     </div>
   </div>
 
-  <!-- Styled Dark Gold Confirmation Modal (replaces native white alert) -->
+  <!-- Styled Dark Gold Confirmation Modal -->
   <div id="confirmModal" class="modal-bg" onclick="if(event.target===this) closeConfirmModal()">
     <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center">
+      <div class="modal-header">
         <h3 id="confirmTitle" style="margin:0; color:#fff4b8;">Order Reserved</h3>
         <button onclick="closeConfirmModal()">✕</button>
       </div>
-      <div id="confirmBody" class="box"></div>
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <div class="modal-body">
+        <div id="confirmBody" class="box"></div>
+      </div>
+      <div class="modal-footer" style="flex-direction:row; justify-content:flex-end;">
         <button type="button" onclick="copyLastOrderId(this)">Copy Order ID</button>
         <button type="button" class="primary" onclick="goToVerifyFromConfirm()">Continue to Verify</button>
       </div>
@@ -712,6 +872,7 @@
     const DRAFT_STORAGE_KEY = "cv_checkout_draft_v1";
     const OWNED_ORDERS_KEY = "cv_owned_orders_v1";
     const LOCAL_REVIEWS_KEY = "cv_reviews_cache_v1";
+    const ANTI_SPAM_REGEX = /https?:\/\/|www\.|<|>/i;
 
     const LEGACY_CARD_CODE_MAP = {
       "CV-073": "CV-0001",
@@ -730,24 +891,9 @@
       return match ? formatCardCode(Number(match[1]), 4) : raw;
     }
 
-    function getNextSequentialCardCode(sources = {}) {
-      const allCodes = [
-        ...(sources.catalog || []).map(c => c.id),
-        ...Object.keys(sources.editions || {}),
-        ...Object.values(sources.registry || {}).map(r => r && r.cardId)
-      ];
-      let maxNum = 0;
-      for (const code of allCodes) {
-        const norm = normalizeCardCode(code);
-        const match = norm.match(/^CV-(\d+)$/);
-        if (match) maxNum = Math.max(maxNum, Number(match[1]));
-      }
-      return formatCardCode(maxNum + 1, 4);
-    }
-
     const CATALOG = [
-      { id: "CV-0001", name: "The Iron Archivist", tier: "Rare", supply: 100, priceUsdt: 9.99, previewUrl: "assets/iron.jpg" },
-      { id: "CV-0002", name: "The Glass Alchemist", tier: "Legendary", supply: 10, priceUsdt: 29.99, previewUrl: "assets/glass.jpg" }
+      { id: "CV-0001", name: "The Iron Archivist", tier: "Rare", supply: 100, priceUsdt: 9.99, previewUrl: "assets/iron.jpg", cutoutUrl: "assets/iron.jpg" },
+      { id: "CV-0002", name: "The Glass Alchemist", tier: "Legendary", supply: 10, priceUsdt: 29.99, previewUrl: "assets/glass.jpg", cutoutUrl: "assets/glass.jpg" }
     ];
 
     const CATEGORY_KEYWORDS = {
@@ -781,6 +927,111 @@
     let selectedSiteStars = 5;
     let selectedBuyStars = 5;
     let legacyMigrationDone = false;
+    let holoPopped = false;
+    let gyroHandler = null;
+
+    function isCardVerifiedOwned(cardId) {
+      const normId = normalizeCardCode(cardId) || cardId;
+      const ownedMap = getOwnedOrdersMap();
+      const ownedOrderIds = new Set(Object.keys(ownedMap));
+      return Object.entries(registryState || {}).some(([orderId, rec]) => {
+        if (!rec) return false;
+        const recCard = normalizeCardCode(rec.cardId) || rec.cardId;
+        return recCard === normId && ownedOrderIds.has(String(orderId).trim().toUpperCase());
+      });
+    }
+
+    function openHoloModal(cardId) {
+      const normId = normalizeCardCode(cardId) || cardId;
+      const card = CATALOG.find(c => c.id === normId);
+      if (!card) return;
+
+      holoPopped = false;
+      const holoCard = document.getElementById("holoCard");
+      holoCard.classList.remove("popped");
+      holoCard.style.setProperty("--rx", "0deg");
+      holoCard.style.setProperty("--ry", "0deg");
+
+      document.getElementById("holoTitle").textContent = `${card.id} — 3D Hologram`;
+      document.getElementById("holoFrameImg").src = card.previewUrl;
+      document.getElementById("holoPopImg").src = card.cutoutUrl || card.previewUrl;
+      document.getElementById("holoPopBtn").textContent = "Release Hologram";
+
+      const isOwner = isCardVerifiedOwned(card.id) || !!auth.currentUser;
+      document.getElementById("holoStatusNote").innerHTML = isOwner
+        ? `<span class="ok">Verified Vault Access</span> — Full interactive pop-out unlocked.`
+        : `Preview Mode — Tap to pop out the hologram layer. Full vault ownership is tracked in the Public Registry.`;
+
+      document.getElementById("holoModal").classList.add("open");
+      bindHoloPointerTilt();
+    }
+
+    function toggleHoloPop() {
+      holoPopped = !holoPopped;
+      const holoCard = document.getElementById("holoCard");
+      holoCard.classList.toggle("popped", holoPopped);
+      document.getElementById("holoPopBtn").textContent = holoPopped ? "Return to Frame" : "Release Hologram";
+    }
+
+    function bindHoloPointerTilt() {
+      const wrap = document.getElementById("holoStageWrap");
+      const holoCard = document.getElementById("holoCard");
+      if (!wrap || !holoCard) return;
+
+      const updateTilt = (clientX, clientY) => {
+        const rect = wrap.getBoundingClientRect();
+        const nx = ((clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((clientY - rect.top) / rect.height - 0.5) * 2;
+        holoCard.style.setProperty("--ry", `${(nx * 18).toFixed(1)}deg`);
+        holoCard.style.setProperty("--rx", `${(-ny * 16).toFixed(1)}deg`);
+      };
+
+      wrap.onpointermove = (e) => updateTilt(e.clientX, e.clientY);
+      wrap.onpointerleave = () => {
+        holoCard.style.setProperty("--rx", "0deg");
+        holoCard.style.setProperty("--ry", "0deg");
+      };
+    }
+
+    async function enableGyroTilt() {
+      const btn = document.getElementById("holoGyroBtn");
+      const holoCard = document.getElementById("holoCard");
+      if (gyroHandler) {
+        window.removeEventListener("deviceorientation", gyroHandler);
+        gyroHandler = null;
+        btn.textContent = "Enable Gyro Tilt";
+        return;
+      }
+
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        try {
+          const perm = await DeviceOrientationEvent.requestPermission();
+          if (perm !== "granted") return;
+        } catch (_) {
+          return;
+        }
+      }
+
+      gyroHandler = (e) => {
+        if (e.gamma == null || e.beta == null) return;
+        const ry = Math.max(-18, Math.min(18, e.gamma * 0.45));
+        const rx = Math.max(-16, Math.min(16, (e.beta - 45) * 0.35));
+        holoCard.style.setProperty("--ry", `${ry.toFixed(1)}deg`);
+        holoCard.style.setProperty("--rx", `${(-rx).toFixed(1)}deg`);
+      };
+      window.addEventListener("deviceorientation", gyroHandler);
+      btn.textContent = "Disable Gyro Tilt";
+    }
+
+    function closeHoloModal() {
+      if (gyroHandler) {
+        window.removeEventListener("deviceorientation", gyroHandler);
+        gyroHandler = null;
+        const btn = document.getElementById("holoGyroBtn");
+        if (btn) btn.textContent = "Enable Gyro Tilt";
+      }
+      closeModal("holoModal");
+    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -793,6 +1044,18 @@
     function formatStars(rating) {
       const r = Math.max(1, Math.min(5, Math.round(Number(rating) || 0)));
       return "★".repeat(r) + "☆".repeat(5 - r);
+    }
+
+    function checkClientCooldown(key, cooldownMs) {
+      try {
+        const last = Number(localStorage.getItem(key) || 0);
+        const left = cooldownMs - (Date.now() - last);
+        if (left > 0) return Math.ceil(left / 1000);
+        localStorage.setItem(key, String(Date.now()));
+        return 0;
+      } catch (_) {
+        return 0;
+      }
     }
 
     function loadLocalReviewsCache() {
@@ -842,14 +1105,33 @@
     function openSiteRatingModal() {
       document.getElementById("siteReviewMsg").textContent = "";
       document.getElementById("siteReviewComment").value = "";
+      document.getElementById("siteReviewHp").value = "";
       setSiteRatingStar(5);
       document.getElementById("siteRatingModal").classList.add("open");
     }
 
     async function submitSiteReview() {
+      const hp = document.getElementById("siteReviewHp").value.trim();
+      const msg = document.getElementById("siteReviewMsg");
+      if (hp) {
+        msg.innerHTML = `<span class="ok">Published publicly.</span>`;
+        return;
+      }
+
       const author = document.getElementById("siteReviewerName").value.trim() || "Verified Collector";
       const comment = document.getElementById("siteReviewComment").value.trim();
-      const msg = document.getElementById("siteReviewMsg");
+
+      if (ANTI_SPAM_REGEX.test(`${author} ${comment}`)) {
+        msg.textContent = "Links and HTML tags are not allowed in reviews.";
+        return;
+      }
+
+      const leftSec = checkClientCooldown("cv_cd_site_review", 60000);
+      if (leftSec > 0) {
+        msg.textContent = `Please wait ${leftSec}s before submitting another review.`;
+        return;
+      }
+
       const entry = {
         author,
         rating: selectedSiteStars,
@@ -1143,7 +1425,10 @@
         const stats = getCardRatingStats(card.id);
         return `
           <article class="card">
-            <img src="${card.previewUrl}" alt="${card.name}" />
+            <div class="card-media" onclick="openHoloModal('${card.id}')" style="cursor:pointer;">
+              <img src="${card.previewUrl}" alt="${card.name}" />
+              <span class="holo-chip">3D Hologram</span>
+            </div>
             <div class="card-body">
               <div class="badges-row">
                 <span class="badge ${card.tier}">${card.tier}</span>
@@ -1195,6 +1480,8 @@
 
       renderPayInstructions();
       document.getElementById("buyModal").classList.add("open");
+      const buyBody = document.querySelector("#buyModal .modal-body");
+      if (buyBody) buyBody.scrollTop = 0;
       persistCheckoutDraft(true);
     }
 
@@ -1206,11 +1493,11 @@
       const amount = `$${activeCard.priceUsdt}`;
 
       box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px">
           <span>Amount: <b>${amount}</b></span>
           <button type="button" onclick="copyText('${activeOrderId}', this)" style="padding:4px 8px; font-size:.75rem">Copy Order ID</button>
         </div>
-        <div style="margin-bottom:6px">Order ID: <b>${activeOrderId}</b></div>
+        <div style="margin-bottom:4px">Order ID: <b>${activeOrderId}</b></div>
         <div style="display:flex; justify-content:space-between; align-items:center">
           <span>${label}: <b>${payDest}</b></span>
           <button type="button" onclick="copyText('${payDest}', this)" style="padding:4px 8px; font-size:.75rem">Copy</button>
@@ -1250,8 +1537,19 @@
       const cardComment = document.getElementById("buyReviewComment").value.trim();
       const msg = document.getElementById("orderMsg");
 
-      if (!buyerName || txId.length < 4) {
+      if (!buyerName || txId.length < 6) {
         msg.textContent = "Please enter your owner name and a valid TxID / Transaction ID.";
+        return;
+      }
+
+      if (ANTI_SPAM_REGEX.test(`${buyerName} ${cardComment}`)) {
+        msg.textContent = "Links and HTML tags are not allowed in owner name or comments.";
+        return;
+      }
+
+      const leftSec = checkClientCooldown("cv_cd_order", 15000);
+      if (leftSec > 0) {
+        msg.textContent = `Please wait ${leftSec}s before submitting another order.`;
         return;
       }
 
@@ -1310,7 +1608,10 @@
         try {
           const resp = await fetch(NOTIFY_WORKER_URL, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              "X-CV-Client": "CARDVAULTED_WEB_V1"
+            },
             body: JSON.stringify({
               orderId: activeOrderId,
               cardId: activeCard.id,
@@ -1530,7 +1831,6 @@
     });
     window.addEventListener("pagehide", () => persistCheckoutDraft());
 
-    /* Hidden Admin Access (5 quick taps on CARDVAULTED only) */
     let secretTapCount = 0;
     let secretTapTimer = null;
     document.getElementById("brandTitleSecret").addEventListener("click", () => {
