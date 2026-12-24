@@ -27,7 +27,7 @@
       position: sticky; top: 0; z-index: 20;
       background: rgba(11,13,18,.94); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border); padding: 12px 16px;
-      display: flex; flex-direction: column; gap: 10px; justify-content: center; align-items: center;
+      display: flex; flex-direction: column; gap: 12px; justify-content: center; align-items: center;
     }
 
     /* شريط إعلاني متحرك ببطء أسفل الهيدر */
@@ -68,13 +68,37 @@
       100% { transform: translateX(-50%); }
     }
 
-    .nav-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-    button, input, select {
+    .nav-btns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 680px;
+    }
+    @media (min-width: 640px) {
+      .nav-btns {
+        grid-template-columns: repeat(4, minmax(145px, 1fr));
+        gap: 14px;
+      }
+    }
+    .nav-btns button {
+      height: 40px;
+      padding: 0 12px;
+      font-size: .84rem;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    button, input, select, textarea {
       border-radius: 10px; border: 1px solid var(--border);
       background: #1b2130; color: var(--text); padding: 9px 14px; font-size: .9rem;
     }
+    textarea { resize: vertical; min-height: 70px; font-family: inherit; }
     button { cursor: pointer; font-weight: 600; transition: border-color .15s ease, transform .12s ease; }
-    button:hover { border-color: rgba(212,175,55,.6); }
+    button:hover:not(:disabled) { border-color: rgba(212,175,55,.6); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
     button.primary { background: var(--gold); color: #111; border-color: var(--gold); }
     button.active { outline: 2px solid var(--gold); border-color: var(--gold); color: #fff4b8; }
     .q-red { color: var(--red); font-weight: 800; }
@@ -107,17 +131,145 @@
       backdrop-filter: blur(4px);
     }
     .modal-bg.open { display: flex; }
+    #refundModal.modal-bg { z-index: 1120; }
     .modal {
       width: 100%; max-width: 480px; background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 90vh; overflow: auto;
       box-shadow: 0 20px 50px rgba(0,0,0,.65);
     }
+    .modal.modal-wide { max-width: 860px; }
     .box { background: #0e1118; border: 1px dashed var(--gold); border-radius: 12px; padding: 12px; font-size: .88rem; line-height: 1.6; }
     .hidden { display: none; }
     .ok { color: var(--ok); font-weight: 700; }
 
     .short-steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: .9rem; line-height: 1.5; }
     .short-steps b { color: #fff4b8; }
+    .policy-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.55; }
+    .policy-list b { color: #fff4b8; }
+    .policy-note { font-size: .78rem; color: var(--muted); line-height: 1.45; }
+    .policy-link {
+      background: none; border: none; padding: 0; color: #fff4b8;
+      text-decoration: underline; text-underline-offset: 2px; font-size: inherit; font-weight: 600;
+    }
+    .policy-link:hover { color: var(--gold); border: none; }
+
+    /* Ratings & Reviews Styles */
+    .rating-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .82rem;
+    }
+    .stars-display {
+      color: var(--gold);
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .rating-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      font-size: .78rem;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .rating-btn:hover { color: #fff4b8; border: none; }
+    .star-picker {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .star-pick-btn {
+      background: #0e1118;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 1.05rem;
+      color: #6b7280;
+    }
+    .star-pick-btn.active {
+      color: var(--gold);
+      border-color: rgba(212,175,55,.65);
+      background: rgba(212,175,55,.12);
+    }
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .review-item {
+      background: #0e1118;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: .84rem;
+    }
+    .review-comment {
+      font-size: .85rem;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* Certificate & Collector Vault Styles */
+    .owner-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #fff4b8;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .owner-link:hover {
+      color: var(--gold);
+      border: none;
+    }
+    .cert-preview-wrap {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cert-canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: #0b0d12;
+      box-shadow: 0 12px 30px rgba(0,0,0,.55);
+    }
+    .owner-claim-box {
+      background: #0e1118;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .collector-card-item {
+      background: #0e1118;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
 
     .brand-wrapper {
       width: 100%;
@@ -186,29 +338,26 @@
       .brand-subtitle { letter-spacing: 0.13em; }
     }
     .site-footer {
-  margin-top: 40px;
-  padding: 24px 16px;
-  text-align: center;
-  border-top: 1px solid var(--border);
-  background: rgba(11, 13, 18, 0.85);
-}
-
-.footer-brand {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--gold);
-  margin-bottom: 6px;
-}
-
-.footer-copy {
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--muted);
-  letter-spacing: 0.03em;
-}
-
+      margin-top: 40px;
+      padding: 24px 16px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: rgba(11, 13, 18, 0.85);
+    }
+    .footer-brand {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .footer-copy {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
   </style>
 </head>
 <body>
@@ -253,6 +402,8 @@
     <div class="nav-btns">
       <button onclick="openVerifyModal()">Verify / Download</button>
       <button onclick="openHowItWorksModal()">How It Works<span class="q-red">?</span></button>
+      <button onclick="openRefundPolicyModal()">Refund Policy</button>
+      <button onclick="openSiteRatingModal()">Rate Site ★</button>
     </div>
   </header>
 
@@ -290,6 +441,7 @@
 
     <section class="section">
       <h3 style="margin-top:0">Public Ownership Registry</h3>
+      <div class="meta" style="margin-bottom:10px;">Click any verified owner name to preview their Collector Vault & certificates.</div>
       <div style="overflow:auto">
         <table>
           <thead>
@@ -306,13 +458,48 @@
       </div>
     </section>
 
-    <!-- Shown only after successful Admin authentication -->
-    <section id="adminSection" class="section hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
-        <h3 style="margin:0">Admin Console (USDT / Skrill Approvals)</h3>
-        <div style="display:flex; gap:8px;">
+    <section class="section">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0">Public Site Reviews</h3>
+          <div id="siteRatingSummary" class="meta">No site ratings yet.</div>
+        </div>
+        <button type="button" onclick="openSiteRatingModal()">Leave a Review</button>
+      </div>
+      <div id="siteReviewsList" class="reviews-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">CARDVAULTED</div>
+    <p class="footer-copy">
+      &copy; <span id="footerYear">2026</span> CARDVAULTED. All rights reserved.
+    </p>
+  </footer>
+
+  <!-- Hidden Admin Sign-In Modal -->
+  <div id="adminAuthModal" class="modal-bg" onclick="if(event.target===this) closeModal('adminAuthModal')">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h3 style="margin:0; color:#fff4b8;">Admin Sign In</h3>
+        <button onclick="closeModal('adminAuthModal')">✕</button>
+      </div>
+      <input id="adminEmail" type="email" placeholder="Admin email" />
+      <input id="adminPass" type="password" placeholder="Password" />
+      <button class="primary" onclick="adminLogin()">Sign In</button>
+      <div id="adminAuthMsg" class="meta"></div>
+    </div>
+  </div>
+
+  <!-- Admin Console Modal (USDT / Skrill Approvals) -->
+  <div id="adminConsoleModal" class="modal-bg" onclick="if(event.target===this) closeModal('adminConsoleModal')">
+    <div class="modal modal-wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3 style="margin:0; color:#fff4b8;">Admin Console (USDT / Skrill Approvals)</h3>
+        <div style="display:flex; gap:8px; align-items:center;">
           <span class="ok">Authenticated as Admin</span>
-          <button onclick="adminLogout()">Sign Out</button>
+          <button type="button" onclick="adminLogout()">Sign Out</button>
+          <button type="button" onclick="closeModal('adminConsoleModal')">✕</button>
         </div>
       </div>
       <div style="overflow:auto">
@@ -331,26 +518,6 @@
           <tbody id="ordersBody"></tbody>
         </table>
       </div>
-    </section>
-  </main>
-   <footer class="site-footer">
-  <div class="footer-brand">CARDVAULTED</div>
-  <p class="footer-copy">
-    &copy; <span id="footerYear">2026</span> CARDVAULTED. All rights reserved.
-  </p>
-</footer>
-
-  <!-- Hidden Admin Sign-In Modal -->
-  <div id="adminAuthModal" class="modal-bg" onclick="if(event.target===this) closeModal('adminAuthModal')">
-    <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center">
-        <h3 style="margin:0; color:#fff4b8;">Admin Sign In</h3>
-        <button onclick="closeModal('adminAuthModal')">✕</button>
-      </div>
-      <input id="adminEmail" type="email" placeholder="Admin email" />
-      <input id="adminPass" type="password" placeholder="Password" />
-      <button class="primary" onclick="adminLogin()">Sign In</button>
-      <div id="adminAuthMsg" class="meta"></div>
     </div>
   </div>
 
@@ -364,11 +531,66 @@
       <div class="box">
         <ol class="short-steps">
           <li><b>Pick & Pay:</b> Choose a card, tap <b>Buy Direct</b>, copy our payment details, and send USDT/Skrill.</li>
-          <li><b>Claim Serial:</b> Enter your name & TxID / Transaction ID to auto-reserve your edition number.</li>
-          <li><b>Own & Verify:</b> After approval, your name appears in the Public Ownership Registry and you can verify anytime.</li>
+          <li><b>Claim Serial:</b> Enter your name, TxID, and optional rating/comment to auto-reserve your edition number.</li>
+          <li><b>Own & Verify:</b> After approval (max 24h review), your certificate is publicly previewable, while PNG download is restricted to the verified owner.</li>
         </ol>
       </div>
       <button class="primary" onclick="closeModal('howModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Refund & Chargeback Policy Modal (above Buy Modal) -->
+  <div id="refundModal" class="modal-bg" onclick="if(event.target===this) closeModal('refundModal')">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h3 style="margin:0; color:#fff4b8;">Refund & Chargeback Policy</h3>
+        <button onclick="closeModal('refundModal')">✕</button>
+      </div>
+      <div class="box">
+        <ol class="policy-list">
+          <li><b>Final After Approval:</b> All editions are numbered and registered upon approval. Sales are final once an order is marked <b>Verified & Registered</b> in the Public Ownership Registry.</li>
+          <li><b>Eligible Full Refunds:</b> A full refund is available if (a) your order remains unapproved past <b>24 hours</b> after submission, (b) no serial remained available due to a concurrency conflict, or (c) a verified platform error prevents certificate generation and cannot be resolved.</li>
+          <li><b>Non-Refundable Cases:</b> Change of mind after approval, incorrect <b>TxID</b> or underpayment submitted by the buyer, or disputes raised solely to bypass registry records.</li>
+          <li><b>Free Corrections:</b> Minor owner-name or handle typos before final lock can be reviewed for a free reissue upon proof of the original <b>Order ID</b>.</li>
+          <li><b>Refund Rail & Fees:</b> Approved refunds are returned via the original payment method (<b>Binance Pay</b> or <b>Skrill</b>) where supported; network or transfer fees may apply.</li>
+        </ol>
+      </div>
+      <button class="primary" onclick="closeModal('refundModal')">I Understand</button>
+    </div>
+  </div>
+
+  <!-- Site Rating Modal -->
+  <div id="siteRatingModal" class="modal-bg" onclick="if(event.target===this) closeModal('siteRatingModal')">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h3 style="margin:0; color:#fff4b8;">Rate CARDVAULTED</h3>
+        <button onclick="closeModal('siteRatingModal')">✕</button>
+      </div>
+      <div class="meta">Share your buying experience publicly (5 stars + optional comment).</div>
+      <input id="siteReviewerName" maxlength="60" placeholder="Your name or handle (optional)" />
+      <div class="star-picker" id="siteStarPicker">
+        <button type="button" class="star-pick-btn active" data-star="1" onclick="setSiteRatingStar(1)">★</button>
+        <button type="button" class="star-pick-btn active" data-star="2" onclick="setSiteRatingStar(2)">★</button>
+        <button type="button" class="star-pick-btn active" data-star="3" onclick="setSiteRatingStar(3)">★</button>
+        <button type="button" class="star-pick-btn active" data-star="4" onclick="setSiteRatingStar(4)">★</button>
+        <button type="button" class="star-pick-btn active" data-star="5" onclick="setSiteRatingStar(5)">★</button>
+        <span id="siteStarLabel" class="meta">5 / 5</span>
+      </div>
+      <textarea id="siteReviewComment" maxlength="280" placeholder="Optional comment about your experience..."></textarea>
+      <button type="button" class="primary" onclick="submitSiteReview()">Publish Public Review</button>
+      <div id="siteReviewMsg" class="meta"></div>
+    </div>
+  </div>
+
+  <!-- Card Reviews Modal -->
+  <div id="cardReviewsModal" class="modal-bg" onclick="if(event.target===this) closeModal('cardReviewsModal')">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h3 id="cardReviewsTitle" style="margin:0; color:#fff4b8;">Card Reviews</h3>
+        <button onclick="closeModal('cardReviewsModal')">✕</button>
+      </div>
+      <div id="cardReviewsSummary" class="meta"></div>
+      <div id="cardReviewsList" class="reviews-list"></div>
     </div>
   </div>
 
@@ -384,7 +606,7 @@
 
       <label>Payment Method</label>
       <select id="methodSelect" onchange="renderPayInstructions(); persistCheckoutDraft();">
-        <option value="BINANCE_PAY">Binance Pay (USDT)</option>
+        <option value="BINANCE_PAY">Binance Pay ($)</option>
         <option value="SKRILL">Skrill</option>
       </select>
 
@@ -392,6 +614,23 @@
 
       <input id="buyerName" maxlength="80" placeholder="Owner name or handle (for public registry)" oninput="persistCheckoutDraft()" />
       <input id="txIdInput" maxlength="120" placeholder="Paste TxID / Transaction ID after transfer" oninput="persistCheckoutDraft()" />
+
+      <div class="owner-claim-box">
+        <div class="meta">Public Card Rating (optional, shown publicly with your order)</div>
+        <div class="star-picker" id="buyStarPicker">
+          <button type="button" class="star-pick-btn active" data-star="1" onclick="setBuyRatingStar(1)">★</button>
+          <button type="button" class="star-pick-btn active" data-star="2" onclick="setBuyRatingStar(2)">★</button>
+          <button type="button" class="star-pick-btn active" data-star="3" onclick="setBuyRatingStar(3)">★</button>
+          <button type="button" class="star-pick-btn active" data-star="4" onclick="setBuyRatingStar(4)">★</button>
+          <button type="button" class="star-pick-btn active" data-star="5" onclick="setBuyRatingStar(5)">★</button>
+          <span id="buyStarLabel" class="meta">5 / 5</span>
+        </div>
+        <textarea id="buyReviewComment" maxlength="240" placeholder="Optional comment on this card..." oninput="persistCheckoutDraft()"></textarea>
+      </div>
+
+      <div class="policy-note">
+        By submitting, you agree to our <button type="button" class="policy-link" onclick="openRefundPolicyModal()">Refund Policy</button> (max 24h review; final once approved & registered).
+      </div>
 
       <button id="submitOrderBtn" class="primary" onclick="completeOrder()">Submit & Verify</button>
       <div id="orderMsg" class="meta"></div>
@@ -402,12 +641,35 @@
   <div id="verifyModal" class="modal-bg" onclick="if(event.target===this) closeModal('verifyModal')">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center">
-        <h3 style="margin:0">Verify Order & Download HD Card</h3>
+        <h3 style="margin:0">Verify Order & Certificate</h3>
         <button onclick="closeModal('verifyModal')">✕</button>
       </div>
       <input id="verifyOrderId" placeholder="Enter order ID (e.g. ORD-123456)" />
       <button class="primary" onclick="checkOrder()">Check Status</button>
-      <div id="verifyResult" class="box">Enter your order ID to verify ownership after approval.</div>
+      <div id="verifyResult" class="box">Enter your order ID to preview ownership after approval.</div>
+
+      <div id="certArea" class="cert-preview-wrap hidden">
+        <canvas id="certCanvas" class="cert-canvas" width="1200" height="720"></canvas>
+        <div id="ownerClaimBox" class="owner-claim-box">
+          <div id="certAccessStatus" class="meta">Public Preview Mode — Only the verified owner can download the PNG certificate.</div>
+          <div style="display:flex; gap:8px;">
+            <input id="ownerVerifyInput" type="text" placeholder="Confirm owner name/handle to unlock download" style="flex:1;" oninput="refreshCertificateDownloadAccess()" />
+          </div>
+        </div>
+        <button id="downloadCertBtn" type="button" class="primary" onclick="downloadCertificate()" disabled>Download Certificate (Owner Only)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Public Collector Vault Modal -->
+  <div id="collectorModal" class="modal-bg" onclick="if(event.target===this) closeModal('collectorModal')">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h3 id="collectorTitle" style="margin:0; color:#fff4b8;">Collector Vault</h3>
+        <button onclick="closeModal('collectorModal')">✕</button>
+      </div>
+      <div id="collectorSummary" class="meta"></div>
+      <div id="collectorList" style="display:flex; flex-direction:column; gap:8px;"></div>
     </div>
   </div>
 
@@ -448,10 +710,44 @@
 
     const NOTIFY_WORKER_URL = "https://notify.cardvaulted.shop";
     const DRAFT_STORAGE_KEY = "cv_checkout_draft_v1";
+    const OWNED_ORDERS_KEY = "cv_owned_orders_v1";
+    const LOCAL_REVIEWS_KEY = "cv_reviews_cache_v1";
+
+    const LEGACY_CARD_CODE_MAP = {
+      "CV-073": "CV-0001",
+      "CV-092": "CV-0002"
+    };
+
+    function formatCardCode(num, pad = 4) {
+      return `CV-${String(Math.max(1, Number(num) || 1)).padStart(pad, "0")}`;
+    }
+
+    function normalizeCardCode(code) {
+      const raw = String(code || "").trim().toUpperCase();
+      if (!raw) return "";
+      if (LEGACY_CARD_CODE_MAP[raw]) return LEGACY_CARD_CODE_MAP[raw];
+      const match = raw.match(/^CV-(\d+)$/);
+      return match ? formatCardCode(Number(match[1]), 4) : raw;
+    }
+
+    function getNextSequentialCardCode(sources = {}) {
+      const allCodes = [
+        ...(sources.catalog || []).map(c => c.id),
+        ...Object.keys(sources.editions || {}),
+        ...Object.values(sources.registry || {}).map(r => r && r.cardId)
+      ];
+      let maxNum = 0;
+      for (const code of allCodes) {
+        const norm = normalizeCardCode(code);
+        const match = norm.match(/^CV-(\d+)$/);
+        if (match) maxNum = Math.max(maxNum, Number(match[1]));
+      }
+      return formatCardCode(maxNum + 1, 4);
+    }
 
     const CATALOG = [
-      { id: "CV-073", name: "The Iron Archivist", tier: "Rare", supply: 100, priceUsdt: 25, previewUrl: "assets/iron.jpg" },
-      { id: "CV-092", name: "The Glass Alchemist", tier: "Legendary", supply: 10, priceUsdt: 90, previewUrl: "assets/glass.jpg" }
+      { id: "CV-0001", name: "The Iron Archivist", tier: "Rare", supply: 100, priceUsdt: 9.99, previewUrl: "assets/iron.jpg" },
+      { id: "CV-0002", name: "The Glass Alchemist", tier: "Legendary", supply: 10, priceUsdt: 29.99, previewUrl: "assets/glass.jpg" }
     ];
 
     const CATEGORY_KEYWORDS = {
@@ -476,8 +772,254 @@
     let activeCard = null;
     let activeOrderId = null;
     let lastSubmittedOrderId = null;
+    let activeCertRecord = null;
     let editionsState = {};
     let ordersState = {};
+    let registryState = {};
+    let siteReviewsState = {};
+    let cardReviewsState = {};
+    let selectedSiteStars = 5;
+    let selectedBuyStars = 5;
+    let legacyMigrationDone = false;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatStars(rating) {
+      const r = Math.max(1, Math.min(5, Math.round(Number(rating) || 0)));
+      return "★".repeat(r) + "☆".repeat(5 - r);
+    }
+
+    function loadLocalReviewsCache() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(LOCAL_REVIEWS_KEY) || "{}");
+        if (raw.site) siteReviewsState = raw.site;
+        if (raw.cards) {
+          const normalized = {};
+          Object.entries(raw.cards).forEach(([cardId, map]) => {
+            const normId = normalizeCardCode(cardId) || cardId;
+            normalized[normId] = { ...(normalized[normId] || {}), ...(map || {}) };
+          });
+          cardReviewsState = normalized;
+        }
+      } catch (_) {}
+    }
+
+    function saveLocalReviewsCache() {
+      try {
+        localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify({
+          site: siteReviewsState,
+          cards: cardReviewsState
+        }));
+      } catch (_) {}
+    }
+
+    function setStarPickerUI(containerId, labelId, stars) {
+      document.querySelectorAll(`#${containerId} .star-pick-btn`).forEach(btn => {
+        const val = Number(btn.dataset.star);
+        btn.classList.toggle("active", val <= stars);
+      });
+      const lbl = document.getElementById(labelId);
+      if (lbl) lbl.textContent = `${stars} / 5`;
+    }
+
+    function setSiteRatingStar(star) {
+      selectedSiteStars = star;
+      setStarPickerUI("siteStarPicker", "siteStarLabel", star);
+    }
+
+    function setBuyRatingStar(star) {
+      selectedBuyStars = star;
+      setStarPickerUI("buyStarPicker", "buyStarLabel", star);
+      persistCheckoutDraft();
+    }
+
+    function openSiteRatingModal() {
+      document.getElementById("siteReviewMsg").textContent = "";
+      document.getElementById("siteReviewComment").value = "";
+      setSiteRatingStar(5);
+      document.getElementById("siteRatingModal").classList.add("open");
+    }
+
+    async function submitSiteReview() {
+      const author = document.getElementById("siteReviewerName").value.trim() || "Verified Collector";
+      const comment = document.getElementById("siteReviewComment").value.trim();
+      const msg = document.getElementById("siteReviewMsg");
+      const entry = {
+        author,
+        rating: selectedSiteStars,
+        comment,
+        date: new Date().toISOString().slice(0, 10),
+        createdAt: Date.now()
+      };
+      const key = "rev_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+      siteReviewsState[key] = entry;
+      saveLocalReviewsCache();
+      renderSiteReviews();
+
+      try {
+        await db.ref(`reviews/site/${key}`).set(entry);
+        msg.innerHTML = `<span class="ok">Published publicly.</span>`;
+        setTimeout(() => closeModal("siteRatingModal"), 700);
+      } catch (_) {
+        msg.innerHTML = `<span class="ok">Saved locally</span> (check Firebase rules for cross-device sync).`;
+      }
+    }
+
+    async function submitCardReviewDuringBuy(cardId, author, rating, comment, orderId) {
+      const normId = normalizeCardCode(cardId) || cardId;
+      const entry = {
+        author: author || "Verified Collector",
+        rating: Math.max(1, Math.min(5, Number(rating) || 5)),
+        comment: String(comment || "").trim(),
+        orderRef: maskOrderId(orderId),
+        date: new Date().toISOString().slice(0, 10),
+        createdAt: Date.now()
+      };
+      const key = orderId || ("rev_" + Date.now());
+      if (!cardReviewsState[normId]) cardReviewsState[normId] = {};
+      cardReviewsState[normId][key] = entry;
+      saveLocalReviewsCache();
+      renderCards();
+
+      try {
+        await db.ref(`reviews/cards/${normId}/${key}`).set(entry);
+      } catch (_) {}
+    }
+
+    function getCardRatingStats(cardId) {
+      const normId = normalizeCardCode(cardId) || cardId;
+      const map = cardReviewsState[normId] || {};
+      const list = Object.values(map).filter(r => r && Number(r.rating) >= 1);
+      if (!list.length) return { avg: null, count: 0, list: [] };
+      const sum = list.reduce((acc, r) => acc + Number(r.rating), 0);
+      return {
+        avg: (sum / list.length).toFixed(1),
+        count: list.length,
+        list: list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+      };
+    }
+
+    function openCardReviewsModal(cardId) {
+      const normId = normalizeCardCode(cardId) || cardId;
+      const stats = getCardRatingStats(normId);
+      document.getElementById("cardReviewsTitle").textContent = `${normId} — Reviews`;
+      document.getElementById("cardReviewsSummary").textContent = stats.count
+        ? `Average: ${stats.avg} / 5 (${stats.count} public review${stats.count > 1 ? "s" : ""})`
+        : "No reviews for this card yet.";
+
+      document.getElementById("cardReviewsList").innerHTML = stats.list.length
+        ? stats.list.map(r => `
+            <div class="review-item">
+              <div class="review-top">
+                <strong>${escapeHtml(r.author)}</strong>
+                <span class="stars-display">${formatStars(r.rating)}</span>
+              </div>
+              ${r.comment ? `<div class="review-comment">${escapeHtml(r.comment)}</div>` : ""}
+              <div class="meta">${r.orderRef ? r.orderRef + " • " : ""}${r.date || ""}</div>
+            </div>
+          `).join("")
+        : `<div class="meta">Be the first to rate this card during checkout.</div>`;
+
+      document.getElementById("cardReviewsModal").classList.add("open");
+    }
+
+    function renderSiteReviews() {
+      const list = Object.values(siteReviewsState || {})
+        .filter(r => r && Number(r.rating) >= 1)
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      const summaryEl = document.getElementById("siteRatingSummary");
+      const container = document.getElementById("siteReviewsList");
+
+      if (!list.length) {
+        summaryEl.textContent = "No site ratings yet — be the first to rate your experience.";
+        container.innerHTML = `<div class="meta">Public buyer ratings will appear here.</div>`;
+        return;
+      }
+
+      const avg = (list.reduce((acc, r) => acc + Number(r.rating), 0) / list.length).toFixed(1);
+      summaryEl.innerHTML = `<span class="stars-display">${formatStars(avg)}</span> <b>${avg} / 5</b> (${list.length} public review${list.length > 1 ? "s" : ""})`;
+
+      container.innerHTML = list.slice(0, 8).map(r => `
+        <div class="review-item">
+          <div class="review-top">
+            <strong>${escapeHtml(r.author || "Collector")}</strong>
+            <span class="stars-display">${formatStars(r.rating)}</span>
+          </div>
+          ${r.comment ? `<div class="review-comment">${escapeHtml(r.comment)}</div>` : ""}
+          <div class="meta">${r.date || ""}</div>
+        </div>
+      `).join("");
+    }
+
+    function maskOrderId(orderId) {
+      const raw = String(orderId || "").trim().toUpperCase();
+      if (!raw) return "-";
+      const match = raw.match(/^([A-Z]+-)([A-Z0-9]+)$/);
+      if (match) {
+        const prefix = match[1];
+        const body = match[2];
+        const tail = body.slice(-3);
+        return `${prefix}${"*".repeat(Math.max(2, body.length - 3))}${tail}`;
+      }
+      if (raw.length <= 4) return "***" + raw.slice(-1);
+      return raw.slice(0, 3) + "***" + raw.slice(-3);
+    }
+
+    function getOwnedOrdersMap() {
+      try {
+        return JSON.parse(localStorage.getItem(OWNED_ORDERS_KEY) || "{}") || {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function recordOwnedOrder(orderId, buyerName) {
+      try {
+        const map = getOwnedOrdersMap();
+        map[String(orderId).trim().toUpperCase()] = String(buyerName || "").trim().toLowerCase();
+        localStorage.setItem(OWNED_ORDERS_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    function canDownloadActiveCertificate() {
+      if (!activeCertRecord) return false;
+      if (auth.currentUser) return true;
+
+      const orderId = String(activeCertRecord.orderId || "").trim().toUpperCase();
+      const ownerNormalized = String(activeCertRecord.buyerName || "").trim().toLowerCase();
+      const typedName = String(document.getElementById("ownerVerifyInput").value || "").trim().toLowerCase();
+      const ownedMap = getOwnedOrdersMap();
+
+      const matchedByInput = Boolean(typedName && ownerNormalized && typedName === ownerNormalized);
+      const matchedBySessionOwner = Boolean(ownedMap[orderId] && ownedMap[orderId] === ownerNormalized);
+      return matchedByInput || matchedBySessionOwner;
+    }
+
+    function refreshCertificateDownloadAccess() {
+      const btn = document.getElementById("downloadCertBtn");
+      const statusEl = document.getElementById("certAccessStatus");
+      if (!activeCertRecord) return;
+
+      const allowed = canDownloadActiveCertificate();
+      btn.disabled = !allowed;
+      if (auth.currentUser) {
+        btn.textContent = "Download Certificate (PNG)";
+        statusEl.innerHTML = `<span class="ok">Admin Access</span> — PNG download enabled.`;
+      } else if (allowed) {
+        btn.textContent = "Download Certificate (PNG)";
+        statusEl.innerHTML = `<span class="ok">Verified Owner</span> — PNG download unlocked.`;
+      } else {
+        btn.textContent = "Download Certificate (Owner Only)";
+        statusEl.textContent = "Public Preview Mode — Enter the exact owner name/handle to unlock PNG download.";
+      }
+    }
 
     function persistCheckoutDraft(isOpen = null) {
       try {
@@ -491,7 +1033,9 @@
           orderId: activeOrderId || prev.orderId || null,
           method: document.getElementById("methodSelect").value || prev.method || "BINANCE_PAY",
           buyerName: document.getElementById("buyerName").value,
-          txId: document.getElementById("txIdInput").value
+          txId: document.getElementById("txIdInput").value,
+          rating: selectedBuyStars,
+          comment: document.getElementById("buyReviewComment").value
         };
         sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
       } catch (_) {}
@@ -510,7 +1054,8 @@
         const draft = JSON.parse(raw);
         if (!draft || !draft.open || !draft.cardId) return;
 
-        const card = CATALOG.find(c => c.id === draft.cardId);
+        const normId = normalizeCardCode(draft.cardId);
+        const card = CATALOG.find(c => c.id === normId);
         if (!card) return;
 
         activeCard = card;
@@ -525,6 +1070,8 @@
         if (draft.method) document.getElementById("methodSelect").value = draft.method;
         document.getElementById("buyerName").value = draft.buyerName || "";
         document.getElementById("txIdInput").value = draft.txId || "";
+        document.getElementById("buyReviewComment").value = draft.comment || "";
+        setBuyRatingStar(Number(draft.rating) || 5);
         document.getElementById("orderMsg").textContent = "";
         document.getElementById("submitOrderBtn").disabled = remaining === 0;
 
@@ -556,7 +1103,8 @@
     }
 
     function getSoldOrHeldSet(cardId) {
-      const map = editionsState[cardId] || {};
+      const normId = normalizeCardCode(cardId) || cardId;
+      const map = editionsState[normId] || {};
       const taken = new Set();
       Object.entries(map).forEach(([serial, info]) => {
         if (info && (info.status === "sold" || info.status === "reserved" || info.status === "verifying")) {
@@ -592,6 +1140,7 @@
         const taken = getSoldOrHeldSet(card.id);
         const remaining = Math.max(0, card.supply - taken.size);
         const cardCat = detectCategory(card);
+        const stats = getCardRatingStats(card.id);
         return `
           <article class="card">
             <img src="${card.previewUrl}" alt="${card.name}" />
@@ -601,8 +1150,12 @@
                 <span class="badge Cat">${cardCat}</span>
               </div>
               <strong>${card.id} — ${card.name}</strong>
+              <div class="rating-summary-row">
+                <span class="stars-display">${stats.count ? formatStars(stats.avg) : "☆☆☆☆☆"}${stats.count ? ` <span class="meta">${stats.avg}/5</span>` : ""}</span>
+                <button type="button" class="rating-btn" onclick="openCardReviewsModal('${card.id}')">Reviews (${stats.count})</button>
+              </div>
               <div class="meta">Remaining: ${remaining} / ${card.supply}</div>
-              <div class="price">${card.priceUsdt} USDT</div>
+              <div class="price">$${card.priceUsdt}</div>
               <div class="row">
                 <button class="primary" style="flex:1" ${remaining === 0 ? "disabled" : ""} onclick="openBuyModal('${card.id}')">
                   ${remaining === 0 ? "Sold Out" : "Buy Direct"}
@@ -618,8 +1171,13 @@
       document.getElementById("howModal").classList.add("open");
     }
 
+    function openRefundPolicyModal() {
+      document.getElementById("refundModal").classList.add("open");
+    }
+
     function openBuyModal(cardId) {
-      activeCard = CATALOG.find(c => c.id === cardId);
+      const normId = normalizeCardCode(cardId) || cardId;
+      activeCard = CATALOG.find(c => c.id === normId);
       activeOrderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
 
       const taken = getSoldOrHeldSet(activeCard.id);
@@ -630,6 +1188,8 @@
         `Remaining: ${remaining} / ${activeCard.supply} — Serial number is assigned automatically upon submission.`;
       document.getElementById("buyerName").value = "";
       document.getElementById("txIdInput").value = "";
+      document.getElementById("buyReviewComment").value = "";
+      setBuyRatingStar(5);
       document.getElementById("orderMsg").textContent = "";
       document.getElementById("submitOrderBtn").disabled = remaining === 0;
 
@@ -643,7 +1203,7 @@
       const box = document.getElementById("payBox");
       const payDest = method === "BINANCE_PAY" ? PAYMENT_CONFIG.binancePayId : PAYMENT_CONFIG.skrillEmail;
       const label = method === "BINANCE_PAY" ? "Pay ID" : "Skrill Email";
-      const amount = method === "BINANCE_PAY" ? `${activeCard.priceUsdt} USDT` : `${activeCard.priceUsdt} USD`;
+      const amount = `$${activeCard.priceUsdt}`;
 
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
@@ -664,7 +1224,7 @@
       document.getElementById("confirmBody").innerHTML = `
         Assigned edition: <b style="color:#fff4b8;">${cardId} #${serial}/${supply}</b><br>
         Order ID: <b style="color:#fff4b8;">${orderId}</b><br>
-        <span class="meta">Redirecting to Verify / Download to track approval.</span>
+        <span class="meta">Save this full Order ID privately (max 24h review) to verify & download your certificate after approval.</span>
       `;
       document.getElementById("confirmModal").classList.add("open");
     }
@@ -687,6 +1247,7 @@
       const method = document.getElementById("methodSelect").value;
       const buyerName = document.getElementById("buyerName").value.trim();
       const txId = document.getElementById("txIdInput").value.trim();
+      const cardComment = document.getElementById("buyReviewComment").value.trim();
       const msg = document.getElementById("orderMsg");
 
       if (!buyerName || txId.length < 4) {
@@ -737,9 +1298,14 @@
           method,
           buyerName,
           txId,
+          rating: selectedBuyStars,
+          reviewComment: cardComment,
           status: "verifying",
           createdAt: Date.now()
         });
+
+        await submitCardReviewDuringBuy(activeCard.id, buyerName, selectedBuyStars, cardComment, activeOrderId);
+        recordOwnedOrder(activeOrderId, buyerName);
 
         try {
           const resp = await fetch(NOTIFY_WORKER_URL, {
@@ -778,8 +1344,131 @@
       openConfirmModal(submittedId, submittedCardId, assignedSerial, submittedSupply);
     }
 
+    function getTierByCardId(cardId) {
+      const normId = normalizeCardCode(cardId) || cardId;
+      const found = CATALOG.find(c => c.id === normId);
+      return found ? found.tier : "Rare";
+    }
+
+    function drawCertificate(record) {
+      const canvas = document.getElementById("certCanvas");
+      const ctx = canvas.getContext("2d");
+      const normCardId = normalizeCardCode(record.cardId) || record.cardId;
+      const tier = getTierByCardId(normCardId);
+      const accent = tier === "Legendary" ? "#f59e0b" : "#22d3ee";
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#0b0d12");
+      grad.addColorStop(0.5, "#151a26");
+      grad.addColorStop(1, "#0b0d12");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
+
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
+
+      ctx.fillStyle = "#d4af37";
+      ctx.font = "700 22px Georgia, serif";
+      ctx.fillText("CARDVAULTED  •  CERTIFICATE OF AUTHENTICITY", 90, 125);
+
+      ctx.fillStyle = accent;
+      ctx.font = "700 20px system-ui, sans-serif";
+      ctx.fillText(`${tier.toUpperCase()} EDITION`, 90, 165);
+
+      ctx.fillStyle = "#9ca3af";
+      ctx.font = "500 22px system-ui, sans-serif";
+      ctx.fillText("VERIFIED OWNER", 90, 250);
+
+      ctx.fillStyle = "#fff7d1";
+      ctx.font = "700 54px Georgia, serif";
+      ctx.fillText(String(record.buyerName || "Collector"), 90, 315);
+
+      ctx.fillStyle = "#f3f4f6";
+      ctx.font = "600 32px system-ui, sans-serif";
+      ctx.fillText(`Card: ${normCardId}   |   Edition: #${record.serial}`, 90, 415);
+
+      ctx.fillStyle = "#9ca3af";
+      ctx.font = "500 24px system-ui, sans-serif";
+      ctx.fillText(`Order Ref: ${maskOrderId(record.orderId)}`, 90, 515);
+      ctx.fillText(`Issued: ${record.date}`, 90, 555);
+
+      ctx.fillStyle = "#d4af37";
+      ctx.font = "600 20px Georgia, serif";
+      ctx.fillText("cardvaulted.shop — Public Ownership Registry", 90, 640);
+
+      activeCertRecord = { ...record, cardId: normCardId };
+      document.getElementById("certArea").classList.remove("hidden");
+      refreshCertificateDownloadAccess();
+    }
+
+    function downloadCertificate() {
+      if (!canDownloadActiveCertificate()) {
+        refreshCertificateDownloadAccess();
+        return;
+      }
+      const canvas = document.getElementById("certCanvas");
+      const link = document.createElement("a");
+      const safeRef = maskOrderId(activeCertRecord?.orderId || "Certificate").replace(/[^A-Z0-9-]/gi, "");
+      link.download = `CARDVAULTED-${safeRef}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function previewCertificateFromVault(encodedOrderId) {
+      const orderId = decodeURIComponent(encodedOrderId || "").trim().toUpperCase();
+      const record = registryState[orderId];
+      if (!record) return;
+      const normCardId = normalizeCardCode(record.cardId) || record.cardId;
+
+      closeModal("collectorModal");
+      const res = document.getElementById("verifyResult");
+      document.getElementById("verifyOrderId").value = maskOrderId(orderId);
+      res.innerHTML = `Status: <span class="ok">Verified & Registered</span><br>Owner: <b>${escapeHtml(record.buyerName)}</b><br>Edition: ${escapeHtml(normCardId)} #${escapeHtml(record.serial)}<br>Order Ref: ${maskOrderId(orderId)}<br>Date: ${escapeHtml(record.date)}`;
+      document.getElementById("ownerVerifyInput").value = "";
+      drawCertificate({ ...record, cardId: normCardId });
+      document.getElementById("verifyModal").classList.add("open");
+    }
+
+    function openCollectorVault(encodedOwnerName) {
+      const ownerName = decodeURIComponent(encodedOwnerName || "");
+      const normalized = String(ownerName).trim().toLowerCase();
+      const rows = Object.values(registryState || {}).filter(
+        r => String(r.buyerName || "").trim().toLowerCase() === normalized
+      );
+
+      document.getElementById("collectorTitle").textContent = `${ownerName} — Vault`;
+      document.getElementById("collectorSummary").textContent =
+        `Total Verified Cards: ${rows.length}`;
+
+      document.getElementById("collectorList").innerHTML = rows.length ? rows.map(r => {
+        const safeOrder = encodeURIComponent(String(r.orderId || ""));
+        const normCardId = normalizeCardCode(r.cardId) || r.cardId;
+        return `
+          <div class="collector-card-item">
+            <div>
+              <strong>${escapeHtml(normCardId)}</strong> <span class="meta">#${escapeHtml(r.serial)}</span><br>
+              <span class="meta">${maskOrderId(r.orderId)} • ${escapeHtml(r.date)}</span>
+            </div>
+            <button type="button" onclick="previewCertificateFromVault('${safeOrder}')">Preview Cert</button>
+          </div>
+        `;
+      }).join("") : `<div class="meta">No verified cards found.</div>`;
+
+      document.getElementById("collectorModal").classList.add("open");
+    }
+
     function openVerifyModal(prefillOrderId = "") {
       const input = document.getElementById("verifyOrderId");
+      document.getElementById("certArea").classList.add("hidden");
+      document.getElementById("ownerVerifyInput").value = "";
+      activeCertRecord = null;
       if (prefillOrderId) {
         input.value = prefillOrderId;
         checkOrder();
@@ -788,19 +1477,45 @@
     }
 
     async function checkOrder() {
-      const orderId = document.getElementById("verifyOrderId").value.trim().toUpperCase();
+      const input = document.getElementById("verifyOrderId");
+      const orderId = input.value.trim().toUpperCase();
       const res = document.getElementById("verifyResult");
-      if (!orderId) {
-        res.innerHTML = "Enter your order ID to verify ownership after approval.";
+      const certArea = document.getElementById("certArea");
+      const btn = document.querySelector("#verifyModal button.primary");
+
+      certArea.classList.add("hidden");
+      activeCertRecord = null;
+
+      if (!orderId || orderId.includes("*")) {
+        res.innerHTML = "Enter your full order ID to verify ownership after approval.";
         return;
       }
-      const snap = await db.ref(`registry/${orderId}`).get();
-      if (!snap.exists()) {
-        res.innerHTML = `Order <b>${orderId}</b> is currently pending admin verification. Once approved, your ownership and download details will appear here.`;
-        return;
+
+      const oldText = btn ? btn.textContent : "Check Status";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Checking...";
       }
-      const r = snap.val();
-      res.innerHTML = `Status: <span class="ok">Verified & Registered</span><br>Owner: <b>${r.buyerName}</b><br>Edition: ${r.cardId} #${r.serial}<br>Date: ${r.date}`;
+      res.innerHTML = `Checking <b>${maskOrderId(orderId)}</b>...`;
+
+      try {
+        const snap = await db.ref(`registry/${orderId}`).get();
+        if (!snap.exists()) {
+          res.innerHTML = `Order <b>${maskOrderId(orderId)}</b> is still pending admin approval (checked just now).`;
+          return;
+        }
+        const r = snap.val();
+        const normCardId = normalizeCardCode(r.cardId) || r.cardId;
+        res.innerHTML = `Status: <span class="ok">Verified & Registered</span><br>Owner: <b>${escapeHtml(r.buyerName)}</b><br>Edition: ${escapeHtml(normCardId)} #${escapeHtml(r.serial)}<br>Order Ref: ${maskOrderId(r.orderId)}<br>Date: ${escapeHtml(r.date)}`;
+        drawCertificate({ ...r, cardId: normCardId });
+      } catch (err) {
+        res.innerHTML = `Could not verify <b>${maskOrderId(orderId)}</b> right now. Check connection or Firebase rules.`;
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = oldText;
+        }
+      }
     }
 
     function closeModal(id) {
@@ -825,9 +1540,7 @@
       if (secretTapCount >= 5) {
         secretTapCount = 0;
         if (auth.currentUser) {
-          const sec = document.getElementById("adminSection");
-          sec.classList.remove("hidden");
-          sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          document.getElementById("adminConsoleModal").classList.add("open");
         } else {
           document.getElementById("adminAuthMsg").textContent = "";
           document.getElementById("adminAuthModal").classList.add("open");
@@ -843,6 +1556,8 @@
       try {
         await auth.signInWithEmailAndPassword(email, pass);
         closeModal("adminAuthModal");
+        document.getElementById("adminConsoleModal").classList.add("open");
+        refreshCertificateDownloadAccess();
       } catch (err) {
         msg.textContent = err?.message || "Sign in failed.";
       }
@@ -850,21 +1565,23 @@
 
     function adminLogout() {
       auth.signOut();
-      document.getElementById("adminSection").classList.add("hidden");
+      closeModal("adminConsoleModal");
+      refreshCertificateDownloadAccess();
     }
 
     async function approveOrder(orderId) {
       const o = ordersState[orderId];
       if (!o) return;
-      await db.ref(`orders/${orderId}`).update({ status: "sold", approvedAt: Date.now() });
-      await db.ref(`editions/${o.cardId}/${o.serial}`).update({
+      const normCardId = normalizeCardCode(o.cardId) || o.cardId;
+      await db.ref(`orders/${orderId}`).update({ cardId: normCardId, status: "sold", approvedAt: Date.now() });
+      await db.ref(`editions/${normCardId}/${o.serial}`).update({
         status: "sold",
         orderId,
         buyerName: o.buyerName || "Verified Collector"
       });
       await db.ref(`registry/${orderId}`).set({
         orderId,
-        cardId: o.cardId,
+        cardId: normCardId,
         serial: `${o.serial} / ${o.supply}`,
         buyerName: o.buyerName || "Verified Collector",
         date: new Date().toISOString().slice(0, 10),
@@ -873,46 +1590,118 @@
     }
 
     function renderRegistry(regObj) {
+      registryState = regObj || {};
       const tbody = document.getElementById("registryBody");
-      const rows = Object.values(regObj || {}).reverse();
-      tbody.innerHTML = rows.length ? rows.map(r => `
-        <tr>
-          <td>${r.cardId}</td>
-          <td>${r.serial}</td>
-          <td>${r.buyerName}</td>
-          <td>${r.orderId}</td>
-          <td>${r.date}</td>
-        </tr>
-      `).join("") : `<tr><td colspan="5" class="meta">No verified owners yet.</td></tr>`;
+      const rows = Object.values(registryState).reverse();
+      tbody.innerHTML = rows.length ? rows.map(r => {
+        const safeName = encodeURIComponent(String(r.buyerName || "Collector"));
+        const normCardId = normalizeCardCode(r.cardId) || r.cardId;
+        return `
+          <tr>
+            <td>${escapeHtml(normCardId)}</td>
+            <td>${escapeHtml(r.serial)}</td>
+            <td><button type="button" class="owner-link" onclick="openCollectorVault('${safeName}')">${escapeHtml(r.buyerName)}</button></td>
+            <td>${maskOrderId(r.orderId)}</td>
+            <td>${escapeHtml(r.date)}</td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="5" class="meta">No verified owners yet.</td></tr>`;
     }
 
     function renderOrders() {
       const tbody = document.getElementById("ordersBody");
       const rows = Object.values(ordersState).reverse();
-      tbody.innerHTML = rows.map(o => `
-        <tr>
-          <td>${o.orderId}</td>
-          <td>${o.cardId} #${o.serial}/${o.supply}</td>
-          <td>${o.method}</td>
-          <td>${o.txId || "-"}</td>
-          <td>${o.buyerName || "-"}</td>
-          <td>${o.status}</td>
-          <td>${o.status !== "sold" ? `<button class="primary" onclick="approveOrder('${o.orderId}')">Approve</button>` : "Approved"}</td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = rows.map(o => {
+        const normCardId = normalizeCardCode(o.cardId) || o.cardId;
+        return `
+          <tr>
+            <td>${escapeHtml(o.orderId)}</td>
+            <td>${escapeHtml(normCardId)} #${escapeHtml(o.serial)}/${escapeHtml(o.supply)}</td>
+            <td>${escapeHtml(o.method)}</td>
+            <td>${escapeHtml(o.txId || "-")}</td>
+            <td>${escapeHtml(o.buyerName || "-")}</td>
+            <td>${escapeHtml(o.status)}</td>
+            <td>${o.status !== "sold" ? `<button class="primary" onclick="approveOrder('${escapeHtml(o.orderId)}')">Approve</button>` : "Approved"}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function migrateLegacyCardCodesIfNeeded() {
+      if (legacyMigrationDone || !auth.currentUser) return;
+      legacyMigrationDone = true;
+
+      for (const [oldCode, newCode] of Object.entries(LEGACY_CARD_CODE_MAP)) {
+        try {
+          const edSnap = await db.ref(`editions/${oldCode}`).get();
+          if (edSnap.exists()) {
+            const oldEd = edSnap.val() || {};
+            const newEdSnap = await db.ref(`editions/${newCode}`).get();
+            const mergedEd = { ...(newEdSnap.val() || {}), ...oldEd };
+            await db.ref(`editions/${newCode}`).set(mergedEd);
+            await db.ref(`editions/${oldCode}`).remove();
+          }
+
+          const revSnap = await db.ref(`reviews/cards/${oldCode}`).get();
+          if (revSnap.exists()) {
+            const oldRev = revSnap.val() || {};
+            const newRevSnap = await db.ref(`reviews/cards/${newCode}`).get();
+            const mergedRev = { ...(newRevSnap.val() || {}), ...oldRev };
+            await db.ref(`reviews/cards/${newCode}`).set(mergedRev);
+            await db.ref(`reviews/cards/${oldCode}`).remove();
+          }
+        } catch (_) {}
+      }
+
+      try {
+        const regSnap = await db.ref("registry").get();
+        if (regSnap.exists()) {
+          const reg = regSnap.val() || {};
+          for (const [orderId, rec] of Object.entries(reg)) {
+            if (rec && LEGACY_CARD_CODE_MAP[rec.cardId]) {
+              await db.ref(`registry/${orderId}/cardId`).set(LEGACY_CARD_CODE_MAP[rec.cardId]);
+            }
+          }
+        }
+      } catch (_) {}
     }
 
     db.ref("editions").on("value", snap => {
-      editionsState = snap.val() || {};
+      const raw = snap.val() || {};
+      const normalized = {};
+      Object.entries(raw).forEach(([cardId, map]) => {
+        const normId = normalizeCardCode(cardId) || cardId;
+        normalized[normId] = { ...(normalized[normId] || {}), ...(map || {}) };
+      });
+      editionsState = normalized;
       renderCards();
     });
 
     db.ref("registry").on("value", snap => renderRegistry(snap.val() || {}));
 
+    db.ref("reviews/site").on("value", snap => {
+      const remote = snap.val() || {};
+      siteReviewsState = { ...siteReviewsState, ...remote };
+      saveLocalReviewsCache();
+      renderSiteReviews();
+    });
+
+    db.ref("reviews/cards").on("value", snap => {
+      const remote = snap.val() || {};
+      Object.entries(remote).forEach(([cardId, map]) => {
+        const normId = normalizeCardCode(cardId) || cardId;
+        cardReviewsState[normId] = { ...(cardReviewsState[normId] || {}), ...(map || {}) };
+      });
+      saveLocalReviewsCache();
+      renderCards();
+    });
+
     auth.onAuthStateChanged(user => {
       const isAdmin = !!user;
-      document.getElementById("adminSection").classList.toggle("hidden", !isAdmin);
+      if (!isAdmin) closeModal("adminConsoleModal");
+      refreshCertificateDownloadAccess();
       if (isAdmin) {
+        migrateLegacyCardCodesIfNeeded();
         db.ref("orders").on("value", snap => {
           ordersState = snap.val() || {};
           renderOrders();
@@ -920,7 +1709,9 @@
       }
     });
 
+    loadLocalReviewsCache();
     renderCards();
+    renderSiteReviews();
     restoreCheckoutDraft();
     document.getElementById("footerYear").textContent = new Date().getFullYear();
   </script>
