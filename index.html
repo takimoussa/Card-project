@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CARDVAULTED — Premium Editions</title>
+  <title>CARDVAULTED — Motion FX Packs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
@@ -30,7 +30,6 @@
       display: flex; flex-direction: column; gap: 12px; justify-content: center; align-items: center;
     }
 
-    /* شريط إعلاني متحرك ببطء أسفل الهيدر */
     .ticker-bar {
       width: 100%;
       overflow: hidden;
@@ -45,9 +44,7 @@
       animation: slowMarquee 28s linear infinite;
       will-change: transform;
     }
-    .ticker-bar:hover .ticker-track {
-      animation-play-state: paused;
-    }
+    .ticker-bar:hover .ticker-track { animation-play-state: paused; }
     .ticker-item {
       white-space: nowrap;
       padding: 0 28px;
@@ -59,10 +56,7 @@
       align-items: center;
       gap: 8px;
     }
-    .ticker-dot {
-      color: var(--gold);
-      font-size: .9rem;
-    }
+    .ticker-dot { color: var(--gold); font-size: .9rem; }
     @keyframes slowMarquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -112,12 +106,12 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       overflow: hidden; display: flex; flex-direction: column;
     }
-    .card-media { position: relative; overflow: hidden; }
-    .card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
-    .holo-chip {
+    .card-media { position: relative; overflow: hidden; cursor: pointer; }
+    .card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+    .fx-chip {
       position: absolute; bottom: 10px; right: 10px;
-      background: rgba(11, 13, 18, 0.82);
-      border: 1px solid rgba(212, 175, 55, 0.65);
+      background: rgba(11,13,18,.84);
+      border: 1px solid rgba(212,175,55,.7);
       color: #fff4b8;
       padding: 5px 10px;
       border-radius: 999px;
@@ -128,8 +122,8 @@
     .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .badges-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .75rem; font-weight: 700; width: fit-content; }
-    .badge.Rare { background: rgba(34,211,238,.15); color: var(--rare); border: 1px solid rgba(34,211,238,.4); }
-    .badge.Legendary { background: rgba(245,158,11,.15); color: var(--leg); border: 1px solid rgba(245,158,11,.4); }
+    .badge.Standard { background: rgba(34,211,238,.15); color: var(--rare); border: 1px solid rgba(34,211,238,.4); }
+    .badge.Pro { background: rgba(245,158,11,.15); color: var(--leg); border: 1px solid rgba(245,158,11,.4); }
     .badge.Cat { background: rgba(212,175,55,.12); color: #f2cb68; border: 1px solid rgba(212,175,55,.3); }
     .meta { color: var(--muted); font-size: .85rem; }
     .price { font-weight: 800; color: var(--gold); font-size: 1rem; }
@@ -151,255 +145,101 @@
       box-shadow: 0 20px 50px rgba(0,0,0,.65);
     }
     .modal.modal-wide { max-width: 860px; }
-    .modal-header {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      flex-shrink: 0;
-    }
-    .modal-body {
-      display: flex; flex-direction: column; gap: 9px;
-      overflow-y: auto; flex: 1; min-height: 0; padding-right: 2px;
-    }
-    .modal-footer {
-      display: flex; flex-direction: column; gap: 6px;
-      flex-shrink: 0; padding-top: 6px; border-top: 1px solid var(--border);
-      background: var(--card);
-    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-shrink: 0; }
+    .modal-body { display: flex; flex-direction: column; gap: 9px; overflow-y: auto; flex: 1; min-height: 0; padding-right: 2px; }
+    .modal-footer { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; padding-top: 6px; border-top: 1px solid var(--border); background: var(--card); }
     .box { background: #0e1118; border: 1px dashed var(--gold); border-radius: 12px; padding: 10px 12px; font-size: .86rem; line-height: 1.5; }
     .hidden { display: none; }
     .ok { color: var(--ok); font-weight: 700; }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
-    /* 3D Hologram Pop-Out Stage */
-    .holo-stage-wrap {
-      perspective: 1100px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 18px 8px;
-      background: radial-gradient(circle at 50% 45%, rgba(212,175,55,.16), rgba(34,211,238,.06) 45%, rgba(11,13,18,.95) 80%);
-      border: 1px solid rgba(212,175,55,.3);
-      border-radius: 16px;
-      touch-action: none;
-    }
-    .holo-card {
+    /* Motion Preview Stage */
+    .fx-stage {
       position: relative;
-      width: min(290px, 78vw);
-      aspect-ratio: 3/4;
-      transform-style: preserve-3d;
-      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform .14s ease-out;
-    }
-    .holo-layer-frame {
-      position: absolute;
-      inset: 0;
+      width: min(320px, 82vw);
+      aspect-ratio: 9 / 13;
+      margin: 0 auto;
+      background: #0e1118;
       border-radius: 16px;
+      border: 1px solid rgba(212,175,55,.65);
       overflow: hidden;
-      border: 2px solid rgba(212,175,55,.65);
-      box-shadow: 0 22px 45px rgba(0,0,0,.7);
-      transform: translateZ(0px);
     }
-    .holo-layer-frame img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      filter: contrast(1.06) saturate(1.12);
+    .fx-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .fx-gold-flash {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle at 50% 50%, #fff7cc 0%, #d4af37 35%, rgba(212,175,55,0) 75%);
+      mix-blend-mode: screen;
     }
-    .holo-layer-foil {
-      position: absolute;
-      inset: 0;
-      border-radius: 16px;
-      pointer-events: none;
-      mix-blend-mode: color-dodge;
-      opacity: .52;
-      background: linear-gradient(
-        calc(115deg + var(--ry, 0deg) * 2.2),
-        rgba(34,211,238,.0) 15%,
-        rgba(34,211,238,.45) 35%,
-        rgba(255,244,184,.65) 50%,
-        rgba(245,158,11,.45) 65%,
-        rgba(168,85,247,.0) 85%
-      );
-      transform: translateZ(18px);
+    .fx-stage.run-gold .fx-gold-flash { animation: goldFlashAnim .85s ease-out forwards; }
+    @keyframes goldFlashAnim {
+      0% { opacity: 0; transform: scale(.7); }
+      25% { opacity: 1; transform: scale(1.15); }
+      100% { opacity: 0; transform: scale(1.6); }
     }
-    .holo-layer-pop {
-      position: absolute;
-      inset: -6%;
-      pointer-events: none;
-      transform: translateZ(26px) scale(1);
-      transition: transform .35s cubic-bezier(.22,1,.36,1), filter .35s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .fx-shutter-top, .fx-shutter-bottom {
+      position: absolute; left: 0; right: 0; height: 52%; background: #0b0d12; pointer-events: none; z-index: 5;
     }
-    .holo-layer-pop img {
-      width: 88%;
-      height: 88%;
-      object-fit: contain;
-      border-radius: 14px;
-      filter: drop-shadow(0 18px 28px rgba(0,0,0,.75)) drop-shadow(0 0 18px rgba(212,175,55,.45));
-      mask-image: radial-gradient(ellipse 76% 84% at 50% 48%, #000 58%, transparent 96%);
-      -webkit-mask-image: radial-gradient(ellipse 76% 84% at 50% 48%, #000 58%, transparent 96%);
+    .fx-shutter-top { top: 0; transform: translateY(-102%); border-bottom: 2px solid #d4af37; }
+    .fx-shutter-bottom { bottom: 0; transform: translateY(102%); border-top: 2px solid #d4af37; }
+    .fx-stage.run-shutter .fx-shutter-top { animation: shutterTop .9s cubic-bezier(.77,0,.18,1) forwards; }
+    .fx-stage.run-shutter .fx-shutter-bottom { animation: shutterBottom .9s cubic-bezier(.77,0,.18,1) forwards; }
+    @keyframes shutterTop {
+      0% { transform: translateY(-102%); }
+      42% { transform: translateY(0%); }
+      58% { transform: translateY(0%); }
+      100% { transform: translateY(-102%); }
     }
-    .holo-card.popped .holo-layer-pop {
-      transform: translateZ(78px) translateY(-10px) scale(1.09);
+    @keyframes shutterBottom {
+      0% { transform: translateY(102%); }
+      42% { transform: translateY(0%); }
+      58% { transform: translateY(0%); }
+      100% { transform: translateY(102%); }
     }
-    .holo-card.popped .holo-layer-frame {
-      transform: translateZ(-12px) scale(.96);
-      opacity: .72;
+    .fx-stage.run-impact .fx-scene { animation: impactShake .65s cubic-bezier(.36,.07,.19,.97) both; }
+    .fx-chroma {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      box-shadow: inset 0 0 60px rgba(212,175,55,.65), inset 0 0 25px rgba(34,211,238,.45);
     }
-    .holo-controls {
-      display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    .fx-stage.run-impact .fx-chroma { animation: chromaPulse .65s ease-out forwards; }
+    @keyframes impactShake {
+      0% { transform: scale(1) translate(0,0); }
+      15% { transform: scale(1.12) translate(-6px,4px); filter: brightness(1.3); }
+      30% { transform: scale(1.08) translate(6px,-4px); }
+      45% { transform: scale(1.1) translate(-4px,-2px); }
+      60% { transform: scale(1.04) translate(3px,2px); }
+      100% { transform: scale(1) translate(0,0); filter: brightness(1); }
+    }
+    @keyframes chromaPulse {
+      0% { opacity: 0; }
+      20% { opacity: 1; }
+      100% { opacity: 0; }
     }
 
-    .short-steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: .9rem; line-height: 1.5; }
-    .short-steps b { color: #fff4b8; }
-    .policy-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.55; }
-    .policy-list b { color: #fff4b8; }
+    .short-steps, .policy-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.55; }
+    .short-steps b, .policy-list b { color: #fff4b8; }
     .policy-note { font-size: .75rem; color: var(--muted); line-height: 1.35; }
-    .policy-link {
-      background: none; border: none; padding: 0; color: #fff4b8;
-      text-decoration: underline; text-underline-offset: 2px; font-size: inherit; font-weight: 600;
-    }
-    .policy-link:hover { color: var(--gold); border: none; }
+    .policy-link { background: none; border: none; padding: 0; color: #fff4b8; text-decoration: underline; text-underline-offset: 2px; font-size: inherit; font-weight: 600; }
 
-    /* Ratings & Reviews Styles */
-    .rating-summary-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: .82rem;
-    }
-    .stars-display {
-      color: var(--gold);
-      letter-spacing: 1px;
-      font-weight: 700;
-    }
-    .rating-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      color: var(--muted);
-      font-size: .78rem;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    .rating-btn:hover { color: #fff4b8; border: none; }
-    .star-picker {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .star-pick-btn {
-      background: #0e1118;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 1rem;
-      color: #6b7280;
-    }
-    .star-pick-btn.active {
-      color: var(--gold);
-      border-color: rgba(212,175,55,.65);
-      background: rgba(212,175,55,.12);
-    }
-    .reviews-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .review-item {
-      background: #0e1118;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .review-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: .84rem;
-    }
-    .review-comment {
-      font-size: .85rem;
-      color: var(--text);
-      line-height: 1.45;
-      word-break: break-word;
-    }
+    .rating-summary-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .82rem; }
+    .stars-display { color: var(--gold); letter-spacing: 1px; font-weight: 700; }
+    .rating-btn { background: none; border: none; padding: 0; color: var(--muted); font-size: .78rem; text-decoration: underline; text-underline-offset: 2px; }
+    .star-picker { display: flex; gap: 6px; align-items: center; }
+    .star-pick-btn { background: #0e1118; border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px; font-size: 1rem; color: #6b7280; }
+    .star-pick-btn.active { color: var(--gold); border-color: rgba(212,175,55,.65); background: rgba(212,175,55,.12); }
+    .reviews-list { display: flex; flex-direction: column; gap: 8px; }
+    .review-item { background: #0e1118; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .review-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .84rem; }
+    .review-comment { font-size: .85rem; color: var(--text); line-height: 1.45; word-break: break-word; }
 
-    /* Certificate & Collector Vault Styles */
-    .owner-link {
-      background: none;
-      border: none;
-      padding: 0;
-      color: #fff4b8;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .owner-link:hover {
-      color: var(--gold);
-      border: none;
-    }
-    .cert-preview-wrap {
-      margin-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .cert-canvas {
-      width: 100%;
-      height: auto;
-      border-radius: 14px;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      background: #0b0d12;
-      box-shadow: 0 12px 30px rgba(0,0,0,.55);
-    }
-    .owner-claim-box {
-      background: #0e1118;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .collector-card-item {
-      background: #0e1118;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+    .owner-link { background: none; border: none; padding: 0; color: #fff4b8; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; cursor: pointer; }
+    .cert-preview-wrap { margin-top: 6px; display: flex; flex-direction: column; gap: 10px; }
+    .cert-canvas { width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(212,175,55,.5); background: #0b0d12; }
+    .owner-claim-box { background: #0e1118; border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .collector-card-item { background: #0e1118; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
-    .brand-wrapper {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      margin: 4px 0 6px;
-      user-select: none;
-    }
-    .brand-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-    .brand-title-row {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(8px, 2.6vw, 16px);
-      max-width: 100%;
-    }
+    .brand-wrapper { width: 100%; display: flex; justify-content: center; align-items: center; text-align: center; margin: 4px 0 6px; user-select: none; }
+    .brand-stack { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .brand-title-row { display: inline-flex; align-items: center; justify-content: center; gap: clamp(8px, 2.6vw, 16px); max-width: 100%; }
     .brand-name {
       margin: 0;
       font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
@@ -408,63 +248,18 @@
       letter-spacing: 0.12em;
       line-height: 1.12;
       text-transform: uppercase;
-      font-kerning: normal;
-      background: linear-gradient(
-        180deg,
-        #fff7cc 0%,
-        #f2cb68 32%,
-        #cf9428 68%,
-        #8d5a10 100%
-      );
+      background: linear-gradient(180deg, #fff7cc 0%, #f2cb68 32%, #cf9428 68%, #8d5a10 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 8px rgba(212, 155, 47, 0.42));
+      filter: drop-shadow(0 2px 8px rgba(212,155,47,.42));
       cursor: default;
     }
-    .brand-star {
-      width: clamp(20px, 5vw, 30px);
-      height: clamp(20px, 5vw, 30px);
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 6px rgba(240, 199, 94, 0.45));
-    }
-    .brand-subtitle {
-      margin: 0;
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(0.52rem, 1.75vw, 0.76rem);
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
-      white-space: nowrap;
-    }
-
-    @media (max-width: 480px) {
-      .brand-name { letter-spacing: 0.07em; }
-      .brand-subtitle { letter-spacing: 0.13em; }
-    }
-    .site-footer {
-      margin-top: 40px;
-      padding: 24px 16px;
-      text-align: center;
-      border-top: 1px solid var(--border);
-      background: rgba(11, 13, 18, 0.85);
-    }
-    .footer-brand {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-    .footer-copy {
-      margin: 0;
-      font-size: 0.82rem;
-      color: var(--muted);
-      letter-spacing: 0.03em;
-    }
+    .brand-star { width: clamp(20px, 5vw, 30px); height: clamp(20px, 5vw, 30px); flex-shrink: 0; }
+    .brand-subtitle { margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: clamp(0.52rem, 1.75vw, 0.76rem); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #ffffff; }
+    .site-footer { margin-top: 40px; padding: 24px 16px; text-align: center; border-top: 1px solid var(--border); background: rgba(11,13,18,.85); }
+    .footer-brand { font-family: 'Cinzel', Georgia, serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 6px; }
+    .footer-copy { margin: 0; font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -474,49 +269,33 @@
       <div class="brand-stack">
         <div class="brand-title-row">
           <svg class="brand-star" viewBox="0 0 64 64" aria-hidden="true">
-            <defs>
-              <linearGradient id="goldStarL" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#fff4b8"/>
-                <stop offset="50%" stop-color="#e5b84b"/>
-                <stop offset="100%" stop-color="#9c6c18"/>
-              </linearGradient>
-            </defs>
+            <defs><linearGradient id="goldStarL" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#e5b84b"/><stop offset="100%" stop-color="#9c6c18"/></linearGradient></defs>
             <path fill="url(#goldStarL)" d="M32 2 L38 25 L62 32 L38 39 L32 62 L26 39 L2 32 L26 25 Z"/>
-            <circle cx="32" cy="32" r="3" fill="#fff7d1"/>
           </svg>
-
           <h1 id="brandTitleSecret" class="brand-name">CARDVAULTED</h1>
-
           <svg class="brand-star" viewBox="0 0 64 64" aria-hidden="true">
-            <defs>
-              <linearGradient id="goldStarR" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#fff4b8"/>
-                <stop offset="50%" stop-color="#e5b84b"/>
-                <stop offset="100%" stop-color="#9c6c18"/>
-              </linearGradient>
-            </defs>
+            <defs><linearGradient id="goldStarR" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#e5b84b"/><stop offset="100%" stop-color="#9c6c18"/></linearGradient></defs>
             <path fill="url(#goldStarR)" d="M32 2 L38 25 L62 32 L38 39 L32 62 L26 39 L2 32 L26 25 Z"/>
-            <circle cx="32" cy="32" r="3" fill="#fff7d1"/>
           </svg>
         </div>
-        <p class="brand-subtitle">THE ART OF THE UNORDINARY</p>
+        <p class="brand-subtitle">SIGNATURE MOTION &amp; TRANSITION PACKS</p>
       </div>
     </div>
 
     <div class="nav-btns">
-      <button onclick="openVerifyModal()">Verify / Download</button>
+      <button onclick="openVerifyModal()">Verify / License</button>
       <button onclick="openHowItWorksModal()">How It Works<span class="q-red">?</span></button>
       <button onclick="openRefundPolicyModal()">Refund Policy</button>
       <button onclick="openSiteRatingModal()">Rate Site ★</button>
     </div>
   </header>
 
-  <div class="ticker-bar" aria-label="Limited edition announcement">
+  <div class="ticker-bar">
     <div class="ticker-track">
-      <span class="ticker-item"><span class="ticker-dot">✦</span> Be among the few to own these cards — Strict limited supply.</span>
-      <span class="ticker-item"><span class="ticker-dot">✦</span> Numbered editions only — Once claimed, they are gone forever.</span>
-      <span class="ticker-item"><span class="ticker-dot">✦</span> Be among the few to own these cards — Strict limited supply.</span>
-      <span class="ticker-item"><span class="ticker-dot">✦</span> Numbered editions only — Once claimed, they are gone forever.</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Branded Reels &amp; TikTok motion packs — Test live before you buy.</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Numbered creator licenses — Verified in the Public Registry.</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Branded Reels &amp; TikTok motion packs — Test live before you buy.</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Numbered creator licenses — Verified in the Public Registry.</span>
     </div>
   </div>
 
@@ -524,32 +303,30 @@
     <div class="filters-group">
       <div class="filters" id="categoryFilters">
         <button class="active" data-cat="ALL" onclick="setCategory('ALL', this)">All</button>
-        <button data-cat="Nature" onclick="setCategory('Nature', this)">Nature</button>
-        <button data-cat="Mystery" onclick="setCategory('Mystery', this)">Mystery</button>
-        <button data-cat="Machines" onclick="setCategory('Machines', this)">Machines</button>
-        <button data-cat="Characters" onclick="setCategory('Characters', this)">Characters</button>
-        <button data-cat="Weapons & Relics" onclick="setCategory('Weapons & Relics', this)">Weapons & Relics</button>
+        <button data-cat="Transitions" onclick="setCategory('Transitions', this)">Transitions</button>
+        <button data-cat="Kinetic" onclick="setCategory('Kinetic', this)">Kinetic</button>
+        <button data-cat="Overlays" onclick="setCategory('Overlays', this)">Overlays</button>
       </div>
 
       <div class="filters" id="tierFilters">
         <button class="active" data-filter="ALL" onclick="setFilter('ALL', this)">All Tiers</button>
-        <button data-filter="Rare" onclick="setFilter('Rare', this)">Rare</button>
-        <button data-filter="Legendary" onclick="setFilter('Legendary', this)">Legendary</button>
+        <button data-filter="Standard" onclick="setFilter('Standard', this)">Standard</button>
+        <button data-filter="Pro" onclick="setFilter('Pro', this)">Pro</button>
       </div>
     </div>
 
     <div id="cardsGrid" class="grid"></div>
 
     <section class="section">
-      <h3 style="margin-top:0">Public Ownership Registry</h3>
-      <div class="meta" style="margin-bottom:10px;">Click any verified owner name to preview their Collector Vault & certificates.</div>
+      <h3 style="margin-top:0">Public License Registry</h3>
+      <div class="meta" style="margin-bottom:10px;">Click any verified licensee name to view their Vault &amp; certificates.</div>
       <div style="overflow:auto">
         <table>
           <thead>
             <tr>
-              <th>Code</th>
-              <th>Edition</th>
-              <th>Owner</th>
+              <th>Pack</th>
+              <th>License #</th>
+              <th>Licensee</th>
               <th>Order</th>
               <th>Date</th>
             </tr>
@@ -562,7 +339,7 @@
     <section class="section">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
         <div>
-          <h3 style="margin:0">Public Site Reviews</h3>
+          <h3 style="margin:0">Public Creator Reviews</h3>
           <div id="siteRatingSummary" class="meta">No site ratings yet.</div>
         </div>
         <button type="button" onclick="openSiteRatingModal()">Leave a Review</button>
@@ -573,65 +350,55 @@
 
   <footer class="site-footer">
     <div class="footer-brand">CARDVAULTED</div>
-    <p class="footer-copy">
-      &copy; <span id="footerYear">2026</span> CARDVAULTED. All rights reserved.
-    </p>
+    <p class="footer-copy">&copy; <span id="footerYear">2026</span> CARDVAULTED. All rights reserved.</p>
   </footer>
 
-  <!-- 3D Hologram Pop-Out Modal -->
-  <div id="holoModal" class="modal-bg" onclick="if(event.target===this) closeHoloModal()">
+  <!-- Live Motion Preview Modal -->
+  <div id="motionModal" class="modal-bg" onclick="if(event.target===this) closeModal('motionModal')">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="holoTitle" style="margin:0; color:#fff4b8;">3D Hologram Preview</h3>
-        <button onclick="closeHoloModal()">✕</button>
+        <h3 id="motionTitle" style="margin:0; color:#fff4b8;">Motion Preview</h3>
+        <button onclick="closeModal('motionModal')">✕</button>
       </div>
       <div class="modal-body">
-        <div id="holoStatusNote" class="meta">Tap the card to release the hologram layer; drag or tilt your phone for 3D depth.</div>
-        <div id="holoStageWrap" class="holo-stage-wrap">
-          <div id="holoCard" class="holo-card" onclick="toggleHoloPop()">
-            <div class="holo-layer-frame">
-              <img id="holoFrameImg" src="" alt="Card Frame" />
-            </div>
-            <div class="holo-layer-foil"></div>
-            <div class="holo-layer-pop">
-              <img id="holoPopImg" src="" alt="Pop-Out Hologram Layer" />
-            </div>
-          </div>
+        <div id="fxStage" class="fx-stage">
+          <img id="fxSceneImg" class="fx-scene" src="assets/iron.jpg" alt="Preview Scene" />
+          <div class="fx-gold-flash"></div>
+          <div class="fx-shutter-top"></div>
+          <div class="fx-shutter-bottom"></div>
+          <div class="fx-chroma"></div>
         </div>
-        <div class="holo-controls">
-          <button id="holoPopBtn" type="button" class="primary" onclick="toggleHoloPop()">Release Hologram</button>
-          <button id="holoGyroBtn" type="button" onclick="enableGyroTilt()">Enable Gyro Tilt</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="primary" style="flex:1" onclick="triggerActiveFx()">Replay Effect</button>
+          <label style="flex:1; display:flex; align-items:center; justify-content:center; padding:9px; border:1px solid var(--border); border-radius:10px; background:#1b2130; font-size:.82rem; cursor:pointer;">
+            Test My Photo
+            <input type="file" accept="image/*" style="display:none" onchange="handleCustomScene(event)" />
+          </label>
         </div>
       </div>
       <div class="modal-footer">
-        <div class="policy-note">Interactive 3D layered hologram simulation. Full vault pack & certificate ownership are verified in the Public Registry.</div>
+        <div id="motionDeliverableNote" class="policy-note">Includes MP4/Overlay pack + SFX notes upon approval.</div>
       </div>
     </div>
   </div>
 
-  <!-- Hidden Admin Sign-In Modal -->
+  <!-- Admin Modals -->
   <div id="adminAuthModal" class="modal-bg" onclick="if(event.target===this) closeModal('adminAuthModal')">
     <div class="modal">
-      <div class="modal-header">
-        <h3 style="margin:0; color:#fff4b8;">Admin Sign In</h3>
-        <button onclick="closeModal('adminAuthModal')">✕</button>
-      </div>
+      <div class="modal-header"><h3 style="margin:0; color:#fff4b8;">Admin Sign In</h3><button onclick="closeModal('adminAuthModal')">✕</button></div>
       <div class="modal-body">
         <input id="adminEmail" type="email" placeholder="Admin email" />
         <input id="adminPass" type="password" placeholder="Password" />
         <div id="adminAuthMsg" class="meta"></div>
       </div>
-      <div class="modal-footer">
-        <button class="primary" onclick="adminLogin()">Sign In</button>
-      </div>
+      <div class="modal-footer"><button class="primary" onclick="adminLogin()">Sign In</button></div>
     </div>
   </div>
 
-  <!-- Admin Console Modal -->
   <div id="adminConsoleModal" class="modal-bg" onclick="if(event.target===this) closeModal('adminConsoleModal')">
     <div class="modal modal-wide">
       <div class="modal-header" style="flex-wrap:wrap;">
-        <h3 style="margin:0; color:#fff4b8;">Admin Console (USDT / Skrill Approvals)</h3>
+        <h3 style="margin:0; color:#fff4b8;">Admin Console (Approvals)</h3>
         <div style="display:flex; gap:8px; align-items:center;">
           <span class="ok">Authenticated as Admin</span>
           <button type="button" onclick="adminLogout()">Sign Out</button>
@@ -640,78 +407,49 @@
       </div>
       <div class="modal-body" style="overflow:auto">
         <table>
-          <thead>
-            <tr>
-              <th>Order</th>
-              <th>Card / Edition</th>
-              <th>Method</th>
-              <th>TxID</th>
-              <th>Owner</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Order</th><th>Pack</th><th>Method</th><th>TxID</th><th>Licensee</th><th>Status</th><th>Action</th></tr></thead>
           <tbody id="ordersBody"></tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- Short How It Works Modal -->
+  <!-- Info Modals -->
   <div id="howModal" class="modal-bg" onclick="if(event.target===this) closeModal('howModal')">
     <div class="modal">
-      <div class="modal-header">
-        <h3 style="margin:0; color:#fff4b8;">How It Works<span class="q-red">?</span></h3>
-        <button onclick="closeModal('howModal')">✕</button>
-      </div>
+      <div class="modal-header"><h3 style="margin:0; color:#fff4b8;">How It Works<span class="q-red">?</span></h3><button onclick="closeModal('howModal')">✕</button></div>
       <div class="modal-body">
         <div class="box">
           <ol class="short-steps">
-            <li><b>Pick & Pay:</b> Choose a card, tap <b>Buy Direct</b>, copy our payment details, and send USDT/Skrill.</li>
-            <li><b>Claim Serial:</b> Enter your name, TxID / Transaction ID, and optional rating/comment to auto-reserve your edition number.</li>
-            <li><b>Own & Verify:</b> After approval (max 24h review), your certificate is publicly previewable, while PNG download is restricted to the verified owner.</li>
+            <li><b>Preview &amp; Pick:</b> Test any motion pack live, then tap <b>Buy Pack</b> and pay via Binance Pay or Skrill.</li>
+            <li><b>Claim License:</b> Enter your creator name/handle and TxID to reserve your license slot.</li>
+            <li><b>Verify &amp; Unlock:</b> After approval (max 24h), your certificate and license ID appear in the registry.</li>
           </ol>
         </div>
       </div>
-      <div class="modal-footer">
-        <button class="primary" onclick="closeModal('howModal')">Close</button>
-      </div>
+      <div class="modal-footer"><button class="primary" onclick="closeModal('howModal')">Close</button></div>
     </div>
   </div>
 
-  <!-- Refund & Chargeback Policy Modal -->
   <div id="refundModal" class="modal-bg" onclick="if(event.target===this) closeModal('refundModal')">
     <div class="modal">
-      <div class="modal-header">
-        <h3 style="margin:0; color:#fff4b8;">Refund & Chargeback Policy</h3>
-        <button onclick="closeModal('refundModal')">✕</button>
-      </div>
+      <div class="modal-header"><h3 style="margin:0; color:#fff4b8;">Refund Policy</h3><button onclick="closeModal('refundModal')">✕</button></div>
       <div class="modal-body">
         <div class="box">
           <ol class="policy-list">
-            <li><b>Final After Approval:</b> All editions are numbered and registered upon approval. Sales are final once an order is marked <b>Verified & Registered</b> in the Public Ownership Registry.</li>
-            <li><b>Eligible Full Refunds:</b> A full refund is available if (a) your order remains unapproved past <b>24 hours</b> after submission, (b) no serial remained available due to a concurrency conflict, or (c) a verified platform error prevents certificate generation and cannot be resolved.</li>
-            <li><b>Non-Refundable Cases:</b> Change of mind after approval, incorrect <b>TxID / Transaction ID</b> or underpayment submitted by the buyer, or disputes raised solely to bypass registry records.</li>
-            <li><b>Free Corrections:</b> Minor owner-name or handle typos before final lock can be reviewed for a free reissue upon proof of the original <b>Order ID</b>.</li>
-            <li><b>Refund Rail & Fees:</b> Approved refunds are returned via the original payment method (<b>Binance Pay</b> or <b>Skrill</b>) where supported; network or transfer fees may apply.</li>
+            <li><b>Final After Approval:</b> Digital motion licenses are final once approved and registered.</li>
+            <li><b>Eligible Refunds:</b> Unapproved past 24h, sold-out concurrency conflict, or verified platform error.</li>
           </ol>
         </div>
       </div>
-      <div class="modal-footer">
-        <button class="primary" onclick="closeModal('refundModal')">I Understand</button>
-      </div>
+      <div class="modal-footer"><button class="primary" onclick="closeModal('refundModal')">I Understand</button></div>
     </div>
   </div>
 
-  <!-- Site Rating Modal -->
   <div id="siteRatingModal" class="modal-bg" onclick="if(event.target===this) closeModal('siteRatingModal')">
     <div class="modal">
-      <div class="modal-header">
-        <h3 style="margin:0; color:#fff4b8;">Rate CARDVAULTED</h3>
-        <button onclick="closeModal('siteRatingModal')">✕</button>
-      </div>
+      <div class="modal-header"><h3 style="margin:0; color:#fff4b8;">Rate CARDVAULTED</h3><button onclick="closeModal('siteRatingModal')">✕</button></div>
       <div class="modal-body">
-        <div class="meta">Share your buying experience publicly (5 stars + optional comment).</div>
         <input id="siteReviewerName" maxlength="50" placeholder="Your name or handle (optional)" />
         <input id="siteReviewHp" class="hp-field" type="text" tabindex="-1" autocomplete="off" />
         <div class="star-picker" id="siteStarPicker">
@@ -722,53 +460,36 @@
           <button type="button" class="star-pick-btn active" data-star="5" onclick="setSiteRatingStar(5)">★</button>
           <span id="siteStarLabel" class="meta">5 / 5</span>
         </div>
-        <textarea id="siteReviewComment" maxlength="240" placeholder="Optional comment about your experience..."></textarea>
+        <textarea id="siteReviewComment" maxlength="240" placeholder="Optional comment..."></textarea>
         <div id="siteReviewMsg" class="meta"></div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="primary" onclick="submitSiteReview()">Publish Public Review</button>
-      </div>
+      <div class="modal-footer"><button type="button" class="primary" onclick="submitSiteReview()">Publish Public Review</button></div>
     </div>
   </div>
 
-  <!-- Card Reviews Modal -->
   <div id="cardReviewsModal" class="modal-bg" onclick="if(event.target===this) closeModal('cardReviewsModal')">
     <div class="modal">
-      <div class="modal-header">
-        <h3 id="cardReviewsTitle" style="margin:0; color:#fff4b8;">Card Reviews</h3>
-        <button onclick="closeModal('cardReviewsModal')">✕</button>
-      </div>
+      <div class="modal-header"><h3 id="cardReviewsTitle" style="margin:0; color:#fff4b8;">Pack Reviews</h3><button onclick="closeModal('cardReviewsModal')">✕</button></div>
       <div id="cardReviewsSummary" class="meta"></div>
-      <div class="modal-body">
-        <div id="cardReviewsList" class="reviews-list"></div>
-      </div>
+      <div class="modal-body"><div id="cardReviewsList" class="reviews-list"></div></div>
     </div>
   </div>
 
-  <!-- Auto-Assigned One-Step Checkout Modal -->
   <div id="buyModal" class="modal-bg" onclick="if(event.target===this) closeModal('buyModal')">
     <div class="modal">
-      <div class="modal-header">
-        <h3 id="buyTitle" style="margin:0">Buy Edition</h3>
-        <button onclick="closeModal('buyModal')">✕</button>
-      </div>
-
+      <div class="modal-header"><h3 id="buyTitle" style="margin:0">Buy Pack</h3><button onclick="closeModal('buyModal')">✕</button></div>
       <div class="modal-body">
         <div id="autoSerialNote" class="meta"></div>
-
         <label class="meta">Payment Method</label>
         <select id="methodSelect" onchange="renderPayInstructions(); persistCheckoutDraft();">
           <option value="BINANCE_PAY">Binance Pay ($)</option>
           <option value="SKRILL">Skrill</option>
         </select>
-
         <div id="payBox" class="box"></div>
-
-        <input id="buyerName" maxlength="60" placeholder="Owner name or handle (for public registry)" oninput="persistCheckoutDraft()" />
-        <input id="txIdInput" maxlength="120" placeholder="Paste TxID / Transaction ID after transfer" oninput="persistCheckoutDraft()" />
-
+        <input id="buyerName" maxlength="60" placeholder="Licensee name or handle" oninput="persistCheckoutDraft()" />
+        <input id="txIdInput" maxlength="120" placeholder="Paste TxID / Transaction ID" oninput="persistCheckoutDraft()" />
         <div class="owner-claim-box">
-          <div class="meta">Public Card Rating (optional)</div>
+          <div class="meta">Pack Rating (optional)</div>
           <div class="star-picker" id="buyStarPicker">
             <button type="button" class="star-pick-btn active" data-star="1" onclick="setBuyRatingStar(1)">★</button>
             <button type="button" class="star-pick-btn active" data-star="2" onclick="setBuyRatingStar(2)">★</button>
@@ -777,39 +498,29 @@
             <button type="button" class="star-pick-btn active" data-star="5" onclick="setBuyRatingStar(5)">★</button>
             <span id="buyStarLabel" class="meta">5 / 5</span>
           </div>
-          <textarea id="buyReviewComment" maxlength="240" placeholder="Optional comment on this card..." oninput="persistCheckoutDraft()"></textarea>
+          <textarea id="buyReviewComment" maxlength="240" placeholder="Optional comment..." oninput="persistCheckoutDraft()"></textarea>
         </div>
       </div>
-
       <div class="modal-footer">
-        <div class="policy-note">
-          By submitting, you agree to our <button type="button" class="policy-link" onclick="openRefundPolicyModal()">Refund Policy</button> (max 24h review; final once approved & registered).
-        </div>
-        <button id="submitOrderBtn" class="primary" onclick="completeOrder()">Submit & Verify</button>
+        <div class="policy-note">By submitting, you agree to our <button type="button" class="policy-link" onclick="openRefundPolicyModal()">Refund Policy</button>.</div>
+        <button id="submitOrderBtn" class="primary" onclick="completeOrder()">Submit &amp; Verify</button>
         <div id="orderMsg" class="meta"></div>
       </div>
     </div>
   </div>
 
-  <!-- Verification & Download Modal -->
   <div id="verifyModal" class="modal-bg" onclick="if(event.target===this) closeModal('verifyModal')">
     <div class="modal">
-      <div class="modal-header">
-        <h3 style="margin:0">Verify Order & Certificate</h3>
-        <button onclick="closeModal('verifyModal')">✕</button>
-      </div>
+      <div class="modal-header"><h3 style="margin:0">Verify License &amp; Certificate</h3><button onclick="closeModal('verifyModal')">✕</button></div>
       <div class="modal-body">
         <input id="verifyOrderId" placeholder="Enter order ID (e.g. ORD-123456)" />
         <button class="primary" onclick="checkOrder()">Check Status</button>
-        <div id="verifyResult" class="box">Enter your order ID to preview ownership after approval.</div>
-
+        <div id="verifyResult" class="box">Enter your order ID to verify after approval.</div>
         <div id="certArea" class="cert-preview-wrap hidden">
           <canvas id="certCanvas" class="cert-canvas" width="1200" height="720"></canvas>
-          <div id="ownerClaimBox" class="owner-claim-box">
-            <div id="certAccessStatus" class="meta">Public Preview Mode — Only the verified owner can download the PNG certificate.</div>
-            <div style="display:flex; gap:8px;">
-              <input id="ownerVerifyInput" type="text" placeholder="Confirm owner name/handle to unlock download" style="flex:1;" oninput="refreshCertificateDownloadAccess()" />
-            </div>
+          <div class="owner-claim-box">
+            <div id="certAccessStatus" class="meta">Public Preview Mode</div>
+            <input id="ownerVerifyInput" type="text" placeholder="Confirm licensee name to unlock PNG" oninput="refreshCertificateDownloadAccess()" />
           </div>
           <button id="downloadCertBtn" type="button" class="primary" onclick="downloadCertificate()" disabled>Download Certificate (Owner Only)</button>
         </div>
@@ -817,30 +528,18 @@
     </div>
   </div>
 
-  <!-- Public Collector Vault Modal -->
   <div id="collectorModal" class="modal-bg" onclick="if(event.target===this) closeModal('collectorModal')">
     <div class="modal">
-      <div class="modal-header">
-        <h3 id="collectorTitle" style="margin:0; color:#fff4b8;">Collector Vault</h3>
-        <button onclick="closeModal('collectorModal')">✕</button>
-      </div>
+      <div class="modal-header"><h3 id="collectorTitle" style="margin:0; color:#fff4b8;">Creator Vault</h3><button onclick="closeModal('collectorModal')">✕</button></div>
       <div id="collectorSummary" class="meta"></div>
-      <div class="modal-body">
-        <div id="collectorList" style="display:flex; flex-direction:column; gap:8px;"></div>
-      </div>
+      <div class="modal-body"><div id="collectorList" style="display:flex; flex-direction:column; gap:8px;"></div></div>
     </div>
   </div>
 
-  <!-- Styled Dark Gold Confirmation Modal -->
   <div id="confirmModal" class="modal-bg" onclick="if(event.target===this) closeConfirmModal()">
     <div class="modal">
-      <div class="modal-header">
-        <h3 id="confirmTitle" style="margin:0; color:#fff4b8;">Order Reserved</h3>
-        <button onclick="closeConfirmModal()">✕</button>
-      </div>
-      <div class="modal-body">
-        <div id="confirmBody" class="box"></div>
-      </div>
+      <div class="modal-header"><h3 id="confirmTitle" style="margin:0; color:#fff4b8;">License Reserved</h3><button onclick="closeConfirmModal()">✕</button></div>
+      <div class="modal-body"><div id="confirmBody" class="box"></div></div>
       <div class="modal-footer" style="flex-direction:row; justify-content:flex-end;">
         <button type="button" onclick="copyLastOrderId(this)">Copy Order ID</button>
         <button type="button" class="primary" onclick="goToVerifyFromConfirm()">Continue to Verify</button>
@@ -863,59 +562,23 @@
     const db = firebase.database();
     const auth = firebase.auth();
 
-    const PAYMENT_CONFIG = {
-      binancePayId: "557567826",
-      skrillEmail: "takieddmous@gmail.com"
-    };
-
+    const PAYMENT_CONFIG = { binancePayId: "557567826", skrillEmail: "takieddmous@gmail.com" };
     const NOTIFY_WORKER_URL = "https://notify.cardvaulted.shop";
     const DRAFT_STORAGE_KEY = "cv_checkout_draft_v1";
     const OWNED_ORDERS_KEY = "cv_owned_orders_v1";
     const LOCAL_REVIEWS_KEY = "cv_reviews_cache_v1";
     const ANTI_SPAM_REGEX = /https?:\/\/|www\.|<|>/i;
 
-    const LEGACY_CARD_CODE_MAP = {
-      "CV-073": "CV-0001",
-      "CV-092": "CV-0002"
-    };
-
-    function formatCardCode(num, pad = 4) {
-      return `CV-${String(Math.max(1, Number(num) || 1)).padStart(pad, "0")}`;
-    }
-
-    function normalizeCardCode(code) {
-      const raw = String(code || "").trim().toUpperCase();
-      if (!raw) return "";
-      if (LEGACY_CARD_CODE_MAP[raw]) return LEGACY_CARD_CODE_MAP[raw];
-      const match = raw.match(/^CV-(\d+)$/);
-      return match ? formatCardCode(Number(match[1]), 4) : raw;
-    }
-
     const CATALOG = [
-      { id: "CV-0001", name: "The Iron Archivist", tier: "Rare", supply: 100, priceUsdt: 9.99, previewUrl: "assets/iron.jpg", cutoutUrl: "assets/iron.jpg" },
-      { id: "CV-0002", name: "The Glass Alchemist", tier: "Legendary", supply: 10, priceUsdt: 29.99, previewUrl: "assets/glass.jpg", cutoutUrl: "assets/glass.jpg" }
+      { id: "FX-0001", name: "Gold Flash Transition Pack", category: "Transitions", tier: "Standard", supply: 100, priceUsdt: 7.99, previewUrl: "assets/iron.jpg", fxClass: "run-gold", deliverable: "Gold Flash Overlay + SFX guide" },
+      { id: "FX-0002", name: "Shutter Wipe Cinema Pack", category: "Kinetic", tier: "Pro", supply: 50, priceUsdt: 14.99, previewUrl: "assets/glass.jpg", fxClass: "run-shutter", deliverable: "Dual Shutter Wipe + CapCut/Premiere notes" },
+      { id: "FX-0003", name: "Kinetic Impact Shake Pack", category: "Overlays", tier: "Pro", supply: 50, priceUsdt: 12.99, previewUrl: "assets/iron.jpg", fxClass: "run-impact", deliverable: "Impact Zoom + Chromatic Edge Pack" }
     ];
-
-    const CATEGORY_KEYWORDS = {
-      "Nature": ["nature", "forest", "tree", "waterfall", "mountain", "ocean", "plant", "garden"],
-      "Mystery": ["mystery", "shadow", "void", "dream", "echo", "cursed", "ghost", "glass", "alchemist"],
-      "Machines": ["iron", "mech", "robot", "cyber", "engine", "gear", "clockwork", "machine"],
-      "Characters": ["archivist", "character", "knight", "mage", "king", "queen", "warrior", "assassin"],
-      "Weapons & Relics": ["sword", "blade", "relic", "artifact", "crown", "ring", "amulet", "weapon"]
-    };
-
-    function detectCategory(card) {
-      if (card.category && card.category !== "ALL") return card.category;
-      const text = `${card.name || ""} ${card.id || ""} ${card.previewUrl || ""}`.toLowerCase();
-      for (const [cat, keywords] of Object.entries(CATEGORY_KEYWORDS)) {
-        if (keywords.some(kw => text.includes(kw))) return cat;
-      }
-      return "Mystery";
-    }
 
     let currentFilter = "ALL";
     let currentCategory = "ALL";
     let activeCard = null;
+    let activeFxCard = null;
     let activeOrderId = null;
     let lastSubmittedOrderId = null;
     let activeCertRecord = null;
@@ -926,126 +589,19 @@
     let cardReviewsState = {};
     let selectedSiteStars = 5;
     let selectedBuyStars = 5;
-    let legacyMigrationDone = false;
-    let holoPopped = false;
-    let gyroHandler = null;
-
-    function isCardVerifiedOwned(cardId) {
-      const normId = normalizeCardCode(cardId) || cardId;
-      const ownedMap = getOwnedOrdersMap();
-      const ownedOrderIds = new Set(Object.keys(ownedMap));
-      return Object.entries(registryState || {}).some(([orderId, rec]) => {
-        if (!rec) return false;
-        const recCard = normalizeCardCode(rec.cardId) || rec.cardId;
-        return recCard === normId && ownedOrderIds.has(String(orderId).trim().toUpperCase());
-      });
-    }
-
-    function openHoloModal(cardId) {
-      const normId = normalizeCardCode(cardId) || cardId;
-      const card = CATALOG.find(c => c.id === normId);
-      if (!card) return;
-
-      holoPopped = false;
-      const holoCard = document.getElementById("holoCard");
-      holoCard.classList.remove("popped");
-      holoCard.style.setProperty("--rx", "0deg");
-      holoCard.style.setProperty("--ry", "0deg");
-
-      document.getElementById("holoTitle").textContent = `${card.id} — 3D Hologram`;
-      document.getElementById("holoFrameImg").src = card.previewUrl;
-      document.getElementById("holoPopImg").src = card.cutoutUrl || card.previewUrl;
-      document.getElementById("holoPopBtn").textContent = "Release Hologram";
-
-      const isOwner = isCardVerifiedOwned(card.id) || !!auth.currentUser;
-      document.getElementById("holoStatusNote").innerHTML = isOwner
-        ? `<span class="ok">Verified Vault Access</span> — Full interactive pop-out unlocked.`
-        : `Preview Mode — Tap to pop out the hologram layer. Full vault ownership is tracked in the Public Registry.`;
-
-      document.getElementById("holoModal").classList.add("open");
-      bindHoloPointerTilt();
-    }
-
-    function toggleHoloPop() {
-      holoPopped = !holoPopped;
-      const holoCard = document.getElementById("holoCard");
-      holoCard.classList.toggle("popped", holoPopped);
-      document.getElementById("holoPopBtn").textContent = holoPopped ? "Return to Frame" : "Release Hologram";
-    }
-
-    function bindHoloPointerTilt() {
-      const wrap = document.getElementById("holoStageWrap");
-      const holoCard = document.getElementById("holoCard");
-      if (!wrap || !holoCard) return;
-
-      const updateTilt = (clientX, clientY) => {
-        const rect = wrap.getBoundingClientRect();
-        const nx = ((clientX - rect.left) / rect.width - 0.5) * 2;
-        const ny = ((clientY - rect.top) / rect.height - 0.5) * 2;
-        holoCard.style.setProperty("--ry", `${(nx * 18).toFixed(1)}deg`);
-        holoCard.style.setProperty("--rx", `${(-ny * 16).toFixed(1)}deg`);
-      };
-
-      wrap.onpointermove = (e) => updateTilt(e.clientX, e.clientY);
-      wrap.onpointerleave = () => {
-        holoCard.style.setProperty("--rx", "0deg");
-        holoCard.style.setProperty("--ry", "0deg");
-      };
-    }
-
-    async function enableGyroTilt() {
-      const btn = document.getElementById("holoGyroBtn");
-      const holoCard = document.getElementById("holoCard");
-      if (gyroHandler) {
-        window.removeEventListener("deviceorientation", gyroHandler);
-        gyroHandler = null;
-        btn.textContent = "Enable Gyro Tilt";
-        return;
-      }
-
-      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-        try {
-          const perm = await DeviceOrientationEvent.requestPermission();
-          if (perm !== "granted") return;
-        } catch (_) {
-          return;
-        }
-      }
-
-      gyroHandler = (e) => {
-        if (e.gamma == null || e.beta == null) return;
-        const ry = Math.max(-18, Math.min(18, e.gamma * 0.45));
-        const rx = Math.max(-16, Math.min(16, (e.beta - 45) * 0.35));
-        holoCard.style.setProperty("--ry", `${ry.toFixed(1)}deg`);
-        holoCard.style.setProperty("--rx", `${(-rx).toFixed(1)}deg`);
-      };
-      window.addEventListener("deviceorientation", gyroHandler);
-      btn.textContent = "Disable Gyro Tilt";
-    }
-
-    function closeHoloModal() {
-      if (gyroHandler) {
-        window.removeEventListener("deviceorientation", gyroHandler);
-        gyroHandler = null;
-        const btn = document.getElementById("holoGyroBtn");
-        if (btn) btn.textContent = "Enable Gyro Tilt";
-      }
-      closeModal("holoModal");
-    }
 
     function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-
     function formatStars(rating) {
       const r = Math.max(1, Math.min(5, Math.round(Number(rating) || 0)));
       return "★".repeat(r) + "☆".repeat(5 - r);
     }
-
+    function maskOrderId(orderId) {
+      const raw = String(orderId || "").trim().toUpperCase();
+      if (!raw) return "-";
+      return raw.length <= 4 ? "***" + raw.slice(-1) : raw.slice(0, 3) + "***" + raw.slice(-3);
+    }
     function checkClientCooldown(key, cooldownMs) {
       try {
         const last = Number(localStorage.getItem(key) || 0);
@@ -1053,321 +609,33 @@
         if (left > 0) return Math.ceil(left / 1000);
         localStorage.setItem(key, String(Date.now()));
         return 0;
-      } catch (_) {
-        return 0;
-      }
+      } catch (_) { return 0; }
     }
 
-    function loadLocalReviewsCache() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(LOCAL_REVIEWS_KEY) || "{}");
-        if (raw.site) siteReviewsState = raw.site;
-        if (raw.cards) {
-          const normalized = {};
-          Object.entries(raw.cards).forEach(([cardId, map]) => {
-            const normId = normalizeCardCode(cardId) || cardId;
-            normalized[normId] = { ...(normalized[normId] || {}), ...(map || {}) };
-          });
-          cardReviewsState = normalized;
-        }
-      } catch (_) {}
+    function openMotionModal(packId) {
+      const pack = CATALOG.find(c => c.id === packId);
+      if (!pack) return;
+      activeFxCard = pack;
+      document.getElementById("motionTitle").textContent = `${pack.id} — ${pack.name}`;
+      document.getElementById("fxSceneImg").src = pack.previewUrl;
+      document.getElementById("motionDeliverableNote").textContent = `Deliverable: ${pack.deliverable}.`;
+      document.getElementById("motionModal").classList.add("open");
+      triggerActiveFx();
     }
 
-    function saveLocalReviewsCache() {
-      try {
-        localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify({
-          site: siteReviewsState,
-          cards: cardReviewsState
-        }));
-      } catch (_) {}
+    function triggerActiveFx() {
+      if (!activeFxCard) return;
+      const stage = document.getElementById("fxStage");
+      stage.classList.remove("run-gold", "run-shutter", "run-impact");
+      void stage.offsetWidth;
+      stage.classList.add(activeFxCard.fxClass);
     }
 
-    function setStarPickerUI(containerId, labelId, stars) {
-      document.querySelectorAll(`#${containerId} .star-pick-btn`).forEach(btn => {
-        const val = Number(btn.dataset.star);
-        btn.classList.toggle("active", val <= stars);
-      });
-      const lbl = document.getElementById(labelId);
-      if (lbl) lbl.textContent = `${stars} / 5`;
-    }
-
-    function setSiteRatingStar(star) {
-      selectedSiteStars = star;
-      setStarPickerUI("siteStarPicker", "siteStarLabel", star);
-    }
-
-    function setBuyRatingStar(star) {
-      selectedBuyStars = star;
-      setStarPickerUI("buyStarPicker", "buyStarLabel", star);
-      persistCheckoutDraft();
-    }
-
-    function openSiteRatingModal() {
-      document.getElementById("siteReviewMsg").textContent = "";
-      document.getElementById("siteReviewComment").value = "";
-      document.getElementById("siteReviewHp").value = "";
-      setSiteRatingStar(5);
-      document.getElementById("siteRatingModal").classList.add("open");
-    }
-
-    async function submitSiteReview() {
-      const hp = document.getElementById("siteReviewHp").value.trim();
-      const msg = document.getElementById("siteReviewMsg");
-      if (hp) {
-        msg.innerHTML = `<span class="ok">Published publicly.</span>`;
-        return;
-      }
-
-      const author = document.getElementById("siteReviewerName").value.trim() || "Verified Collector";
-      const comment = document.getElementById("siteReviewComment").value.trim();
-
-      if (ANTI_SPAM_REGEX.test(`${author} ${comment}`)) {
-        msg.textContent = "Links and HTML tags are not allowed in reviews.";
-        return;
-      }
-
-      const leftSec = checkClientCooldown("cv_cd_site_review", 60000);
-      if (leftSec > 0) {
-        msg.textContent = `Please wait ${leftSec}s before submitting another review.`;
-        return;
-      }
-
-      const entry = {
-        author,
-        rating: selectedSiteStars,
-        comment,
-        date: new Date().toISOString().slice(0, 10),
-        createdAt: Date.now()
-      };
-      const key = "rev_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-      siteReviewsState[key] = entry;
-      saveLocalReviewsCache();
-      renderSiteReviews();
-
-      try {
-        await db.ref(`reviews/site/${key}`).set(entry);
-        msg.innerHTML = `<span class="ok">Published publicly.</span>`;
-        setTimeout(() => closeModal("siteRatingModal"), 700);
-      } catch (_) {
-        msg.innerHTML = `<span class="ok">Saved locally</span> (check Firebase rules for cross-device sync).`;
-      }
-    }
-
-    async function submitCardReviewDuringBuy(cardId, author, rating, comment, orderId) {
-      const normId = normalizeCardCode(cardId) || cardId;
-      const entry = {
-        author: author || "Verified Collector",
-        rating: Math.max(1, Math.min(5, Number(rating) || 5)),
-        comment: String(comment || "").trim(),
-        orderRef: maskOrderId(orderId),
-        date: new Date().toISOString().slice(0, 10),
-        createdAt: Date.now()
-      };
-      const key = orderId || ("rev_" + Date.now());
-      if (!cardReviewsState[normId]) cardReviewsState[normId] = {};
-      cardReviewsState[normId][key] = entry;
-      saveLocalReviewsCache();
-      renderCards();
-
-      try {
-        await db.ref(`reviews/cards/${normId}/${key}`).set(entry);
-      } catch (_) {}
-    }
-
-    function getCardRatingStats(cardId) {
-      const normId = normalizeCardCode(cardId) || cardId;
-      const map = cardReviewsState[normId] || {};
-      const list = Object.values(map).filter(r => r && Number(r.rating) >= 1);
-      if (!list.length) return { avg: null, count: 0, list: [] };
-      const sum = list.reduce((acc, r) => acc + Number(r.rating), 0);
-      return {
-        avg: (sum / list.length).toFixed(1),
-        count: list.length,
-        list: list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
-      };
-    }
-
-    function openCardReviewsModal(cardId) {
-      const normId = normalizeCardCode(cardId) || cardId;
-      const stats = getCardRatingStats(normId);
-      document.getElementById("cardReviewsTitle").textContent = `${normId} — Reviews`;
-      document.getElementById("cardReviewsSummary").textContent = stats.count
-        ? `Average: ${stats.avg} / 5 (${stats.count} public review${stats.count > 1 ? "s" : ""})`
-        : "No reviews for this card yet.";
-
-      document.getElementById("cardReviewsList").innerHTML = stats.list.length
-        ? stats.list.map(r => `
-            <div class="review-item">
-              <div class="review-top">
-                <strong>${escapeHtml(r.author)}</strong>
-                <span class="stars-display">${formatStars(r.rating)}</span>
-              </div>
-              ${r.comment ? `<div class="review-comment">${escapeHtml(r.comment)}</div>` : ""}
-              <div class="meta">${r.orderRef ? r.orderRef + " • " : ""}${r.date || ""}</div>
-            </div>
-          `).join("")
-        : `<div class="meta">Be the first to rate this card during checkout.</div>`;
-
-      document.getElementById("cardReviewsModal").classList.add("open");
-    }
-
-    function renderSiteReviews() {
-      const list = Object.values(siteReviewsState || {})
-        .filter(r => r && Number(r.rating) >= 1)
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-      const summaryEl = document.getElementById("siteRatingSummary");
-      const container = document.getElementById("siteReviewsList");
-
-      if (!list.length) {
-        summaryEl.textContent = "No site ratings yet — be the first to rate your experience.";
-        container.innerHTML = `<div class="meta">Public buyer ratings will appear here.</div>`;
-        return;
-      }
-
-      const avg = (list.reduce((acc, r) => acc + Number(r.rating), 0) / list.length).toFixed(1);
-      summaryEl.innerHTML = `<span class="stars-display">${formatStars(avg)}</span> <b>${avg} / 5</b> (${list.length} public review${list.length > 1 ? "s" : ""})`;
-
-      container.innerHTML = list.slice(0, 8).map(r => `
-        <div class="review-item">
-          <div class="review-top">
-            <strong>${escapeHtml(r.author || "Collector")}</strong>
-            <span class="stars-display">${formatStars(r.rating)}</span>
-          </div>
-          ${r.comment ? `<div class="review-comment">${escapeHtml(r.comment)}</div>` : ""}
-          <div class="meta">${r.date || ""}</div>
-        </div>
-      `).join("");
-    }
-
-    function maskOrderId(orderId) {
-      const raw = String(orderId || "").trim().toUpperCase();
-      if (!raw) return "-";
-      const match = raw.match(/^([A-Z]+-)([A-Z0-9]+)$/);
-      if (match) {
-        const prefix = match[1];
-        const body = match[2];
-        const tail = body.slice(-3);
-        return `${prefix}${"*".repeat(Math.max(2, body.length - 3))}${tail}`;
-      }
-      if (raw.length <= 4) return "***" + raw.slice(-1);
-      return raw.slice(0, 3) + "***" + raw.slice(-3);
-    }
-
-    function getOwnedOrdersMap() {
-      try {
-        return JSON.parse(localStorage.getItem(OWNED_ORDERS_KEY) || "{}") || {};
-      } catch (_) {
-        return {};
-      }
-    }
-
-    function recordOwnedOrder(orderId, buyerName) {
-      try {
-        const map = getOwnedOrdersMap();
-        map[String(orderId).trim().toUpperCase()] = String(buyerName || "").trim().toLowerCase();
-        localStorage.setItem(OWNED_ORDERS_KEY, JSON.stringify(map));
-      } catch (_) {}
-    }
-
-    function canDownloadActiveCertificate() {
-      if (!activeCertRecord) return false;
-      if (auth.currentUser) return true;
-
-      const orderId = String(activeCertRecord.orderId || "").trim().toUpperCase();
-      const ownerNormalized = String(activeCertRecord.buyerName || "").trim().toLowerCase();
-      const typedName = String(document.getElementById("ownerVerifyInput").value || "").trim().toLowerCase();
-      const ownedMap = getOwnedOrdersMap();
-
-      const matchedByInput = Boolean(typedName && ownerNormalized && typedName === ownerNormalized);
-      const matchedBySessionOwner = Boolean(ownedMap[orderId] && ownedMap[orderId] === ownerNormalized);
-      return matchedByInput || matchedBySessionOwner;
-    }
-
-    function refreshCertificateDownloadAccess() {
-      const btn = document.getElementById("downloadCertBtn");
-      const statusEl = document.getElementById("certAccessStatus");
-      if (!activeCertRecord) return;
-
-      const allowed = canDownloadActiveCertificate();
-      btn.disabled = !allowed;
-      if (auth.currentUser) {
-        btn.textContent = "Download Certificate (PNG)";
-        statusEl.innerHTML = `<span class="ok">Admin Access</span> — PNG download enabled.`;
-      } else if (allowed) {
-        btn.textContent = "Download Certificate (PNG)";
-        statusEl.innerHTML = `<span class="ok">Verified Owner</span> — PNG download unlocked.`;
-      } else {
-        btn.textContent = "Download Certificate (Owner Only)";
-        statusEl.textContent = "Public Preview Mode — Enter the exact owner name/handle to unlock PNG download.";
-      }
-    }
-
-    function persistCheckoutDraft(isOpen = null) {
-      try {
-        const prev = JSON.parse(sessionStorage.getItem(DRAFT_STORAGE_KEY) || "null") || {};
-        const openState = isOpen !== null
-          ? isOpen
-          : document.getElementById("buyModal").classList.contains("open");
-        const draft = {
-          open: openState,
-          cardId: activeCard ? activeCard.id : prev.cardId || null,
-          orderId: activeOrderId || prev.orderId || null,
-          method: document.getElementById("methodSelect").value || prev.method || "BINANCE_PAY",
-          buyerName: document.getElementById("buyerName").value,
-          txId: document.getElementById("txIdInput").value,
-          rating: selectedBuyStars,
-          comment: document.getElementById("buyReviewComment").value
-        };
-        sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
-      } catch (_) {}
-    }
-
-    function clearCheckoutDraft() {
-      try {
-        sessionStorage.removeItem(DRAFT_STORAGE_KEY);
-      } catch (_) {}
-    }
-
-    function restoreCheckoutDraft() {
-      try {
-        const raw = sessionStorage.getItem(DRAFT_STORAGE_KEY);
-        if (!raw) return;
-        const draft = JSON.parse(raw);
-        if (!draft || !draft.open || !draft.cardId) return;
-
-        const normId = normalizeCardCode(draft.cardId);
-        const card = CATALOG.find(c => c.id === normId);
-        if (!card) return;
-
-        activeCard = card;
-        activeOrderId = draft.orderId || ("ORD-" + Math.floor(100000 + Math.random() * 900000));
-
-        const taken = getSoldOrHeldSet(activeCard.id);
-        const remaining = Math.max(0, activeCard.supply - taken.size);
-
-        document.getElementById("buyTitle").textContent = `Buy ${activeCard.id} — ${activeCard.name}`;
-        document.getElementById("autoSerialNote").textContent =
-          `Remaining: ${remaining} / ${activeCard.supply} — Serial number is assigned automatically upon submission.`;
-        if (draft.method) document.getElementById("methodSelect").value = draft.method;
-        document.getElementById("buyerName").value = draft.buyerName || "";
-        document.getElementById("txIdInput").value = draft.txId || "";
-        document.getElementById("buyReviewComment").value = draft.comment || "";
-        setBuyRatingStar(Number(draft.rating) || 5);
-        document.getElementById("orderMsg").textContent = "";
-        document.getElementById("submitOrderBtn").disabled = remaining === 0;
-
-        renderPayInstructions();
-        document.getElementById("buyModal").classList.add("open");
-      } catch (_) {}
-    }
-
-    function copyText(text, btn) {
-      navigator.clipboard.writeText(text).then(() => {
-        const old = btn.textContent;
-        btn.textContent = "Copied!";
-        setTimeout(() => btn.textContent = old, 1200);
-      });
+    function handleCustomScene(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      document.getElementById("fxSceneImg").src = URL.createObjectURL(file);
+      triggerActiveFx();
     }
 
     function setFilter(filter, btn) {
@@ -1376,7 +644,6 @@
       btn.classList.add("active");
       renderCards();
     }
-
     function setCategory(cat, btn) {
       currentCategory = cat;
       document.querySelectorAll("#categoryFilters button").forEach(b => b.classList.remove("active"));
@@ -1385,8 +652,7 @@
     }
 
     function getSoldOrHeldSet(cardId) {
-      const normId = normalizeCardCode(cardId) || cardId;
-      const map = editionsState[normId] || {};
+      const map = editionsState[cardId] || {};
       const taken = new Set();
       Object.entries(map).forEach(([serial, info]) => {
         if (info && (info.status === "sold" || info.status === "reserved" || info.status === "verifying")) {
@@ -1398,52 +664,45 @@
 
     function findNextAvailableSerial(cardId, supply) {
       const taken = getSoldOrHeldSet(cardId);
-      for (let i = 1; i <= supply; i++) {
-        if (!taken.has(i)) return i;
-      }
+      for (let i = 1; i <= supply; i++) if (!taken.has(i)) return i;
       return null;
+    }
+
+    function getCardRatingStats(cardId) {
+      const list = Object.values(cardReviewsState[cardId] || {}).filter(r => r && Number(r.rating) >= 1);
+      if (!list.length) return { avg: null, count: 0, list: [] };
+      const sum = list.reduce((acc, r) => acc + Number(r.rating), 0);
+      return { avg: (sum / list.length).toFixed(1), count: list.length, list };
     }
 
     function renderCards() {
       const grid = document.getElementById("cardsGrid");
-      const list = CATALOG.filter(c => {
-        const matchTier = currentFilter === "ALL" || c.tier === currentFilter;
-        const cardCat = detectCategory(c);
-        const matchCat = currentCategory === "ALL" || cardCat === currentCategory;
-        return matchTier && matchCat;
-      });
-
-      if (!list.length) {
-        grid.innerHTML = `<div class="meta" style="grid-column:1/-1; text-align:center; padding:24px;">No cards found in this category yet.</div>`;
-        return;
-      }
-
-      grid.innerHTML = list.map(card => {
-        const taken = getSoldOrHeldSet(card.id);
-        const remaining = Math.max(0, card.supply - taken.size);
-        const cardCat = detectCategory(card);
-        const stats = getCardRatingStats(card.id);
+      const list = CATALOG.filter(c => (currentFilter === "ALL" || c.tier === currentFilter) && (currentCategory === "ALL" || c.category === currentCategory));
+      grid.innerHTML = list.map(pack => {
+        const remaining = Math.max(0, pack.supply - getSoldOrHeldSet(pack.id).size);
+        const stats = getCardRatingStats(pack.id);
         return `
           <article class="card">
-            <div class="card-media" onclick="openHoloModal('${card.id}')" style="cursor:pointer;">
-              <img src="${card.previewUrl}" alt="${card.name}" />
-              <span class="holo-chip">3D Hologram</span>
+            <div class="card-media" onclick="openMotionModal('${pack.id}')">
+              <img src="${pack.previewUrl}" alt="${pack.name}" />
+              <span class="fx-chip">▶ Live FX</span>
             </div>
             <div class="card-body">
               <div class="badges-row">
-                <span class="badge ${card.tier}">${card.tier}</span>
-                <span class="badge Cat">${cardCat}</span>
+                <span class="badge ${pack.tier}">${pack.tier}</span>
+                <span class="badge Cat">${pack.category}</span>
               </div>
-              <strong>${card.id} — ${card.name}</strong>
+              <strong>${pack.id} — ${pack.name}</strong>
               <div class="rating-summary-row">
-                <span class="stars-display">${stats.count ? formatStars(stats.avg) : "☆☆☆☆☆"}${stats.count ? ` <span class="meta">${stats.avg}/5</span>` : ""}</span>
-                <button type="button" class="rating-btn" onclick="openCardReviewsModal('${card.id}')">Reviews (${stats.count})</button>
+                <span class="stars-display">${stats.count ? formatStars(stats.avg) : "☆☆☆☆☆"}</span>
+                <button type="button" class="rating-btn" onclick="openCardReviewsModal('${pack.id}')">Reviews (${stats.count})</button>
               </div>
-              <div class="meta">Remaining: ${remaining} / ${card.supply}</div>
-              <div class="price">$${card.priceUsdt}</div>
+              <div class="meta">Licenses left: ${remaining} / ${pack.supply}</div>
+              <div class="price">$${pack.priceUsdt}</div>
               <div class="row">
-                <button class="primary" style="flex:1" ${remaining === 0 ? "disabled" : ""} onclick="openBuyModal('${card.id}')">
-                  ${remaining === 0 ? "Sold Out" : "Buy Direct"}
+                <button type="button" onclick="openMotionModal('${pack.id}')">Preview</button>
+                <button type="button" class="primary" style="flex:1" ${remaining === 0 ? "disabled" : ""} onclick="openBuyModal('${pack.id}')">
+                  ${remaining === 0 ? "Sold Out" : "Buy Pack"}
                 </button>
               </div>
             </div>
@@ -1452,567 +711,238 @@
       }).join("");
     }
 
-    function openHowItWorksModal() {
-      document.getElementById("howModal").classList.add("open");
+    function openHowItWorksModal() { document.getElementById("howModal").classList.add("open"); }
+    function openRefundPolicyModal() { document.getElementById("refundModal").classList.add("open"); }
+    function openSiteRatingModal() {
+      document.getElementById("siteReviewMsg").textContent = "";
+      document.getElementById("siteReviewComment").value = "";
+      document.getElementById("siteReviewHp").value = "";
+      setSiteRatingStar(5);
+      document.getElementById("siteRatingModal").classList.add("open");
+    }
+    function setStarPickerUI(containerId, labelId, stars) {
+      document.querySelectorAll(`#${containerId} .star-pick-btn`).forEach(btn => btn.classList.toggle("active", Number(btn.dataset.star) <= stars));
+      const lbl = document.getElementById(labelId);
+      if (lbl) lbl.textContent = `${stars} / 5`;
+    }
+    function setSiteRatingStar(star) { selectedSiteStars = star; setStarPickerUI("siteStarPicker", "siteStarLabel", star); }
+    function setBuyRatingStar(star) { selectedBuyStars = star; setStarPickerUI("buyStarPicker", "buyStarLabel", star); persistCheckoutDraft(); }
+
+    async function submitSiteReview() {
+      if (document.getElementById("siteReviewHp").value.trim()) return;
+      const author = document.getElementById("siteReviewerName").value.trim() || "Verified Creator";
+      const comment = document.getElementById("siteReviewComment").value.trim();
+      const msg = document.getElementById("siteReviewMsg");
+      if (ANTI_SPAM_REGEX.test(`${author} ${comment}`)) { msg.textContent = "Links and HTML tags are not allowed."; return; }
+      const leftSec = checkClientCooldown("cv_cd_site_review", 60000);
+      if (leftSec > 0) { msg.textContent = `Please wait ${leftSec}s.`; return; }
+      const entry = { author, rating: selectedSiteStars, comment, date: new Date().toISOString().slice(0, 10), createdAt: Date.now() };
+      const key = "rev_" + Date.now();
+      siteReviewsState[key] = entry;
+      renderSiteReviews();
+      try { await db.ref(`reviews/site/${key}`).set(entry); msg.innerHTML = `<span class="ok">Published publicly.</span>`; setTimeout(() => closeModal("siteRatingModal"), 600); }
+      catch (_) { msg.innerHTML = `<span class="ok">Saved locally.</span>`; }
     }
 
-    function openRefundPolicyModal() {
-      document.getElementById("refundModal").classList.add("open");
+    function openCardReviewsModal(packId) {
+      const stats = getCardRatingStats(packId);
+      document.getElementById("cardReviewsTitle").textContent = `${packId} — Reviews`;
+      document.getElementById("cardReviewsSummary").textContent = stats.count ? `Average: ${stats.avg} / 5 (${stats.count})` : "No reviews yet.";
+      document.getElementById("cardReviewsList").innerHTML = stats.list.length
+        ? stats.list.map(r => `<div class="review-item"><div class="review-top"><strong>${escapeHtml(r.author)}</strong><span class="stars-display">${formatStars(r.rating)}</span></div>${r.comment ? `<div class="review-comment">${escapeHtml(r.comment)}</div>` : ""}</div>`).join("")
+        : `<div class="meta">No reviews yet.</div>`;
+      document.getElementById("cardReviewsModal").classList.add("open");
     }
 
-    function openBuyModal(cardId) {
-      const normId = normalizeCardCode(cardId) || cardId;
-      activeCard = CATALOG.find(c => c.id === normId);
+    function renderSiteReviews() {
+      const list = Object.values(siteReviewsState || {}).filter(r => r && Number(r.rating) >= 1).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const summaryEl = document.getElementById("siteRatingSummary");
+      const container = document.getElementById("siteReviewsList");
+      if (!list.length) { summaryEl.textContent = "No site ratings yet."; container.innerHTML = ""; return; }
+      const avg = (list.reduce((a, r) => a + Number(r.rating), 0) / list.length).toFixed(1);
+      summaryEl.innerHTML = `<span class="stars-display">${formatStars(avg)}</span> <b>${avg} / 5</b> (${list.length})`;
+      container.innerHTML = list.slice(0, 8).map(r => `<div class="review-item"><div class="review-top"><strong>${escapeHtml(r.author)}</strong><span class="stars-display">${formatStars(r.rating)}</span></div>${r.comment ? `<div class="review-comment">${escapeHtml(r.comment)}</div>` : ""}</div>`).join("");
+    }
+
+    function openBuyModal(packId) {
+      activeCard = CATALOG.find(c => c.id === packId);
       activeOrderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
-
-      const taken = getSoldOrHeldSet(activeCard.id);
-      const remaining = Math.max(0, activeCard.supply - taken.size);
-
+      const remaining = Math.max(0, activeCard.supply - getSoldOrHeldSet(activeCard.id).size);
       document.getElementById("buyTitle").textContent = `Buy ${activeCard.id} — ${activeCard.name}`;
-      document.getElementById("autoSerialNote").textContent =
-        `Remaining: ${remaining} / ${activeCard.supply} — Serial number is assigned automatically upon submission.`;
+      document.getElementById("autoSerialNote").textContent = `Licenses left: ${remaining} / ${activeCard.supply} — Auto-assigned on submit.`;
       document.getElementById("buyerName").value = "";
       document.getElementById("txIdInput").value = "";
       document.getElementById("buyReviewComment").value = "";
       setBuyRatingStar(5);
       document.getElementById("orderMsg").textContent = "";
       document.getElementById("submitOrderBtn").disabled = remaining === 0;
-
       renderPayInstructions();
       document.getElementById("buyModal").classList.add("open");
-      const buyBody = document.querySelector("#buyModal .modal-body");
-      if (buyBody) buyBody.scrollTop = 0;
       persistCheckoutDraft(true);
     }
 
     function renderPayInstructions() {
       const method = document.getElementById("methodSelect").value;
-      const box = document.getElementById("payBox");
       const payDest = method === "BINANCE_PAY" ? PAYMENT_CONFIG.binancePayId : PAYMENT_CONFIG.skrillEmail;
       const label = method === "BINANCE_PAY" ? "Pay ID" : "Skrill Email";
-      const amount = `$${activeCard.priceUsdt}`;
-
-      box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px">
-          <span>Amount: <b>${amount}</b></span>
-          <button type="button" onclick="copyText('${activeOrderId}', this)" style="padding:4px 8px; font-size:.75rem">Copy Order ID</button>
-        </div>
-        <div style="margin-bottom:4px">Order ID: <b>${activeOrderId}</b></div>
-        <div style="display:flex; justify-content:space-between; align-items:center">
-          <span>${label}: <b>${payDest}</b></span>
-          <button type="button" onclick="copyText('${payDest}', this)" style="padding:4px 8px; font-size:.75rem">Copy</button>
-        </div>
+      document.getElementById("payBox").innerHTML = `
+        <div>Amount: <b>$${activeCard.priceUsdt}</b> • Order ID: <b>${activeOrderId}</b></div>
+        <div style="margin-top:4px">${label}: <b>${payDest}</b></div>
       `;
     }
 
-    function openConfirmModal(orderId, cardId, serial, supply) {
-      lastSubmittedOrderId = orderId;
-      document.getElementById("confirmTitle").textContent = "Order Submitted";
-      document.getElementById("confirmBody").innerHTML = `
-        Assigned edition: <b style="color:#fff4b8;">${cardId} #${serial}/${supply}</b><br>
-        Order ID: <b style="color:#fff4b8;">${orderId}</b><br>
-        <span class="meta">Save this full Order ID privately (max 24h review) to verify & download your certificate after approval.</span>
-      `;
-      document.getElementById("confirmModal").classList.add("open");
-    }
-
-    function closeConfirmModal() {
-      document.getElementById("confirmModal").classList.remove("open");
-    }
-
-    function copyLastOrderId(btn) {
-      if (!lastSubmittedOrderId) return;
-      copyText(lastSubmittedOrderId, btn);
-    }
-
-    function goToVerifyFromConfirm() {
-      closeConfirmModal();
-      openVerifyModal(lastSubmittedOrderId);
+    function persistCheckoutDraft(isOpen = null) {
+      try {
+        const openState = isOpen !== null ? isOpen : document.getElementById("buyModal").classList.contains("open");
+        sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({
+          open: openState, cardId: activeCard?.id, orderId: activeOrderId,
+          method: document.getElementById("methodSelect").value,
+          buyerName: document.getElementById("buyerName").value,
+          txId: document.getElementById("txIdInput").value,
+          rating: selectedBuyStars, comment: document.getElementById("buyReviewComment").value
+        }));
+      } catch (_) {}
     }
 
     async function completeOrder() {
       const method = document.getElementById("methodSelect").value;
       const buyerName = document.getElementById("buyerName").value.trim();
       const txId = document.getElementById("txIdInput").value.trim();
-      const cardComment = document.getElementById("buyReviewComment").value.trim();
+      const comment = document.getElementById("buyReviewComment").value.trim();
       const msg = document.getElementById("orderMsg");
-
-      if (!buyerName || txId.length < 6) {
-        msg.textContent = "Please enter your owner name and a valid TxID / Transaction ID.";
-        return;
-      }
-
-      if (ANTI_SPAM_REGEX.test(`${buyerName} ${cardComment}`)) {
-        msg.textContent = "Links and HTML tags are not allowed in owner name or comments.";
-        return;
-      }
-
-      const leftSec = checkClientCooldown("cv_cd_order", 15000);
-      if (leftSec > 0) {
-        msg.textContent = `Please wait ${leftSec}s before submitting another order.`;
-        return;
-      }
-
+      if (!buyerName || txId.length < 6) { msg.textContent = "Enter licensee name and valid TxID."; return; }
+      if (ANTI_SPAM_REGEX.test(`${buyerName} ${comment}`)) { msg.textContent = "Links/HTML not allowed."; return; }
       const btn = document.getElementById("submitOrderBtn");
       btn.disabled = true;
-
       let assignedSerial = null;
-      let editionRef = null;
-
-      for (let attempt = 0; attempt < 5; attempt++) {
-        const candidate = findNextAvailableSerial(activeCard.id, activeCard.supply);
-        if (!candidate) break;
-
-        const ref = db.ref(`editions/${activeCard.id}/${candidate}`);
-        const txResult = await ref.transaction(curr => {
-          if (curr && (curr.status === "sold" || curr.status === "reserved" || curr.status === "verifying")) {
-            return;
-          }
-          return { status: "verifying", orderId: activeOrderId, buyerName };
-        });
-
-        if (txResult.committed) {
-          assignedSerial = candidate;
-          editionRef = ref;
-          break;
-        }
+      for (let i = 0; i < 5; i++) {
+        const cand = findNextAvailableSerial(activeCard.id, activeCard.supply);
+        if (!cand) break;
+        const tx = await db.ref(`editions/${activeCard.id}/${cand}`).transaction(curr => curr ? undefined : ({ status: "verifying", orderId: activeOrderId, buyerName }));
+        if (tx.committed) { assignedSerial = cand; break; }
       }
-
-      if (!assignedSerial || !editionRef) {
-        msg.textContent = "No available serials left at the moment.";
-        btn.disabled = false;
-        renderCards();
-        return;
-      }
-
+      if (!assignedSerial) { msg.textContent = "No licenses available."; btn.disabled = false; return; }
+      await db.ref(`orders/${activeOrderId}`).set({
+        orderId: activeOrderId, cardId: activeCard.id, cardName: activeCard.name, serial: assignedSerial, supply: activeCard.supply,
+        amountUsdt: activeCard.priceUsdt, method, buyerName, txId, status: "verifying", createdAt: Date.now()
+      });
+      await db.ref(`reviews/cards/${activeCard.id}/${activeOrderId}`).set({
+        author: buyerName, rating: selectedBuyStars, comment, orderRef: maskOrderId(activeOrderId), date: new Date().toISOString().slice(0, 10), createdAt: Date.now()
+      });
       try {
-        await db.ref(`orders/${activeOrderId}`).set({
-          orderId: activeOrderId,
-          cardId: activeCard.id,
-          cardName: activeCard.name,
-          serial: assignedSerial,
-          supply: activeCard.supply,
-          amountUsdt: Number(activeCard.priceUsdt),
-          method,
-          buyerName,
-          txId,
-          rating: selectedBuyStars,
-          reviewComment: cardComment,
-          status: "verifying",
-          createdAt: Date.now()
-        });
-
-        await submitCardReviewDuringBuy(activeCard.id, buyerName, selectedBuyStars, cardComment, activeOrderId);
-        recordOwnedOrder(activeOrderId, buyerName);
-
-        try {
-          const resp = await fetch(NOTIFY_WORKER_URL, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "X-CV-Client": "CARDVAULTED_WEB_V1"
-            },
-            body: JSON.stringify({
-              orderId: activeOrderId,
-              cardId: activeCard.id,
-              serial: Number(assignedSerial),
-              cardName: `${activeCard.id} — ${activeCard.name}`,
-              buyerEmail: buyerName,
-              paymentRef: `${method} | ${activeOrderId} | ${txId}`
-            })
-          });
-
-          if (!resp.ok) {
-            console.warn("Notify worker response:", await resp.text());
-          }
-        } catch (notifyErr) {
-          console.warn("Notify worker failed:", notifyErr);
-        }
-      } catch (err) {
-        await editionRef.remove().catch(() => {});
-        msg.textContent = "Order could not be submitted. Check your input and try again.";
-        btn.disabled = false;
-        return;
-      }
-
-      const submittedId = activeOrderId;
-      const submittedCardId = activeCard.id;
-      const submittedSupply = activeCard.supply;
-
-      clearCheckoutDraft();
+        const map = JSON.parse(localStorage.getItem(OWNED_ORDERS_KEY) || "{}");
+        map[activeOrderId] = buyerName.toLowerCase();
+        localStorage.setItem(OWNED_ORDERS_KEY, JSON.stringify(map));
+      } catch (_) {}
+      fetch(NOTIFY_WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-CV-Client": "CARDVAULTED_WEB_V1" },
+        body: JSON.stringify({ orderId: activeOrderId, cardId: activeCard.id, serial: assignedSerial, cardName: activeCard.name, buyerEmail: buyerName, paymentRef: `${method} | ${txId}` })
+      }).catch(() => {});
+      sessionStorage.removeItem(DRAFT_STORAGE_KEY);
       closeModal("buyModal");
-      openVerifyModal(submittedId);
-      openConfirmModal(submittedId, submittedCardId, assignedSerial, submittedSupply);
+      lastSubmittedOrderId = activeOrderId;
+      document.getElementById("confirmBody").innerHTML = `Pack: <b>${activeCard.id} #${assignedSerial}/${activeCard.supply}</b><br>Order ID: <b>${activeOrderId}</b>`;
+      document.getElementById("confirmModal").classList.add("open");
     }
 
-    function getTierByCardId(cardId) {
-      const normId = normalizeCardCode(cardId) || cardId;
-      const found = CATALOG.find(c => c.id === normId);
-      return found ? found.tier : "Rare";
+    function openVerifyModal(prefill = "") {
+      document.getElementById("certArea").classList.add("hidden");
+      if (prefill) { document.getElementById("verifyOrderId").value = prefill; checkOrder(); }
+      document.getElementById("verifyModal").classList.add("open");
+    }
+
+    async function checkOrder() {
+      const orderId = document.getElementById("verifyOrderId").value.trim().toUpperCase();
+      const res = document.getElementById("verifyResult");
+      if (!orderId) return;
+      const snap = await db.ref(`registry/${orderId}`).get();
+      if (!snap.exists()) { res.innerHTML = `Order <b>${maskOrderId(orderId)}</b> is pending approval.`; return; }
+      const r = snap.val();
+      res.innerHTML = `Status: <span class="ok">Verified License</span><br>Owner: <b>${escapeHtml(r.buyerName)}</b><br>Pack: ${escapeHtml(r.cardId)} #${escapeHtml(r.serial)}`;
+      drawCertificate(r);
     }
 
     function drawCertificate(record) {
       const canvas = document.getElementById("certCanvas");
       const ctx = canvas.getContext("2d");
-      const normCardId = normalizeCardCode(record.cardId) || record.cardId;
-      const tier = getTierByCardId(normCardId);
-      const accent = tier === "Legendary" ? "#f59e0b" : "#22d3ee";
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, "#0b0d12");
-      grad.addColorStop(0.5, "#151a26");
-      grad.addColorStop(1, "#0b0d12");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = "#d4af37";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
-
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
-
-      ctx.fillStyle = "#d4af37";
-      ctx.font = "700 22px Georgia, serif";
-      ctx.fillText("CARDVAULTED  •  CERTIFICATE OF AUTHENTICITY", 90, 125);
-
-      ctx.fillStyle = accent;
-      ctx.font = "700 20px system-ui, sans-serif";
-      ctx.fillText(`${tier.toUpperCase()} EDITION`, 90, 165);
-
-      ctx.fillStyle = "#9ca3af";
-      ctx.font = "500 22px system-ui, sans-serif";
-      ctx.fillText("VERIFIED OWNER", 90, 250);
-
-      ctx.fillStyle = "#fff7d1";
-      ctx.font = "700 54px Georgia, serif";
-      ctx.fillText(String(record.buyerName || "Collector"), 90, 315);
-
-      ctx.fillStyle = "#f3f4f6";
-      ctx.font = "600 32px system-ui, sans-serif";
-      ctx.fillText(`Card: ${normCardId}   |   Edition: #${record.serial}`, 90, 415);
-
-      ctx.fillStyle = "#9ca3af";
-      ctx.font = "500 24px system-ui, sans-serif";
-      ctx.fillText(`Order Ref: ${maskOrderId(record.orderId)}`, 90, 515);
-      ctx.fillText(`Issued: ${record.date}`, 90, 555);
-
-      ctx.fillStyle = "#d4af37";
-      ctx.font = "600 20px Georgia, serif";
-      ctx.fillText("cardvaulted.shop — Public Ownership Registry", 90, 640);
-
-      activeCertRecord = { ...record, cardId: normCardId };
+      ctx.fillStyle = "#0b0d12"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4; ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
+      ctx.fillStyle = "#d4af37"; ctx.font = "700 24px Georgia, serif";
+      ctx.fillText("CARDVAULTED  •  MOTION LICENSE CERTIFICATE", 90, 130);
+      ctx.fillStyle = "#fff7d1"; ctx.font = "700 54px Georgia, serif";
+      ctx.fillText(String(record.buyerName || "Creator"), 90, 300);
+      ctx.fillStyle = "#f3f4f6"; ctx.font = "600 32px system-ui, sans-serif";
+      ctx.fillText(`${record.cardId}  •  License #${record.serial}`, 90, 410);
+      activeCertRecord = record;
       document.getElementById("certArea").classList.remove("hidden");
       refreshCertificateDownloadAccess();
     }
 
+    function refreshCertificateDownloadAccess() {
+      if (!activeCertRecord) return;
+      const typed = (document.getElementById("ownerVerifyInput").value || "").trim().toLowerCase();
+      const owner = String(activeCertRecord.buyerName || "").trim().toLowerCase();
+      const allowed = !!auth.currentUser || (typed && typed === owner);
+      document.getElementById("downloadCertBtn").disabled = !allowed;
+      document.getElementById("certAccessStatus").innerHTML = allowed ? `<span class="ok">Verified Owner</span> — PNG unlocked.` : "Public Preview — Confirm licensee name to unlock PNG.";
+    }
+
     function downloadCertificate() {
-      if (!canDownloadActiveCertificate()) {
-        refreshCertificateDownloadAccess();
-        return;
-      }
-      const canvas = document.getElementById("certCanvas");
-      const link = document.createElement("a");
-      const safeRef = maskOrderId(activeCertRecord?.orderId || "Certificate").replace(/[^A-Z0-9-]/gi, "");
-      link.download = `CARDVAULTED-${safeRef}.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
+      const a = document.createElement("a");
+      a.download = `CARDVAULTED-${activeCertRecord.orderId}.png`;
+      a.href = document.getElementById("certCanvas").toDataURL("image/png");
+      a.click();
     }
 
-    function previewCertificateFromVault(encodedOrderId) {
-      const orderId = decodeURIComponent(encodedOrderId || "").trim().toUpperCase();
-      const record = registryState[orderId];
-      if (!record) return;
-      const normCardId = normalizeCardCode(record.cardId) || record.cardId;
-
-      closeModal("collectorModal");
-      const res = document.getElementById("verifyResult");
-      document.getElementById("verifyOrderId").value = maskOrderId(orderId);
-      res.innerHTML = `Status: <span class="ok">Verified & Registered</span><br>Owner: <b>${escapeHtml(record.buyerName)}</b><br>Edition: ${escapeHtml(normCardId)} #${escapeHtml(record.serial)}<br>Order Ref: ${maskOrderId(orderId)}<br>Date: ${escapeHtml(record.date)}`;
-      document.getElementById("ownerVerifyInput").value = "";
-      drawCertificate({ ...record, cardId: normCardId });
-      document.getElementById("verifyModal").classList.add("open");
-    }
-
-    function openCollectorVault(encodedOwnerName) {
-      const ownerName = decodeURIComponent(encodedOwnerName || "");
-      const normalized = String(ownerName).trim().toLowerCase();
-      const rows = Object.values(registryState || {}).filter(
-        r => String(r.buyerName || "").trim().toLowerCase() === normalized
-      );
-
-      document.getElementById("collectorTitle").textContent = `${ownerName} — Vault`;
-      document.getElementById("collectorSummary").textContent =
-        `Total Verified Cards: ${rows.length}`;
-
-      document.getElementById("collectorList").innerHTML = rows.length ? rows.map(r => {
-        const safeOrder = encodeURIComponent(String(r.orderId || ""));
-        const normCardId = normalizeCardCode(r.cardId) || r.cardId;
-        return `
-          <div class="collector-card-item">
-            <div>
-              <strong>${escapeHtml(normCardId)}</strong> <span class="meta">#${escapeHtml(r.serial)}</span><br>
-              <span class="meta">${maskOrderId(r.orderId)} • ${escapeHtml(r.date)}</span>
-            </div>
-            <button type="button" onclick="previewCertificateFromVault('${safeOrder}')">Preview Cert</button>
-          </div>
-        `;
-      }).join("") : `<div class="meta">No verified cards found.</div>`;
-
+    function openCollectorVault(encodedOwner) {
+      const owner = decodeURIComponent(encodedOwner);
+      const rows = Object.values(registryState || {}).filter(r => String(r.buyerName || "").toLowerCase() === owner.toLowerCase());
+      document.getElementById("collectorTitle").textContent = `${owner} — Vault`;
+      document.getElementById("collectorSummary").textContent = `Licenses: ${rows.length}`;
+      document.getElementById("collectorList").innerHTML = rows.map(r => `<div class="collector-card-item"><div><strong>${escapeHtml(r.cardId)}</strong> <span class="meta">#${escapeHtml(r.serial)}</span></div><button type="button" onclick="closeModal('collectorModal'); openVerifyModal('${escapeHtml(r.orderId)}')">View</button></div>`).join("");
       document.getElementById("collectorModal").classList.add("open");
     }
 
-    function openVerifyModal(prefillOrderId = "") {
-      const input = document.getElementById("verifyOrderId");
-      document.getElementById("certArea").classList.add("hidden");
-      document.getElementById("ownerVerifyInput").value = "";
-      activeCertRecord = null;
-      if (prefillOrderId) {
-        input.value = prefillOrderId;
-        checkOrder();
-      }
-      document.getElementById("verifyModal").classList.add("open");
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeConfirmModal() { document.getElementById("confirmModal").classList.remove("open"); }
+    function copyLastOrderId(btn) { navigator.clipboard.writeText(lastSubmittedOrderId); btn.textContent = "Copied!"; }
+    function goToVerifyFromConfirm() { closeConfirmModal(); openVerifyModal(lastSubmittedOrderId); }
 
-    async function checkOrder() {
-      const input = document.getElementById("verifyOrderId");
-      const orderId = input.value.trim().toUpperCase();
-      const res = document.getElementById("verifyResult");
-      const certArea = document.getElementById("certArea");
-      const btn = document.querySelector("#verifyModal button.primary");
-
-      certArea.classList.add("hidden");
-      activeCertRecord = null;
-
-      if (!orderId || orderId.includes("*")) {
-        res.innerHTML = "Enter your full order ID to verify ownership after approval.";
-        return;
-      }
-
-      const oldText = btn ? btn.textContent : "Check Status";
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "Checking...";
-      }
-      res.innerHTML = `Checking <b>${maskOrderId(orderId)}</b>...`;
-
-      try {
-        const snap = await db.ref(`registry/${orderId}`).get();
-        if (!snap.exists()) {
-          res.innerHTML = `Order <b>${maskOrderId(orderId)}</b> is still pending admin approval (checked just now).`;
-          return;
-        }
-        const r = snap.val();
-        const normCardId = normalizeCardCode(r.cardId) || r.cardId;
-        res.innerHTML = `Status: <span class="ok">Verified & Registered</span><br>Owner: <b>${escapeHtml(r.buyerName)}</b><br>Edition: ${escapeHtml(normCardId)} #${escapeHtml(r.serial)}<br>Order Ref: ${maskOrderId(r.orderId)}<br>Date: ${escapeHtml(r.date)}`;
-        drawCertificate({ ...r, cardId: normCardId });
-      } catch (err) {
-        res.innerHTML = `Could not verify <b>${maskOrderId(orderId)}</b> right now. Check connection or Firebase rules.`;
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = oldText;
-        }
-      }
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-      if (id === "buyModal") persistCheckoutDraft(false);
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") {
-        persistCheckoutDraft();
-      }
-    });
-    window.addEventListener("pagehide", () => persistCheckoutDraft());
-
-    let secretTapCount = 0;
-    let secretTapTimer = null;
+    let secretTapCount = 0, secretTapTimer = null;
     document.getElementById("brandTitleSecret").addEventListener("click", () => {
-      secretTapCount++;
-      clearTimeout(secretTapTimer);
-      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1600);
-      if (secretTapCount >= 5) {
-        secretTapCount = 0;
-        if (auth.currentUser) {
-          document.getElementById("adminConsoleModal").classList.add("open");
-        } else {
-          document.getElementById("adminAuthMsg").textContent = "";
-          document.getElementById("adminAuthModal").classList.add("open");
-        }
-      }
+      secretTapCount++; clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => secretTapCount = 0, 1600);
+      if (secretTapCount >= 5) { secretTapCount = 0; document.getElementById(auth.currentUser ? "adminConsoleModal" : "adminAuthModal").classList.add("open"); }
     });
-
-    async function adminLogin() {
-      const email = document.getElementById("adminEmail").value.trim();
-      const pass = document.getElementById("adminPass").value;
-      const msg = document.getElementById("adminAuthMsg");
-      msg.textContent = "";
-      try {
-        await auth.signInWithEmailAndPassword(email, pass);
-        closeModal("adminAuthModal");
-        document.getElementById("adminConsoleModal").classList.add("open");
-        refreshCertificateDownloadAccess();
-      } catch (err) {
-        msg.textContent = err?.message || "Sign in failed.";
-      }
-    }
-
-    function adminLogout() {
-      auth.signOut();
-      closeModal("adminConsoleModal");
-      refreshCertificateDownloadAccess();
-    }
-
+    async function adminLogin() { await auth.signInWithEmailAndPassword(document.getElementById("adminEmail").value.trim(), document.getElementById("adminPass").value); closeModal("adminAuthModal"); document.getElementById("adminConsoleModal").classList.add("open"); }
+    function adminLogout() { auth.signOut(); closeModal("adminConsoleModal"); }
     async function approveOrder(orderId) {
-      const o = ordersState[orderId];
-      if (!o) return;
-      const normCardId = normalizeCardCode(o.cardId) || o.cardId;
-      await db.ref(`orders/${orderId}`).update({ cardId: normCardId, status: "sold", approvedAt: Date.now() });
-      await db.ref(`editions/${normCardId}/${o.serial}`).update({
-        status: "sold",
-        orderId,
-        buyerName: o.buyerName || "Verified Collector"
-      });
-      await db.ref(`registry/${orderId}`).set({
-        orderId,
-        cardId: normCardId,
-        serial: `${o.serial} / ${o.supply}`,
-        buyerName: o.buyerName || "Verified Collector",
-        date: new Date().toISOString().slice(0, 10),
-        verified: true
-      });
+      const o = ordersState[orderId]; if (!o) return;
+      await db.ref(`orders/${orderId}`).update({ status: "sold", approvedAt: Date.now() });
+      await db.ref(`editions/${o.cardId}/${o.serial}`).update({ status: "sold", orderId, buyerName: o.buyerName });
+      await db.ref(`registry/${orderId}`).set({ orderId, cardId: o.cardId, serial: `${o.serial}/${o.supply}`, buyerName: o.buyerName, date: new Date().toISOString().slice(0, 10), verified: true });
     }
 
-    function renderRegistry(regObj) {
-      registryState = regObj || {};
-      const tbody = document.getElementById("registryBody");
+    db.ref("editions").on("value", s => { editionsState = s.val() || {}; renderCards(); });
+    db.ref("registry").on("value", s => {
+      registryState = s.val() || {};
       const rows = Object.values(registryState).reverse();
-      tbody.innerHTML = rows.length ? rows.map(r => {
-        const safeName = encodeURIComponent(String(r.buyerName || "Collector"));
-        const normCardId = normalizeCardCode(r.cardId) || r.cardId;
-        return `
-          <tr>
-            <td>${escapeHtml(normCardId)}</td>
-            <td>${escapeHtml(r.serial)}</td>
-            <td><button type="button" class="owner-link" onclick="openCollectorVault('${safeName}')">${escapeHtml(r.buyerName)}</button></td>
-            <td>${maskOrderId(r.orderId)}</td>
-            <td>${escapeHtml(r.date)}</td>
-          </tr>
-        `;
-      }).join("") : `<tr><td colspan="5" class="meta">No verified owners yet.</td></tr>`;
-    }
-
-    function renderOrders() {
-      const tbody = document.getElementById("ordersBody");
-      const rows = Object.values(ordersState).reverse();
-      tbody.innerHTML = rows.map(o => {
-        const normCardId = normalizeCardCode(o.cardId) || o.cardId;
-        return `
-          <tr>
-            <td>${escapeHtml(o.orderId)}</td>
-            <td>${escapeHtml(normCardId)} #${escapeHtml(o.serial)}/${escapeHtml(o.supply)}</td>
-            <td>${escapeHtml(o.method)}</td>
-            <td>${escapeHtml(o.txId || "-")}</td>
-            <td>${escapeHtml(o.buyerName || "-")}</td>
-            <td>${escapeHtml(o.status)}</td>
-            <td>${o.status !== "sold" ? `<button class="primary" onclick="approveOrder('${escapeHtml(o.orderId)}')">Approve</button>` : "Approved"}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    async function migrateLegacyCardCodesIfNeeded() {
-      if (legacyMigrationDone || !auth.currentUser) return;
-      legacyMigrationDone = true;
-
-      for (const [oldCode, newCode] of Object.entries(LEGACY_CARD_CODE_MAP)) {
-        try {
-          const edSnap = await db.ref(`editions/${oldCode}`).get();
-          if (edSnap.exists()) {
-            const oldEd = edSnap.val() || {};
-            const newEdSnap = await db.ref(`editions/${newCode}`).get();
-            const mergedEd = { ...(newEdSnap.val() || {}), ...oldEd };
-            await db.ref(`editions/${newCode}`).set(mergedEd);
-            await db.ref(`editions/${oldCode}`).remove();
-          }
-
-          const revSnap = await db.ref(`reviews/cards/${oldCode}`).get();
-          if (revSnap.exists()) {
-            const oldRev = revSnap.val() || {};
-            const newRevSnap = await db.ref(`reviews/cards/${newCode}`).get();
-            const mergedRev = { ...(newRevSnap.val() || {}), ...oldRev };
-            await db.ref(`reviews/cards/${newCode}`).set(mergedRev);
-            await db.ref(`reviews/cards/${oldCode}`).remove();
-          }
-        } catch (_) {}
-      }
-
-      try {
-        const regSnap = await db.ref("registry").get();
-        if (regSnap.exists()) {
-          const reg = regSnap.val() || {};
-          for (const [orderId, rec] of Object.entries(reg)) {
-            if (rec && LEGACY_CARD_CODE_MAP[rec.cardId]) {
-              await db.ref(`registry/${orderId}/cardId`).set(LEGACY_CARD_CODE_MAP[rec.cardId]);
-            }
-          }
-        }
-      } catch (_) {}
-    }
-
-    db.ref("editions").on("value", snap => {
-      const raw = snap.val() || {};
-      const normalized = {};
-      Object.entries(raw).forEach(([cardId, map]) => {
-        const normId = normalizeCardCode(cardId) || cardId;
-        normalized[normId] = { ...(normalized[normId] || {}), ...(map || {}) };
-      });
-      editionsState = normalized;
-      renderCards();
+      document.getElementById("registryBody").innerHTML = rows.length ? rows.map(r => `<tr><td>${escapeHtml(r.cardId)}</td><td>${escapeHtml(r.serial)}</td><td><button type="button" class="owner-link" onclick="openCollectorVault('${encodeURIComponent(r.buyerName)}')">${escapeHtml(r.buyerName)}</button></td><td>${maskOrderId(r.orderId)}</td><td>${escapeHtml(r.date)}</td></tr>`).join("") : `<tr><td colspan="5" class="meta">No verified licenses yet.</td></tr>`;
     });
-
-    db.ref("registry").on("value", snap => renderRegistry(snap.val() || {}));
-
-    db.ref("reviews/site").on("value", snap => {
-      const remote = snap.val() || {};
-      siteReviewsState = { ...siteReviewsState, ...remote };
-      saveLocalReviewsCache();
-      renderSiteReviews();
-    });
-
-    db.ref("reviews/cards").on("value", snap => {
-      const remote = snap.val() || {};
-      Object.entries(remote).forEach(([cardId, map]) => {
-        const normId = normalizeCardCode(cardId) || cardId;
-        cardReviewsState[normId] = { ...(cardReviewsState[normId] || {}), ...(map || {}) };
-      });
-      saveLocalReviewsCache();
-      renderCards();
-    });
-
+    db.ref("reviews/site").on("value", s => { siteReviewsState = { ...siteReviewsState, ...(s.val() || {}) }; renderSiteReviews(); });
+    db.ref("reviews/cards").on("value", s => { cardReviewsState = { ...cardReviewsState, ...(s.val() || {}) }; renderCards(); });
     auth.onAuthStateChanged(user => {
-      const isAdmin = !!user;
-      if (!isAdmin) closeModal("adminConsoleModal");
-      refreshCertificateDownloadAccess();
-      if (isAdmin) {
-        migrateLegacyCardCodesIfNeeded();
-        db.ref("orders").on("value", snap => {
-          ordersState = snap.val() || {};
-          renderOrders();
+      if (user) {
+        db.ref("orders").on("value", s => {
+          ordersState = s.val() || {};
+          document.getElementById("ordersBody").innerHTML = Object.values(ordersState).reverse().map(o => `<tr><td>${escapeHtml(o.orderId)}</td><td>${escapeHtml(o.cardId)} #${o.serial}</td><td>${escapeHtml(o.method)}</td><td>${escapeHtml(o.txId)}</td><td>${escapeHtml(o.buyerName)}</td><td>${escapeHtml(o.status)}</td><td>${o.status !== "sold" ? `<button class="primary" onclick="approveOrder('${escapeHtml(o.orderId)}')">Approve</button>` : "Approved"}</td></tr>`).join("");
         });
       }
     });
 
-    loadLocalReviewsCache();
     renderCards();
     renderSiteReviews();
-    restoreCheckoutDraft();
     document.getElementById("footerYear").textContent = new Date().getFullYear();
   </script>
 </body>
