@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CARDVAULTED — Motion FX Packs</title>
+  <title>CARDVAULTED — Original Anime Wallpaper Packs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
@@ -31,30 +31,20 @@
     }
 
     .ticker-bar {
-      width: 100%;
-      overflow: hidden;
+      width: 100%; overflow: hidden;
       background: linear-gradient(90deg, rgba(212,175,55,0.08), rgba(212,175,55,0.18), rgba(212,175,55,0.08));
       border-bottom: 1px solid rgba(212,175,55,0.28);
-      padding: 7px 0;
-      position: relative;
+      padding: 7px 0; position: relative;
     }
     .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: slowMarquee 28s linear infinite;
-      will-change: transform;
+      display: flex; width: max-content;
+      animation: slowMarquee 28s linear infinite; will-change: transform;
     }
     .ticker-bar:hover .ticker-track { animation-play-state: paused; }
     .ticker-item {
-      white-space: nowrap;
-      padding: 0 28px;
-      font-size: .82rem;
-      letter-spacing: .06em;
-      color: #fff4b8;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      white-space: nowrap; padding: 0 28px; font-size: .82rem;
+      letter-spacing: .06em; color: #fff4b8; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px;
     }
     .ticker-dot { color: var(--gold); font-size: .9rem; }
     @keyframes slowMarquee {
@@ -63,27 +53,15 @@
     }
 
     .nav-btns {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(140px, 1fr));
-      gap: 12px;
-      width: 100%;
-      max-width: 680px;
+      display: grid; grid-template-columns: repeat(2, minmax(140px, 1fr));
+      gap: 12px; width: 100%; max-width: 680px;
     }
     @media (min-width: 640px) {
-      .nav-btns {
-        grid-template-columns: repeat(4, minmax(145px, 1fr));
-        gap: 14px;
-      }
+      .nav-btns { grid-template-columns: repeat(4, minmax(145px, 1fr)); gap: 14px; }
     }
     .nav-btns button {
-      height: 40px;
-      padding: 0 12px;
-      font-size: .84rem;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
+      height: 40px; padding: 0 12px; font-size: .84rem; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; width: 100%;
     }
     button, input, select, textarea {
       border-radius: 10px; border: 1px solid var(--border);
@@ -106,31 +84,34 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       overflow: hidden; display: flex; flex-direction: column;
     }
-    .card-media { position: relative; overflow: hidden; cursor: pointer; }
-    .card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
-    .fx-chip {
-      position: absolute; bottom: 10px; right: 10px;
-      background: rgba(11,13,18,.84);
-      border: 1px solid rgba(212,175,55,.7);
-      color: #fff4b8;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: .74rem;
-      font-weight: 700;
+    .card-media { position: relative; overflow: hidden; cursor: pointer; background: #07080c; }
+    .card img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; transition: filter .25s ease, contrast .25s ease; }
+    .card img.mode-amoled { filter: contrast(1.28) brightness(0.76) saturate(1.12); }
+    .mode-pill-bar {
+      position: absolute; bottom: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      pointer-events: none;
+    }
+    .mode-toggle-mini {
+      pointer-events: auto;
+      background: rgba(11,13,18,.88); border: 1px solid rgba(212,175,55,.65);
+      color: #fff4b8; padding: 4px 9px; border-radius: 999px; font-size: .72rem;
       backdrop-filter: blur(6px);
     }
     .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .badges-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .75rem; font-weight: 700; width: fit-content; }
-    .badge.Standard { background: rgba(34,211,238,.15); color: var(--rare); border: 1px solid rgba(34,211,238,.4); }
-    .badge.Pro { background: rgba(245,158,11,.15); color: var(--leg); border: 1px solid rgba(245,158,11,.4); }
+    .badge.Starter { background: rgba(34,211,238,.15); color: var(--rare); border: 1px solid rgba(34,211,238,.4); }
+    .badge.Bundle { background: rgba(245,158,11,.15); color: var(--leg); border: 1px solid rgba(245,158,11,.4); }
     .badge.Cat { background: rgba(212,175,55,.12); color: #f2cb68; border: 1px solid rgba(212,175,55,.3); }
+    .badge.Unlim { background: rgba(16,185,129,.12); color: #6ee7b7; border: 1px solid rgba(16,185,129,.35); }
     .meta { color: var(--muted); font-size: .85rem; }
     .price { font-weight: 800; color: var(--gold); font-size: 1rem; }
     .row { display: flex; gap: 8px; margin-top: auto; }
     .section { margin-top: 28px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
     table { width: 100%; border-collapse: collapse; font-size: .85rem; }
     th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0,0,0,.8);
       display: none; align-items: center; justify-content: center; padding: 14px; z-index: 1050;
@@ -141,8 +122,7 @@
     .modal {
       width: 100%; max-width: 480px; background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
-      max-height: 92dvh; overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,.65);
+      max-height: 92dvh; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.65);
     }
     .modal.modal-wide { max-width: 860px; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -153,67 +133,21 @@
     .ok { color: var(--ok); font-weight: 700; }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
-    /* Motion Preview Stage */
-    .fx-stage {
-      position: relative;
-      width: min(320px, 82vw);
-      aspect-ratio: 9 / 13;
-      margin: 0 auto;
-      background: #0e1118;
-      border-radius: 16px;
-      border: 1px solid rgba(212,175,55,.65);
-      overflow: hidden;
+    /* Phone Lock / AMOLED Preview Stage */
+    .phone-stage {
+      position: relative; width: min(290px, 78vw); aspect-ratio: 9 / 19.5;
+      margin: 0 auto; border-radius: 26px; border: 2px solid rgba(212,175,55,.7);
+      overflow: hidden; background: #050608;
     }
-    .fx-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .fx-gold-flash {
-      position: absolute; inset: 0; pointer-events: none; opacity: 0;
-      background: radial-gradient(circle at 50% 50%, #fff7cc 0%, #d4af37 35%, rgba(212,175,55,0) 75%);
-      mix-blend-mode: screen;
+    .phone-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .phone-stage.amoled img { filter: contrast(1.28) brightness(0.76) saturate(1.12); }
+    .phone-clock {
+      position: absolute; top: 14%; left: 0; right: 0; text-align: center;
+      color: rgba(255,255,255,.92); text-shadow: 0 2px 14px rgba(0,0,0,.75);
+      pointer-events: none;
     }
-    .fx-stage.run-gold .fx-gold-flash { animation: goldFlashAnim .85s ease-out forwards; }
-    @keyframes goldFlashAnim {
-      0% { opacity: 0; transform: scale(.7); }
-      25% { opacity: 1; transform: scale(1.15); }
-      100% { opacity: 0; transform: scale(1.6); }
-    }
-    .fx-shutter-top, .fx-shutter-bottom {
-      position: absolute; left: 0; right: 0; height: 52%; background: #0b0d12; pointer-events: none; z-index: 5;
-    }
-    .fx-shutter-top { top: 0; transform: translateY(-102%); border-bottom: 2px solid #d4af37; }
-    .fx-shutter-bottom { bottom: 0; transform: translateY(102%); border-top: 2px solid #d4af37; }
-    .fx-stage.run-shutter .fx-shutter-top { animation: shutterTop .9s cubic-bezier(.77,0,.18,1) forwards; }
-    .fx-stage.run-shutter .fx-shutter-bottom { animation: shutterBottom .9s cubic-bezier(.77,0,.18,1) forwards; }
-    @keyframes shutterTop {
-      0% { transform: translateY(-102%); }
-      42% { transform: translateY(0%); }
-      58% { transform: translateY(0%); }
-      100% { transform: translateY(-102%); }
-    }
-    @keyframes shutterBottom {
-      0% { transform: translateY(102%); }
-      42% { transform: translateY(0%); }
-      58% { transform: translateY(0%); }
-      100% { transform: translateY(102%); }
-    }
-    .fx-stage.run-impact .fx-scene { animation: impactShake .65s cubic-bezier(.36,.07,.19,.97) both; }
-    .fx-chroma {
-      position: absolute; inset: 0; pointer-events: none; opacity: 0;
-      box-shadow: inset 0 0 60px rgba(212,175,55,.65), inset 0 0 25px rgba(34,211,238,.45);
-    }
-    .fx-stage.run-impact .fx-chroma { animation: chromaPulse .65s ease-out forwards; }
-    @keyframes impactShake {
-      0% { transform: scale(1) translate(0,0); }
-      15% { transform: scale(1.12) translate(-6px,4px); filter: brightness(1.3); }
-      30% { transform: scale(1.08) translate(6px,-4px); }
-      45% { transform: scale(1.1) translate(-4px,-2px); }
-      60% { transform: scale(1.04) translate(3px,2px); }
-      100% { transform: scale(1) translate(0,0); filter: brightness(1); }
-    }
-    @keyframes chromaPulse {
-      0% { opacity: 0; }
-      20% { opacity: 1; }
-      100% { opacity: 0; }
-    }
+    .phone-clock .time { font-size: 2.3rem; font-weight: 700; letter-spacing: .04em; line-height: 1; }
+    .phone-clock .date { font-size: .78rem; color: #fff4b8; margin-top: 4px; }
 
     .short-steps, .policy-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.55; }
     .short-steps b, .policy-list b { color: #fff4b8; }
@@ -241,19 +175,12 @@
     .brand-stack { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .brand-title-row { display: inline-flex; align-items: center; justify-content: center; gap: clamp(8px, 2.6vw, 16px); max-width: 100%; }
     .brand-name {
-      margin: 0;
-      font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
-      font-size: clamp(1.25rem, 4.8vw, 2.35rem);
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      line-height: 1.12;
+      margin: 0; font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+      font-size: clamp(1.25rem, 4.8vw, 2.35rem); font-weight: 900; letter-spacing: 0.12em; line-height: 1.12;
       text-transform: uppercase;
       background: linear-gradient(180deg, #fff7cc 0%, #f2cb68 32%, #cf9428 68%, #8d5a10 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 8px rgba(212,155,47,.42));
-      cursor: default;
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(212,155,47,.42)); cursor: default;
     }
     .brand-star { width: clamp(20px, 5vw, 30px); height: clamp(20px, 5vw, 30px); flex-shrink: 0; }
     .brand-subtitle { margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: clamp(0.52rem, 1.75vw, 0.76rem); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #ffffff; }
@@ -278,12 +205,12 @@
             <path fill="url(#goldStarR)" d="M32 2 L38 25 L62 32 L38 39 L32 62 L26 39 L2 32 L26 25 Z"/>
           </svg>
         </div>
-        <p class="brand-subtitle">SIGNATURE MOTION &amp; TRANSITION PACKS</p>
+        <p class="brand-subtitle">ORIGINAL ANIME WALLPAPER PACKS • FROM $0.99</p>
       </div>
     </div>
 
     <div class="nav-btns">
-      <button onclick="openVerifyModal()">Verify / License</button>
+      <button onclick="openVerifyModal()">Verify / Receipt</button>
       <button onclick="openHowItWorksModal()">How It Works<span class="q-red">?</span></button>
       <button onclick="openRefundPolicyModal()">Refund Policy</button>
       <button onclick="openSiteRatingModal()">Rate Site ★</button>
@@ -292,10 +219,10 @@
 
   <div class="ticker-bar">
     <div class="ticker-track">
-      <span class="ticker-item"><span class="ticker-dot">✦</span> Branded Reels &amp; TikTok motion packs — Test live before you buy.</span>
-      <span class="ticker-item"><span class="ticker-dot">✦</span> Numbered creator licenses — Verified in the Public Registry.</span>
-      <span class="ticker-item"><span class="ticker-dot">✦</span> Branded Reels &amp; TikTok motion packs — Test live before you buy.</span>
-      <span class="ticker-item"><span class="ticker-dot">✦</span> Numbered creator licenses — Verified in the Public Registry.</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> 100% Original Characters — Zero copyright, unlimited stock from $0.99.</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Includes Lock Screen + AMOLED variants for crisp phone displays.</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> 100% Original Characters — Zero copyright, unlimited stock from $0.99.</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Includes Lock Screen + AMOLED variants for crisp phone displays.</span>
     </div>
   </div>
 
@@ -303,30 +230,31 @@
     <div class="filters-group">
       <div class="filters" id="categoryFilters">
         <button class="active" data-cat="ALL" onclick="setCategory('ALL', this)">All</button>
-        <button data-cat="Transitions" onclick="setCategory('Transitions', this)">Transitions</button>
-        <button data-cat="Kinetic" onclick="setCategory('Kinetic', this)">Kinetic</button>
-        <button data-cat="Overlays" onclick="setCategory('Overlays', this)">Overlays</button>
+        <button data-cat="Characters" onclick="setCategory('Characters', this)">Characters</button>
+        <button data-cat="Animals" onclick="setCategory('Animals', this)">Animals</button>
+        <button data-cat="Worlds" onclick="setCategory('Worlds', this)">Worlds</button>
+        <button data-cat="Minimal" onclick="setCategory('Minimal', this)">Minimal</button>
       </div>
 
       <div class="filters" id="tierFilters">
-        <button class="active" data-filter="ALL" onclick="setFilter('ALL', this)">All Tiers</button>
-        <button data-filter="Standard" onclick="setFilter('Standard', this)">Standard</button>
-        <button data-filter="Pro" onclick="setFilter('Pro', this)">Pro</button>
+        <button class="active" data-filter="ALL" onclick="setFilter('ALL', this)">All Packs</button>
+        <button data-filter="Starter" onclick="setFilter('Starter', this)">Starter ($0.99+)</button>
+        <button data-filter="Bundle" onclick="setFilter('Bundle', this)">Bundles</button>
       </div>
     </div>
 
     <div id="cardsGrid" class="grid"></div>
 
     <section class="section">
-      <h3 style="margin-top:0">Public License Registry</h3>
-      <div class="meta" style="margin-bottom:10px;">Click any verified licensee name to view their Vault &amp; certificates.</div>
+      <h3 style="margin-top:0">Public Order &amp; License Registry</h3>
+      <div class="meta" style="margin-bottom:10px;">Click any buyer name to view their Vault &amp; receipts.</div>
       <div style="overflow:auto">
         <table>
           <thead>
             <tr>
               <th>Pack</th>
-              <th>License #</th>
-              <th>Licensee</th>
+              <th>Type</th>
+              <th>Buyer</th>
               <th>Order</th>
               <th>Date</th>
             </tr>
@@ -339,7 +267,7 @@
     <section class="section">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
         <div>
-          <h3 style="margin:0">Public Creator Reviews</h3>
+          <h3 style="margin:0">Public Buyer Reviews</h3>
           <div id="siteRatingSummary" class="meta">No site ratings yet.</div>
         </div>
         <button type="button" onclick="openSiteRatingModal()">Leave a Review</button>
@@ -350,34 +278,31 @@
 
   <footer class="site-footer">
     <div class="footer-brand">CARDVAULTED</div>
-    <p class="footer-copy">&copy; <span id="footerYear">2026</span> CARDVAULTED. All rights reserved.</p>
+    <p class="footer-copy">&copy; <span id="footerYear">2026</span> CARDVAULTED. Original anime packs — Unlimited availability.</p>
   </footer>
 
-  <!-- Live Motion Preview Modal -->
-  <div id="motionModal" class="modal-bg" onclick="if(event.target===this) closeModal('motionModal')">
+  <!-- Lock / AMOLED Phone Preview Modal -->
+  <div id="previewModal" class="modal-bg" onclick="if(event.target===this) closeModal('previewModal')">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="motionTitle" style="margin:0; color:#fff4b8;">Motion Preview</h3>
-        <button onclick="closeModal('motionModal')">✕</button>
+        <h3 id="previewTitle" style="margin:0; color:#fff4b8;">Phone Preview</h3>
+        <button onclick="closeModal('previewModal')">✕</button>
       </div>
       <div class="modal-body">
-        <div id="fxStage" class="fx-stage">
-          <img id="fxSceneImg" class="fx-scene" src="assets/iron.jpg" alt="Preview Scene" />
-          <div class="fx-gold-flash"></div>
-          <div class="fx-shutter-top"></div>
-          <div class="fx-shutter-bottom"></div>
-          <div class="fx-chroma"></div>
+        <div id="phoneStage" class="phone-stage">
+          <img id="phonePreviewImg" src="assets/iron.jpg" alt="Wallpaper Preview" />
+          <div class="phone-clock">
+            <div class="time">09:41</div>
+            <div class="date">LOCK SCREEN SAFE ZONE</div>
+          </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="primary" style="flex:1" onclick="triggerActiveFx()">Replay Effect</button>
-          <label style="flex:1; display:flex; align-items:center; justify-content:center; padding:9px; border:1px solid var(--border); border-radius:10px; background:#1b2130; font-size:.82rem; cursor:pointer;">
-            Test My Photo
-            <input type="file" accept="image/*" style="display:none" onchange="handleCustomScene(event)" />
-          </label>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btnLockMode" class="primary" style="flex:1" onclick="setPreviewMode('lock')">Lock Mode</button>
+          <button type="button" id="btnAmoledMode" style="flex:1" onclick="setPreviewMode('amoled')">AMOLED Mode</button>
         </div>
       </div>
       <div class="modal-footer">
-        <div id="motionDeliverableNote" class="policy-note">Includes MP4/Overlay pack + SFX notes upon approval.</div>
+        <div id="previewPackDetails" class="policy-note">Includes high-res phone wallpapers + AMOLED variants.</div>
       </div>
     </div>
   </div>
@@ -398,7 +323,7 @@
   <div id="adminConsoleModal" class="modal-bg" onclick="if(event.target===this) closeModal('adminConsoleModal')">
     <div class="modal modal-wide">
       <div class="modal-header" style="flex-wrap:wrap;">
-        <h3 style="margin:0; color:#fff4b8;">Admin Console (Approvals)</h3>
+        <h3 style="margin:0; color:#fff4b8;">Admin Console (Pack Approvals)</h3>
         <div style="display:flex; gap:8px; align-items:center;">
           <span class="ok">Authenticated as Admin</span>
           <button type="button" onclick="adminLogout()">Sign Out</button>
@@ -407,7 +332,7 @@
       </div>
       <div class="modal-body" style="overflow:auto">
         <table>
-          <thead><tr><th>Order</th><th>Pack</th><th>Method</th><th>TxID</th><th>Licensee</th><th>Status</th><th>Action</th></tr></thead>
+          <thead><tr><th>Order</th><th>Pack</th><th>Method</th><th>TxID</th><th>Buyer</th><th>Status</th><th>Action</th></tr></thead>
           <tbody id="ordersBody"></tbody>
         </table>
       </div>
@@ -421,9 +346,9 @@
       <div class="modal-body">
         <div class="box">
           <ol class="short-steps">
-            <li><b>Preview &amp; Pick:</b> Test any motion pack live, then tap <b>Buy Pack</b> and pay via Binance Pay or Skrill.</li>
-            <li><b>Claim License:</b> Enter your creator name/handle and TxID to reserve your license slot.</li>
-            <li><b>Verify &amp; Unlock:</b> After approval (max 24h), your certificate and license ID appear in the registry.</li>
+            <li><b>Preview &amp; Pick:</b> Test Lock/AMOLED view, then tap <b>Buy Pack</b> (unlimited stock from $0.99).</li>
+            <li><b>Submit Payment:</b> Pay via Binance Pay or Skrill and paste your TxID.</li>
+            <li><b>Verify &amp; Unlock:</b> After approval, verify your Order ID to view &amp; unlock your receipt.</li>
           </ol>
         </div>
       </div>
@@ -437,8 +362,8 @@
       <div class="modal-body">
         <div class="box">
           <ol class="policy-list">
-            <li><b>Final After Approval:</b> Digital motion licenses are final once approved and registered.</li>
-            <li><b>Eligible Refunds:</b> Unapproved past 24h, sold-out concurrency conflict, or verified platform error.</li>
+            <li><b>Final After Approval:</b> Digital wallpaper packs are final once approved and registered.</li>
+            <li><b>Eligible Refunds:</b> Unapproved past 24h or verified delivery error.</li>
           </ol>
         </div>
       </div>
@@ -486,7 +411,7 @@
           <option value="SKRILL">Skrill</option>
         </select>
         <div id="payBox" class="box"></div>
-        <input id="buyerName" maxlength="60" placeholder="Licensee name or handle" oninput="persistCheckoutDraft()" />
+        <input id="buyerName" maxlength="60" placeholder="Buyer name or handle" oninput="persistCheckoutDraft()" />
         <input id="txIdInput" maxlength="120" placeholder="Paste TxID / Transaction ID" oninput="persistCheckoutDraft()" />
         <div class="owner-claim-box">
           <div class="meta">Pack Rating (optional)</div>
@@ -511,7 +436,7 @@
 
   <div id="verifyModal" class="modal-bg" onclick="if(event.target===this) closeModal('verifyModal')">
     <div class="modal">
-      <div class="modal-header"><h3 style="margin:0">Verify License &amp; Certificate</h3><button onclick="closeModal('verifyModal')">✕</button></div>
+      <div class="modal-header"><h3 style="margin:0">Verify Order &amp; Receipt</h3><button onclick="closeModal('verifyModal')">✕</button></div>
       <div class="modal-body">
         <input id="verifyOrderId" placeholder="Enter order ID (e.g. ORD-123456)" />
         <button class="primary" onclick="checkOrder()">Check Status</button>
@@ -520,9 +445,9 @@
           <canvas id="certCanvas" class="cert-canvas" width="1200" height="720"></canvas>
           <div class="owner-claim-box">
             <div id="certAccessStatus" class="meta">Public Preview Mode</div>
-            <input id="ownerVerifyInput" type="text" placeholder="Confirm licensee name to unlock PNG" oninput="refreshCertificateDownloadAccess()" />
+            <input id="ownerVerifyInput" type="text" placeholder="Confirm buyer name to unlock PNG" oninput="refreshCertificateDownloadAccess()" />
           </div>
-          <button id="downloadCertBtn" type="button" class="primary" onclick="downloadCertificate()" disabled>Download Certificate (Owner Only)</button>
+          <button id="downloadCertBtn" type="button" class="primary" onclick="downloadCertificate()" disabled>Download Receipt (Owner Only)</button>
         </div>
       </div>
     </div>
@@ -530,7 +455,7 @@
 
   <div id="collectorModal" class="modal-bg" onclick="if(event.target===this) closeModal('collectorModal')">
     <div class="modal">
-      <div class="modal-header"><h3 id="collectorTitle" style="margin:0; color:#fff4b8;">Creator Vault</h3><button onclick="closeModal('collectorModal')">✕</button></div>
+      <div class="modal-header"><h3 id="collectorTitle" style="margin:0; color:#fff4b8;">Buyer Vault</h3><button onclick="closeModal('collectorModal')">✕</button></div>
       <div id="collectorSummary" class="meta"></div>
       <div class="modal-body"><div id="collectorList" style="display:flex; flex-direction:column; gap:8px;"></div></div>
     </div>
@@ -538,7 +463,7 @@
 
   <div id="confirmModal" class="modal-bg" onclick="if(event.target===this) closeConfirmModal()">
     <div class="modal">
-      <div class="modal-header"><h3 id="confirmTitle" style="margin:0; color:#fff4b8;">License Reserved</h3><button onclick="closeConfirmModal()">✕</button></div>
+      <div class="modal-header"><h3 id="confirmTitle" style="margin:0; color:#fff4b8;">Order Submitted</h3><button onclick="closeConfirmModal()">✕</button></div>
       <div class="modal-body"><div id="confirmBody" class="box"></div></div>
       <div class="modal-footer" style="flex-direction:row; justify-content:flex-end;">
         <button type="button" onclick="copyLastOrderId(this)">Copy Order ID</button>
@@ -566,23 +491,23 @@
     const NOTIFY_WORKER_URL = "https://notify.cardvaulted.shop";
     const DRAFT_STORAGE_KEY = "cv_checkout_draft_v1";
     const OWNED_ORDERS_KEY = "cv_owned_orders_v1";
-    const LOCAL_REVIEWS_KEY = "cv_reviews_cache_v1";
     const ANTI_SPAM_REGEX = /https?:\/\/|www\.|<|>/i;
 
+    // 100% Original Anime Wallpaper Packs (No temples, no religion, no crosses, unlimited stock)
     const CATALOG = [
-      { id: "FX-0001", name: "Gold Flash Transition Pack", category: "Transitions", tier: "Standard", supply: 100, priceUsdt: 7.99, previewUrl: "assets/iron.jpg", fxClass: "run-gold", deliverable: "Gold Flash Overlay + SFX guide" },
-      { id: "FX-0002", name: "Shutter Wipe Cinema Pack", category: "Kinetic", tier: "Pro", supply: 50, priceUsdt: 14.99, previewUrl: "assets/glass.jpg", fxClass: "run-shutter", deliverable: "Dual Shutter Wipe + CapCut/Premiere notes" },
-      { id: "FX-0003", name: "Kinetic Impact Shake Pack", category: "Overlays", tier: "Pro", supply: 50, priceUsdt: 12.99, previewUrl: "assets/iron.jpg", fxClass: "run-impact", deliverable: "Impact Zoom + Chromatic Edge Pack" }
+      { id: "WP-0001", name: "Vanguard OC Starter", category: "Characters", tier: "Starter", count: 6, priceUsdt: 0.99, previewUrl: "assets/iron.jpg", note: "6 original OC wallpapers + AMOLED variants" },
+      { id: "WP-0002", name: "Spirit Companions Pack", category: "Animals", tier: "Starter", count: 6, priceUsdt: 0.99, previewUrl: "assets/glass.jpg", note: "6 anime wolves, crows & foxes + AMOLED" },
+      { id: "WP-0003", name: "Neon Horizons Bundle", category: "Worlds", tier: "Bundle", count: 14, priceUsdt: 2.49, previewUrl: "assets/iron.jpg", note: "14 futuristic cities & rain streets (no temples)" },
+      { id: "WP-0004", name: "Gold Sigil Minimal Pack", category: "Minimal", tier: "Starter", count: 8, priceUsdt: 1.49, previewUrl: "assets/glass.jpg", note: "8 clean geometric crests for lock screens" }
     ];
 
     let currentFilter = "ALL";
     let currentCategory = "ALL";
+    let cardModes = {};
     let activeCard = null;
-    let activeFxCard = null;
     let activeOrderId = null;
     let lastSubmittedOrderId = null;
     let activeCertRecord = null;
-    let editionsState = {};
     let ordersState = {};
     let registryState = {};
     let siteReviewsState = {};
@@ -612,30 +537,27 @@
       } catch (_) { return 0; }
     }
 
-    function openMotionModal(packId) {
+    function toggleCardMode(packId, ev) {
+      if (ev) ev.stopPropagation();
+      cardModes[packId] = cardModes[packId] === "amoled" ? "lock" : "amoled";
+      renderCards();
+    }
+
+    function openPreviewModal(packId) {
       const pack = CATALOG.find(c => c.id === packId);
       if (!pack) return;
-      activeFxCard = pack;
-      document.getElementById("motionTitle").textContent = `${pack.id} — ${pack.name}`;
-      document.getElementById("fxSceneImg").src = pack.previewUrl;
-      document.getElementById("motionDeliverableNote").textContent = `Deliverable: ${pack.deliverable}.`;
-      document.getElementById("motionModal").classList.add("open");
-      triggerActiveFx();
+      document.getElementById("previewTitle").textContent = `${pack.id} — ${pack.name}`;
+      document.getElementById("phonePreviewImg").src = pack.previewUrl;
+      document.getElementById("previewPackDetails").textContent = pack.note;
+      setPreviewMode(cardModes[packId] || "lock");
+      document.getElementById("previewModal").classList.add("open");
     }
 
-    function triggerActiveFx() {
-      if (!activeFxCard) return;
-      const stage = document.getElementById("fxStage");
-      stage.classList.remove("run-gold", "run-shutter", "run-impact");
-      void stage.offsetWidth;
-      stage.classList.add(activeFxCard.fxClass);
-    }
-
-    function handleCustomScene(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      document.getElementById("fxSceneImg").src = URL.createObjectURL(file);
-      triggerActiveFx();
+    function setPreviewMode(mode) {
+      const stage = document.getElementById("phoneStage");
+      stage.classList.toggle("amoled", mode === "amoled");
+      document.getElementById("btnLockMode").classList.toggle("primary", mode === "lock");
+      document.getElementById("btnAmoledMode").classList.toggle("primary", mode === "amoled");
     }
 
     function setFilter(filter, btn) {
@@ -651,25 +573,8 @@
       renderCards();
     }
 
-    function getSoldOrHeldSet(cardId) {
-      const map = editionsState[cardId] || {};
-      const taken = new Set();
-      Object.entries(map).forEach(([serial, info]) => {
-        if (info && (info.status === "sold" || info.status === "reserved" || info.status === "verifying")) {
-          taken.add(Number(serial));
-        }
-      });
-      return taken;
-    }
-
-    function findNextAvailableSerial(cardId, supply) {
-      const taken = getSoldOrHeldSet(cardId);
-      for (let i = 1; i <= supply; i++) if (!taken.has(i)) return i;
-      return null;
-    }
-
-    function getCardRatingStats(cardId) {
-      const list = Object.values(cardReviewsState[cardId] || {}).filter(r => r && Number(r.rating) >= 1);
+    function getCardRatingStats(packId) {
+      const list = Object.values(cardReviewsState[packId] || {}).filter(r => r && Number(r.rating) >= 1);
       if (!list.length) return { avg: null, count: 0, list: [] };
       const sum = list.reduce((acc, r) => acc + Number(r.rating), 0);
       return { avg: (sum / list.length).toFixed(1), count: list.length, list };
@@ -679,31 +584,34 @@
       const grid = document.getElementById("cardsGrid");
       const list = CATALOG.filter(c => (currentFilter === "ALL" || c.tier === currentFilter) && (currentCategory === "ALL" || c.category === currentCategory));
       grid.innerHTML = list.map(pack => {
-        const remaining = Math.max(0, pack.supply - getSoldOrHeldSet(pack.id).size);
+        const mode = cardModes[pack.id] || "lock";
         const stats = getCardRatingStats(pack.id);
         return `
           <article class="card">
-            <div class="card-media" onclick="openMotionModal('${pack.id}')">
-              <img src="${pack.previewUrl}" alt="${pack.name}" />
-              <span class="fx-chip">▶ Live FX</span>
+            <div class="card-media" onclick="openPreviewModal('${pack.id}')">
+              <img class="${mode === "amoled" ? "mode-amoled" : ""}" src="${pack.previewUrl}" alt="${pack.name}" />
+              <div class="mode-pill-bar">
+                <button type="button" class="mode-toggle-mini" onclick="toggleCardMode('${pack.id}', event)">
+                  ${mode === "amoled" ? "AMOLED" : "Lock"} • Switch
+                </button>
+              </div>
             </div>
             <div class="card-body">
               <div class="badges-row">
                 <span class="badge ${pack.tier}">${pack.tier}</span>
                 <span class="badge Cat">${pack.category}</span>
+                <span class="badge Unlim">Unlimited</span>
               </div>
               <strong>${pack.id} — ${pack.name}</strong>
+              <div class="meta">${pack.count} wallpapers + AMOLED</div>
               <div class="rating-summary-row">
                 <span class="stars-display">${stats.count ? formatStars(stats.avg) : "☆☆☆☆☆"}</span>
                 <button type="button" class="rating-btn" onclick="openCardReviewsModal('${pack.id}')">Reviews (${stats.count})</button>
               </div>
-              <div class="meta">Licenses left: ${remaining} / ${pack.supply}</div>
-              <div class="price">$${pack.priceUsdt}</div>
+              <div class="price">$${pack.priceUsdt.toFixed(2)}</div>
               <div class="row">
-                <button type="button" onclick="openMotionModal('${pack.id}')">Preview</button>
-                <button type="button" class="primary" style="flex:1" ${remaining === 0 ? "disabled" : ""} onclick="openBuyModal('${pack.id}')">
-                  ${remaining === 0 ? "Sold Out" : "Buy Pack"}
-                </button>
+                <button type="button" onclick="openPreviewModal('${pack.id}')">Preview</button>
+                <button type="button" class="primary" style="flex:1" onclick="openBuyModal('${pack.id}')">Buy Pack</button>
               </div>
             </div>
           </article>
@@ -730,7 +638,7 @@
 
     async function submitSiteReview() {
       if (document.getElementById("siteReviewHp").value.trim()) return;
-      const author = document.getElementById("siteReviewerName").value.trim() || "Verified Creator";
+      const author = document.getElementById("siteReviewerName").value.trim() || "Verified Buyer";
       const comment = document.getElementById("siteReviewComment").value.trim();
       const msg = document.getElementById("siteReviewMsg");
       if (ANTI_SPAM_REGEX.test(`${author} ${comment}`)) { msg.textContent = "Links and HTML tags are not allowed."; return; }
@@ -767,15 +675,13 @@
     function openBuyModal(packId) {
       activeCard = CATALOG.find(c => c.id === packId);
       activeOrderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
-      const remaining = Math.max(0, activeCard.supply - getSoldOrHeldSet(activeCard.id).size);
       document.getElementById("buyTitle").textContent = `Buy ${activeCard.id} — ${activeCard.name}`;
-      document.getElementById("autoSerialNote").textContent = `Licenses left: ${remaining} / ${activeCard.supply} — Auto-assigned on submit.`;
+      document.getElementById("autoSerialNote").textContent = `Availability: Unlimited stock • $${activeCard.priceUsdt.toFixed(2)}`;
       document.getElementById("buyerName").value = "";
       document.getElementById("txIdInput").value = "";
       document.getElementById("buyReviewComment").value = "";
       setBuyRatingStar(5);
       document.getElementById("orderMsg").textContent = "";
-      document.getElementById("submitOrderBtn").disabled = remaining === 0;
       renderPayInstructions();
       document.getElementById("buyModal").classList.add("open");
       persistCheckoutDraft(true);
@@ -786,7 +692,7 @@
       const payDest = method === "BINANCE_PAY" ? PAYMENT_CONFIG.binancePayId : PAYMENT_CONFIG.skrillEmail;
       const label = method === "BINANCE_PAY" ? "Pay ID" : "Skrill Email";
       document.getElementById("payBox").innerHTML = `
-        <div>Amount: <b>$${activeCard.priceUsdt}</b> • Order ID: <b>${activeOrderId}</b></div>
+        <div>Amount: <b>$${activeCard.priceUsdt.toFixed(2)}</b> • Order ID: <b>${activeOrderId}</b></div>
         <div style="margin-top:4px">${label}: <b>${payDest}</b></div>
       `;
     }
@@ -810,20 +716,13 @@
       const txId = document.getElementById("txIdInput").value.trim();
       const comment = document.getElementById("buyReviewComment").value.trim();
       const msg = document.getElementById("orderMsg");
-      if (!buyerName || txId.length < 6) { msg.textContent = "Enter licensee name and valid TxID."; return; }
+      if (!buyerName || txId.length < 6) { msg.textContent = "Enter buyer name and valid TxID."; return; }
       if (ANTI_SPAM_REGEX.test(`${buyerName} ${comment}`)) { msg.textContent = "Links/HTML not allowed."; return; }
       const btn = document.getElementById("submitOrderBtn");
       btn.disabled = true;
-      let assignedSerial = null;
-      for (let i = 0; i < 5; i++) {
-        const cand = findNextAvailableSerial(activeCard.id, activeCard.supply);
-        if (!cand) break;
-        const tx = await db.ref(`editions/${activeCard.id}/${cand}`).transaction(curr => curr ? undefined : ({ status: "verifying", orderId: activeOrderId, buyerName }));
-        if (tx.committed) { assignedSerial = cand; break; }
-      }
-      if (!assignedSerial) { msg.textContent = "No licenses available."; btn.disabled = false; return; }
+
       await db.ref(`orders/${activeOrderId}`).set({
-        orderId: activeOrderId, cardId: activeCard.id, cardName: activeCard.name, serial: assignedSerial, supply: activeCard.supply,
+        orderId: activeOrderId, cardId: activeCard.id, cardName: activeCard.name, tier: activeCard.tier,
         amountUsdt: activeCard.priceUsdt, method, buyerName, txId, status: "verifying", createdAt: Date.now()
       });
       await db.ref(`reviews/cards/${activeCard.id}/${activeOrderId}`).set({
@@ -837,12 +736,14 @@
       fetch(NOTIFY_WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-CV-Client": "CARDVAULTED_WEB_V1" },
-        body: JSON.stringify({ orderId: activeOrderId, cardId: activeCard.id, serial: assignedSerial, cardName: activeCard.name, buyerEmail: buyerName, paymentRef: `${method} | ${txId}` })
+        body: JSON.stringify({ orderId: activeOrderId, cardId: activeCard.id, cardName: activeCard.name, buyerEmail: buyerName, paymentRef: `${method} | ${txId}` })
       }).catch(() => {});
+
       sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+      btn.disabled = false;
       closeModal("buyModal");
       lastSubmittedOrderId = activeOrderId;
-      document.getElementById("confirmBody").innerHTML = `Pack: <b>${activeCard.id} #${assignedSerial}/${activeCard.supply}</b><br>Order ID: <b>${activeOrderId}</b>`;
+      document.getElementById("confirmBody").innerHTML = `Pack: <b>${activeCard.id} — ${activeCard.name}</b><br>Order ID: <b>${activeOrderId}</b>`;
       document.getElementById("confirmModal").classList.add("open");
     }
 
@@ -859,7 +760,7 @@
       const snap = await db.ref(`registry/${orderId}`).get();
       if (!snap.exists()) { res.innerHTML = `Order <b>${maskOrderId(orderId)}</b> is pending approval.`; return; }
       const r = snap.val();
-      res.innerHTML = `Status: <span class="ok">Verified License</span><br>Owner: <b>${escapeHtml(r.buyerName)}</b><br>Pack: ${escapeHtml(r.cardId)} #${escapeHtml(r.serial)}`;
+      res.innerHTML = `Status: <span class="ok">Verified Pack Order</span><br>Buyer: <b>${escapeHtml(r.buyerName)}</b><br>Pack: ${escapeHtml(r.cardId)}`;
       drawCertificate(r);
     }
 
@@ -869,11 +770,11 @@
       ctx.fillStyle = "#0b0d12"; ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4; ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
       ctx.fillStyle = "#d4af37"; ctx.font = "700 24px Georgia, serif";
-      ctx.fillText("CARDVAULTED  •  MOTION LICENSE CERTIFICATE", 90, 130);
+      ctx.fillText("CARDVAULTED  •  ORIGINAL ANIME PACK RECEIPT", 90, 130);
       ctx.fillStyle = "#fff7d1"; ctx.font = "700 54px Georgia, serif";
-      ctx.fillText(String(record.buyerName || "Creator"), 90, 300);
+      ctx.fillText(String(record.buyerName || "Buyer"), 90, 300);
       ctx.fillStyle = "#f3f4f6"; ctx.font = "600 32px system-ui, sans-serif";
-      ctx.fillText(`${record.cardId}  •  License #${record.serial}`, 90, 410);
+      ctx.fillText(`${record.cardId}  •  Unlimited Pack Access`, 90, 410);
       activeCertRecord = record;
       document.getElementById("certArea").classList.remove("hidden");
       refreshCertificateDownloadAccess();
@@ -885,7 +786,7 @@
       const owner = String(activeCertRecord.buyerName || "").trim().toLowerCase();
       const allowed = !!auth.currentUser || (typed && typed === owner);
       document.getElementById("downloadCertBtn").disabled = !allowed;
-      document.getElementById("certAccessStatus").innerHTML = allowed ? `<span class="ok">Verified Owner</span> — PNG unlocked.` : "Public Preview — Confirm licensee name to unlock PNG.";
+      document.getElementById("certAccessStatus").innerHTML = allowed ? `<span class="ok">Verified Buyer</span> — Receipt unlocked.` : "Public Preview — Confirm buyer name to unlock receipt.";
     }
 
     function downloadCertificate() {
@@ -899,8 +800,8 @@
       const owner = decodeURIComponent(encodedOwner);
       const rows = Object.values(registryState || {}).filter(r => String(r.buyerName || "").toLowerCase() === owner.toLowerCase());
       document.getElementById("collectorTitle").textContent = `${owner} — Vault`;
-      document.getElementById("collectorSummary").textContent = `Licenses: ${rows.length}`;
-      document.getElementById("collectorList").innerHTML = rows.map(r => `<div class="collector-card-item"><div><strong>${escapeHtml(r.cardId)}</strong> <span class="meta">#${escapeHtml(r.serial)}</span></div><button type="button" onclick="closeModal('collectorModal'); openVerifyModal('${escapeHtml(r.orderId)}')">View</button></div>`).join("");
+      document.getElementById("collectorSummary").textContent = `Packs: ${rows.length}`;
+      document.getElementById("collectorList").innerHTML = rows.map(r => `<div class="collector-card-item"><div><strong>${escapeHtml(r.cardId)}</strong> <span class="meta">${escapeHtml(r.date)}</span></div><button type="button" onclick="closeModal('collectorModal'); openVerifyModal('${escapeHtml(r.orderId)}')">View</button></div>`).join("");
       document.getElementById("collectorModal").classList.add("open");
     }
 
@@ -920,15 +821,13 @@
     async function approveOrder(orderId) {
       const o = ordersState[orderId]; if (!o) return;
       await db.ref(`orders/${orderId}`).update({ status: "sold", approvedAt: Date.now() });
-      await db.ref(`editions/${o.cardId}/${o.serial}`).update({ status: "sold", orderId, buyerName: o.buyerName });
-      await db.ref(`registry/${orderId}`).set({ orderId, cardId: o.cardId, serial: `${o.serial}/${o.supply}`, buyerName: o.buyerName, date: new Date().toISOString().slice(0, 10), verified: true });
+      await db.ref(`registry/${orderId}`).set({ orderId, cardId: o.cardId, tier: o.tier || "Starter", buyerName: o.buyerName, date: new Date().toISOString().slice(0, 10), verified: true });
     }
 
-    db.ref("editions").on("value", s => { editionsState = s.val() || {}; renderCards(); });
     db.ref("registry").on("value", s => {
       registryState = s.val() || {};
       const rows = Object.values(registryState).reverse();
-      document.getElementById("registryBody").innerHTML = rows.length ? rows.map(r => `<tr><td>${escapeHtml(r.cardId)}</td><td>${escapeHtml(r.serial)}</td><td><button type="button" class="owner-link" onclick="openCollectorVault('${encodeURIComponent(r.buyerName)}')">${escapeHtml(r.buyerName)}</button></td><td>${maskOrderId(r.orderId)}</td><td>${escapeHtml(r.date)}</td></tr>`).join("") : `<tr><td colspan="5" class="meta">No verified licenses yet.</td></tr>`;
+      document.getElementById("registryBody").innerHTML = rows.length ? rows.map(r => `<tr><td>${escapeHtml(r.cardId)}</td><td>${escapeHtml(r.tier || "Pack")}</td><td><button type="button" class="owner-link" onclick="openCollectorVault('${encodeURIComponent(r.buyerName)}')">${escapeHtml(r.buyerName)}</button></td><td>${maskOrderId(r.orderId)}</td><td>${escapeHtml(r.date)}</td></tr>`).join("") : `<tr><td colspan="5" class="meta">No verified orders yet.</td></tr>`;
     });
     db.ref("reviews/site").on("value", s => { siteReviewsState = { ...siteReviewsState, ...(s.val() || {}) }; renderSiteReviews(); });
     db.ref("reviews/cards").on("value", s => { cardReviewsState = { ...cardReviewsState, ...(s.val() || {}) }; renderCards(); });
@@ -936,7 +835,7 @@
       if (user) {
         db.ref("orders").on("value", s => {
           ordersState = s.val() || {};
-          document.getElementById("ordersBody").innerHTML = Object.values(ordersState).reverse().map(o => `<tr><td>${escapeHtml(o.orderId)}</td><td>${escapeHtml(o.cardId)} #${o.serial}</td><td>${escapeHtml(o.method)}</td><td>${escapeHtml(o.txId)}</td><td>${escapeHtml(o.buyerName)}</td><td>${escapeHtml(o.status)}</td><td>${o.status !== "sold" ? `<button class="primary" onclick="approveOrder('${escapeHtml(o.orderId)}')">Approve</button>` : "Approved"}</td></tr>`).join("");
+          document.getElementById("ordersBody").innerHTML = Object.values(ordersState).reverse().map(o => `<tr><td>${escapeHtml(o.orderId)}</td><td>${escapeHtml(o.cardId)}</td><td>${escapeHtml(o.method)}</td><td>${escapeHtml(o.txId)}</td><td>${escapeHtml(o.buyerName)}</td><td>${escapeHtml(o.status)}</td><td>${o.status !== "sold" ? `<button class="primary" onclick="approveOrder('${escapeHtml(o.orderId)}')">Approve</button>` : "Approved"}</td></tr>`).join("");
         });
       }
     });
